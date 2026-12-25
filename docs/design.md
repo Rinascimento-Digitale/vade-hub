@@ -8,8 +8,12 @@ Status: first parametric design on paper, verified against the mechanical envelo
 Opening the clamshell lid exposes all four wearables on a single plane — no stacked trays to lift:
 
 - **Rear Zone (`106 × 39.5 mm`):**
-  - **Upper bay (`8.6 mm` clear Z):** flat padded cradle for `vade-lens` (`7.4 mm` HUD-only or
-    `7.8 mm` HUD+Camera) with magnetic bridge alignment and 3 spring pogo pins (`GND-VBUS_LENS-GND`).
+  - **Upper bay (`8.6 mm` clear Z) + Lid sport-cord keeper:** flat padded cradle for `vade-lens`
+    (`7.4 mm` HUD-only or `7.8 mm` HUD+Camera) with magnetic bridge alignment and 3 spring pogo
+    pins (`GND-VBUS_LENS-GND`), while the inner face of the clamshell lid features a **recessed
+    racetrack keeper groove** stowing the `1.4 g` detachable magnetic *Ombraz*-style flat nape
+    sport cord (`0.9 mm` thick woven ribbon + 2 titanium magnetic ferrules, zero contact with the
+    lenses below).
   - **Lower bay (`11.1 mm` clear Z underneath `1.2 mm` septum):** `3,500 mAh` LiPo pouch cell on
     the left (`56 × 36 × 6.8 mm` + 8% swell) and the 4-layer RF wing (`Quectel EG25-G` LTE +
     `nRF5340-QKAA` LE Audio + `LBEE5KL1DX` Wi-Fi + `J3` E-Ink FPC) on the right.

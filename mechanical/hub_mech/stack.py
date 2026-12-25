@@ -179,7 +179,10 @@ def mass_estimate(env, parts: dict) -> dict:
         1,
     )
     wearables_g = round(
-        WEARABLES["vade_lens_B"][3] + 2 * WEARABLES["manent_clip"][3] + WEARABLES["manent_ring_us13"][3],
+        WEARABLES["vade_lens_B"][3]
+        + WEARABLES["vade_nape_cord"][3]
+        + 2 * WEARABLES["manent_clip"][3]
+        + WEARABLES["manent_ring_us13"][3],
         1,
     )
     return {

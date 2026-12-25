@@ -15,8 +15,9 @@ Both envelopes integrate:
 from dataclasses import dataclass
 
 WEARABLES = {
-    "vade_lens_A": (104.0, 37.5, 7.4, 10.8),
-    "vade_lens_B": (104.0, 38.0, 7.8, 12.16),
+    "vade_lens_A": (104.0, 37.5, 7.4, 10.10),
+    "vade_lens_B": (104.0, 38.0, 7.8, 11.46),
+    "vade_nape_cord": (83.6, 15.2, 0.9, 1.40),
     "manent_clip": (26.2, 19.9, 19.8, 5.07),
     "manent_ring_us13": (28.2, 28.2, 8.0, 3.60),
 }

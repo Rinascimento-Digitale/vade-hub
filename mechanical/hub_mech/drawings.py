@@ -51,8 +51,8 @@ def draw_layout(key: str = ADOPTED) -> str:
         f'<circle cx="{cx - 98 - 11:.1f}" cy="{ls_y + 22:.1f}" r="3" fill="#eab308" stroke="#713f12"/>',
         f'<circle cx="{cx - 98:.1f}" cy="{ls_y + 22:.1f}" r="3" fill="#eab308" stroke="#713f12"/>',
         f'<circle cx="{cx - 98 + 11:.1f}" cy="{ls_y + 22:.1f}" r="3" fill="#eab308" stroke="#713f12"/>',
-        f'<text x="{cx:.1f}" y="{ls_y + ls_h - 10:.1f}" text-anchor="middle" font-family="sans-serif" font-size="10.2" font-weight="bold" fill="#0c4a6e">'
-        f'Vade lens bay (106×39.5×8.6 mm · underneath: 3,500 mAh LiPo + EG25-G LTE · Env B backplate: 2.13" E-Ink)</text>',
+        f'<text x="{cx:.1f}" y="{ls_y + ls_h - 10:.1f}" text-anchor="middle" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#0c4a6e">'
+        f'Vade lens bay (106×39.5×8.6 mm + lid stowage groove for magnetic Ombraz nape sport cord)</text>',
 
         # Left Manent clip well
         f'<rect x="{cl_lx:.1f}" y="{cl_y:.1f}" width="{cl_w:.1f}" height="{cl_h:.1f}" rx="18" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>',

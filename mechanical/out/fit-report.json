@@ -89,8 +89,8 @@
         "eink_rear_module_g": 0.0,
         "enclosure_g": 60.5,
         "hub_empty_g": 159.0,
-        "all_four_wearables_g": 25.9,
-        "total_loaded_pocket_g": 184.9
+        "all_four_wearables_g": 26.6,
+        "total_loaded_pocket_g": 185.6
       }
     },
     "B": {
@@ -181,8 +181,8 @@
         "eink_rear_module_g": 8.4,
         "enclosure_g": 63.2,
         "hub_empty_g": 170.1,
-        "all_four_wearables_g": 25.9,
-        "total_loaded_pocket_g": 196.0
+        "all_four_wearables_g": 26.6,
+        "total_loaded_pocket_g": 196.7
       }
     }
   }

@@ -7,7 +7,7 @@ four docked wearables:
 
 1. **`manent-ring`** (`Ø 24.2–28.2 × 8.0 mm`, docked on the central 3-bar magnetic post)
 2. **2× `manent-clip`** (`26.2 × 19.9 × 19.8 mm` open-ear LE Audio ear-cuffs, docked in left & right wells)
-3. **`vade-lens` (*Vide*)** (`104 × 38 × 7.4–7.8 mm` pince-nez micro-HUD eyewear, docked flat in the upper bay — compatible with both Variant A HUD-only and Variant B HUD+Camera)
+3. **`vade-lens` (*Vide*)** (`104 × 38 × 7.4–7.8 mm` pince-nez micro-HUD eyewear, docked flat in the upper bay — compatible with both Variant A HUD-only and Variant B HUD+Camera — plus a **recessed lid stowage groove** for its `1.4 g` detachable magnetic *Ombraz*-style flat nape sport cord)
 
 ## Two variants on one shared 4-layer FR4 mainboard
 

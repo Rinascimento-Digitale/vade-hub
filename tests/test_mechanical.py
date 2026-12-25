@@ -30,9 +30,12 @@ def test_closed_cad_bounding_box_and_strict_zero_intersection_for_both_variants(
             "docked_manent_ring",
             "docked_manent_clip_L",
             "docked_manent_clip_R",
+            "stowed_nape_cord",
         ):
             vol = (cradle & by_label[child_lbl]).volume
             assert vol < 1e-3, f"Envelope {key}: cradle intersects {child_lbl} ({vol:.3f} mm^3)"
+        assert (lid & by_label["stowed_nape_cord"]).volume < 1e-3
+        assert (by_label["docked_vade_lens"] & by_label["stowed_nape_cord"]).volume == 0.0
         assert (by_label["cell_3500mAh"] & by_label["main_pcb_4layer"]).volume == 0.0
         assert (by_label["speaker_box_L"] & by_label["docked_manent_clip_L"]).volume == 0.0
         assert (by_label["speaker_box_R"] & by_label["docked_manent_clip_R"]).volume == 0.0

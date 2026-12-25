@@ -126,14 +126,27 @@ def build_hub(key: str = ADOPTED):
 
     cradle.label = f"vade_hub_cradle_{key}"
 
-    # Clamshell lid
+    # Clamshell lid with recessed inner racetrack keeper channel for detachable Ombraz-style flat nape sport cord
     lid_outer = Pos(0, 0, deck_z + lid_h / 2) * _rounded_pebble(env.case_x, env.case_y, lid_h, env.corner_r, 1.6)
     lid_recess = Pos(0, 0, deck_z + 1.0) * fillet(
         Box(env.case_x - 2 * env.wall_xy - 1.2, env.case_y - 2 * env.wall_xy - 1.2, 2.2).edges().filter_by(Axis.Z),
         10.0,
     )
-    lid = lid_outer - lid_recess
+    y_cord = lens_cy - 5.0
+    groove_outer = Pos(0, y_cord, deck_z + 2.25) * fillet(Box(86.0, 17.6, 0.85).edges().filter_by(Axis.Z), 7.8)
+    groove_island = Pos(0, y_cord, deck_z + 2.25) * fillet(Box(73.0, 5.6, 1.10).edges().filter_by(Axis.Z), 2.5)
+    cord_groove = groove_outer - groove_island
+    lid = lid_outer - lid_recess - cord_groove
     lid.label = f"vade_hub_lid_{key}"
+
+    # Stowed detachable armless flat nape sport cord (1.4 g micro-woven Dyneema/silicone + 2 magnetic ferrules)
+    z_cord = deck_z + 1.95
+    cord_outer = Pos(0, y_cord, z_cord) * fillet(Box(83.6, 15.2, 0.85).edges().filter_by(Axis.Z), 6.8)
+    cord_inner = Pos(0, y_cord, z_cord) * fillet(Box(75.4, 7.0, 1.20).edges().filter_by(Axis.Z), 3.2)
+    ferrule_l = Pos(-8.0, y_cord - 5.55, z_cord) * Box(5.0, 2.4, 0.90)
+    ferrule_r = Pos(+8.0, y_cord - 5.55, z_cord) * Box(5.0, 2.4, 0.90)
+    stowed_cord = (cord_outer - cord_inner) + ferrule_l + ferrule_r
+    stowed_cord.label = "stowed_nape_cord"
 
     # Docked wearables (all strictly non-intersecting with cradle!)
     lens_z = deck_z - lens_cut_depth + 3.8
@@ -182,7 +195,10 @@ def build_hub(key: str = ADOPTED):
 
     asm = Compound(
         label=f"vade-hub-{key}",
-        children=[cradle, lid, bat, pcb, spk_l, spk_r, docked_lens, docked_ring, clips[0], clips[1], *extra_children],
+        children=[
+            cradle, lid, stowed_cord, bat, pcb, spk_l, spk_r,
+            docked_lens, docked_ring, clips[0], clips[1], *extra_children,
+        ],
     )
     return asm, cradle, lid, loaded_preview
 
