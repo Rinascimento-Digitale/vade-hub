@@ -48,10 +48,11 @@ Opening the clamshell lid exposes all four wearables on a single plane — no st
     and a **3-axis I2C linear Hall sensor (`TI TMAG5273A1QDBVR`, `U20`, 1.8 V `I2C1`)**
     mounted on the side-dock rigid-flex right behind the center pogo pin (routed ~45 mm to 6-pin FPC
     connector `J4` + 5th switch `U19` on the front PCB stem).
-  - **Overnight & travel ergonomics for optional `Vade Manent` (`40 × 26 mm` unified pendant/wristband capsule):**
+  - **Overnight & travel ergonomics for optional `Vade Manent` (`40 × 26 mm` unified pendant/wristband capsule with internal 6-axis IMU for chest posture, resting respiration & double-tap stone bookmarks):**
     snaps horizontally onto the left flank for **single-cable USB-C** overnight charging of Vade
-    Hub + all 5 wearables (and symmetric `GND-VBUS-GND` works whether Variant B rests
-    lid-up or E-Ink-up).
+    Hub + all 5 wearables (while **Vade Ring** remains on the finger overnight to record sleep,
+    HRV, skin temperature, and SpO₂ locally onto Vade Hub with zero cloud lock-in, topping up on
+    the center magnetic post in ~35–45 minutes while showering).
   - **Pocket safety (`0 V` at rest):** `VBUS_AUX` is switched by a dedicated 5th `STMPS2151STR` (`U19`)
     with a `100 kΩ` pull-down (`R32`) on `EN_AUX` and bidirectional ESD TVS `D7` (`ESD230-B1-W0201`)
     placed directly on the side-dock rigid-flex at `J_AUX_2`: `U20` subtracts the Hub's static `B_0`

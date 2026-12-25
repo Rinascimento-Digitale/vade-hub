@@ -5,9 +5,9 @@ charging case that connects to the 4G LTE / VoLTE network, doubles as a **standa
 meeting & voice recorder and stereo speakerphone**, and coordinates
 four interior wearables plus the side-docked magnetic capsule:
 
-1. **Vade Ring (`manent-ring`)** (`Ø 24.2–28.2 × 8.0 mm`, docked on the central 3-bar magnetic post)
+1. **Vade Ring (`manent-ring`)** (`Ø 24.2–28.2 × 8.0 mm`, docked on the central 3-bar magnetic post: whispered voice trigger, passive battery-free NFC tap-to-pay via `0.25 mm` dielectric micro-slit, and **software-toggleable 24/7 palmar biometrics** — PPG HR/HRV/SpO₂, `±0.1 °C` skin temperature, and sleep/step accelerometer with anti-rotation inner palmar domes, lasting ~4 days with 24/7 health ON or 10–14 days in voice+NFC mode)
 2. **2× Vade Clip (`manent-clip`)** (`26.2 × 19.9 × 19.8 mm` open-ear LE Audio ear-cuffs, docked in left & right wells)
-3. **Vade Vide (`vade-lens`)** (`104 × 38 × 7.4–7.8 mm` pince-nez micro-HUD eyewear, docked flat in the upper bay — compatible with both Variant A HUD-only and Variant B HUD+Camera — plus a **recessed lid stowage groove** for its `1.4 g` detachable magnetic *Ombraz*-style flat nape sport cord)
+3. **Vade Vide (`vade-lens`)** (`104 × 38 × 7.4–7.8 mm` pince-nez micro-HUD eyewear, docked flat in the upper bay — compatible with both Variant A HUD-only and Variant B HUD+Camera — plus a **recessed lid stowage groove** for its `1.4 g` detachable magnetic *Ombraz*-style micro-elastic flat nape sport cord)
 
 ## Two variants on one shared 4-layer FR4 mainboard
 
