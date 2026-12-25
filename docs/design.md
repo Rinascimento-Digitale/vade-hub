@@ -43,8 +43,8 @@ Opening the clamshell lid exposes all four wearables on a single plane — no st
     envelope and zero hinge flex cable.
   - Houses **3× IP67 sealed low-profile spring pogo pins (`GND — VBUS_AUX — GND`, `2.5 mm` pitch)**
     flanked by **2× `NdFeB N52` (`Ø 3.0 × 1.0 mm`) antisymmetric `N`/`S` alignment magnets at `±14.0 mm`**
-    (matching the outboard empty end zones clear of the centered `25 mm` LiPo cell in both `manent-pendant`
-    and `manent-band`) and a **3-axis I2C linear Hall sensor (`TI TMAG5273A1QDBVR`, `U20`, 1.8 V `I2C1`)**
+    (matching the outboard empty end zones clear of the centered `25 mm` LiPo cell in `Vade Manent`)
+    and a **3-axis I2C linear Hall sensor (`TI TMAG5273A1QDBVR`, `U20`, 1.8 V `I2C1`)**
     mounted on the side-dock rigid-flex right behind the center pogo pin (routed ~45 mm to 6-pin FPC
     connector `J4` + 5th switch `U19` on the front PCB stem).
   - **Overnight & travel ergonomics for optional `Vade Manent` (`40 × 26 mm` unified pendant/wristband capsule):**

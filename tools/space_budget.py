@@ -25,7 +25,7 @@ def main():
         "| Variant | Closed envelope (mm) | Exterior display | Hub empty | Loaded (all 4 wearables) | Status |",
         "| --- | --- | --- | --- | --- | --- |",
         f"| **Envelope A (`pure`, adopted)** | `{ea['case_mm'][0]} × {ea['case_mm'][1]} × {ea['case_mm'][2]}` | None (pure screenless pebble) | `~{ea['mass']['hub_empty_g']} g` | **`~{ea['mass']['total_loaded_pocket_g']} g`** | {'OK' if ea['ok'] else 'FAIL'} |",
-        f"| **Envelope B (`eink` / *Charta*)** | `{eb['case_mm'][0]} × {eb['case_mm'][1]} × {eb['case_mm'][2]}` | Rear flush `3.7\"` bistable E-Ink (`416×240`, 0 mW hold) + 2 buttons | `~{eb['mass']['hub_empty_g']} g` | **`~{eb['mass']['total_loaded_pocket_g']} g`** | {'OK' if eb['ok'] else 'FAIL'} |",
+        f"| **Envelope B (`eink` / *Charta*)** | `{eb['case_mm'][0]} × {eb['case_mm'][1]} × {eb['case_mm'][2]}` | Rear flush `3.7\"` bistable E-Ink (`416×240`, 0 mW hold) + side rotary jog-wheel | `~{eb['mass']['hub_empty_g']} g` | **`~{eb['mass']['total_loaded_pocket_g']} g`** | {'OK' if eb['ok'] else 'FAIL'} |",
         "",
         "Both variants integrate **2× front-firing sealed micro-speakers (`15.0 × 11.0 × 3.5 mm`)**, **2× far-field stereo 1.8V `T5838` PDM microphones** (`32.5 mm` baseline), and the **physical vermilion recording slide switch + hardware-wired privacy LED** (for standalone tabletop meeting & voice recording).",
         "",
