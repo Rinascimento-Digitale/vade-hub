@@ -1,5 +1,5 @@
-"""Parametric mechanical envelopes for Vade Hub: cellular pocket hub, 4-wearable dock,
-Plaud/Manent-Card tabletop voice recorder & stereo speakerphone.
+"""Parametric mechanical envelopes for Vade Hub: cellular pocket hub, 4+1 wearable dock,
+standalone tabletop meeting & voice recorder, and stereo speakerphone.
 
 Two variants share the exact same internal docking bays and 4-layer L-shaped FR4 mainboard:
 - Envelope A (`pure`, adopted): 116.0 x 78.0 x 24.5 mm, zero exterior screen.

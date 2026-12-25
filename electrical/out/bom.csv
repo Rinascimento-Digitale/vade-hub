@@ -40,7 +40,7 @@ U8,1,OSD32MP157C-512M,Octavo Systems,OSD32MP157C-512M-BAA,BGA-400 18x18,yes,Dual
 R7 R8,2,4.7k,,,0402,yes,I2C1 pull-up
 Y1,1,24 MHz,Kyocera,CX2016DB24000D0WZRC1,2016,yes,SiP 24 MHz HSE crystal
 C15 C16 C26 C27 C28 C29,6,12pF,,,0402,yes,HSE load cap | 32 MHz load cap | 32.768 kHz load cap
-U9,1,8GB eMMC,Kioxia,THGBMDG6C1LBAIL,WFBGA-153,yes,Linux OS & offline Plaud/Manent recordings
+U9,1,8GB eMMC,Kioxia,THGBMDG6C1LBAIL,WFBGA-153,yes,Linux OS & offline meeting/voice recordings
 U10,1,LBEE5KL1DX,Murata,LBEE5KL1DX-883,LGA 8.1x4.6,yes,Home Wi-Fi fast-path to Genius & Limen
 C19 C54,2,2.2uF,,,0402,yes,Wi-Fi VBAT cap | PN7160 RF TX regulator cap
 AE1,1,Wi-Fi 2.4G,Yageo,ANT1608LL14R2400A,1608,yes,Dedicated Wi-Fi chip antenna
@@ -66,7 +66,7 @@ C55 C56,2,56pF,,,0402,yes,NFC parallel resonance cap
 C57 C58,2,1nF,,,0402,yes,NFC RX AC coupling
 AE5,1,13.56MHz Loop,Molex,146236-0001,Ferrite FPC 25x11,yes,13.56 MHz ferrite-backed loop behind right-sidewall zirconia-ceramic dielectric tap window
 U18,1,SE050C1HQ1,NXP Semiconductors,SE050C1HQ1/Z01SCZ,HXSON-8 2.6x2.6,yes,"CC EAL6+ hardware Secure Element for contactless payment tokens, transit passes & Limen cryptographic keys"
-SW2,1,SSSS811101,Alps Alpine,SSSS811101,SMD slide 6.7x2.6,yes,Physical vermilion slide switch for instant Plaud / Manent-Card tabletop meeting recording
+SW2,1,SSSS811101,Alps Alpine,SSSS811101,SMD slide 6.7x2.6,yes,Physical vermilion slide switch for instant tabletop meeting & voice recording
 D3,1,BAT54C,Nexperia,"BAT54C,215",SOT-23,yes,Hardware OR: powers VMIC_HUB (and privacy LED D2) on either physical slider SW2 or speakerphone call
 U14,1,TPS22919DCKR,Texas Instruments,TPS22919DCKR,SC70-6,yes,Switches 1.8V V1V8 onto VMIC_HUB (T5838 VDD max is 1.98V); Pin 5 QOD discharges rail when off
 R22,1,100R,,,0402,yes,Quick-output-discharge resistor on Pin 5 QOD so VMIC_HUB and Q2 gate drop to 0 V immediately

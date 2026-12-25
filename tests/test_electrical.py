@@ -29,7 +29,7 @@ def test_volte_pcm_bridges_directly_to_nrf5340_le_audio_hub():
         assert {"U11", "U12"} <= refs
 
 
-def test_standalone_plaud_recorder_mics_have_hardware_wired_privacy_led_and_stereo_speakers():
+def test_standalone_meeting_recorder_mics_have_hardware_wired_privacy_led_and_stereo_speakers():
     for variant in ("A", "B"):
         by_ref = {c.ref: c for c in build(variant)}
         assert by_ref["U14"].nets["1"] == "V1V8"

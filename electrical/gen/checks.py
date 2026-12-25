@@ -103,7 +103,7 @@ def lint() -> list[str]:
         if not any(c.value == "32.768 kHz" and not c.dnp for c in comps):
             out.append(f"[{variant}] 32.768 kHz crystal must be fitted for nRF5340 LE Audio CIS master timing")
 
-        # Verify Plaud/Manent-Card 1.8V stereo mics + hardware-enforced recording privacy LED + stereo speakerphone
+        # Verify standalone tabletop meeting recorder 1.8V stereo mics + hardware-enforced privacy LED + stereo speakerphone
         if by_ref["U14"].nets["1"] != "V1V8" or by_ref["U14"].nets["6"] != "VMIC_HUB" or by_ref["U14"].nets["5"] != "VMIC_QOD":
             out.append(f"[{variant}] TPS22919 U14 must switch 1.8V V1V8 -> VMIC_HUB with QOD on Pin 5")
         if by_ref["MK1"].nets["7"] != "VMIC_HUB" or by_ref["MK2"].nets["7"] != "VMIC_HUB":

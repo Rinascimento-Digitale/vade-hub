@@ -1,7 +1,7 @@
 # Single source for public, off-the-shelf (no NDA) components and cell options in Vade Hub.
 # Covers both Envelope A (pure screenless hub) and Envelope B (charta hub with rear 3.7" E-Ink).
 # Both variants include stereo far-field T5838 microphones, physical recording slide switch with
-# hardware-wired privacy LED (Plaud / Manent-Card tabletop mode), and stereo MAX98357A speakerphone.
+# hardware-wired privacy LED (standalone tabletop meeting recorder mode), and stereo MAX98357A speakerphone.
 # size: [length, width, height above the board], millimetres.
 parts:
   sip_linux:
@@ -13,7 +13,7 @@ parts:
     status: verified
     url: https://octavosystems.com/octavo_products/osd32mp15x/
   emmc:
-    function: 8 GB eMMC 5.1 NAND storage (Linux rootfs, offline Plaud/Manent recordings, Genius cache)
+    function: 8 GB eMMC 5.1 NAND storage (Linux rootfs, offline meeting & voice recordings, Genius cache)
     manufacturer: Kioxia
     mpn: THGBMDG6C1LBAIL
     package: WFBGA-153, 11.5 x 13.0 x 1.0 mm
@@ -29,7 +29,7 @@ parts:
     status: verified
     url: https://www.quectel.com/product/lte-eg25-g/
   ble_hub:
-    function: Bluetooth 5.4 LE Audio CIS/BIS + BLE multi-device hub controller (2x Manent Clip, Manent Ring, Vade Lens, optional Manent Pendant/Band)
+    function: Bluetooth 5.4 LE Audio CIS/BIS + BLE multi-device hub controller (2x Vade Clip, Vade Ring, Vade Vide, optional Vade Manent)
     manufacturer: Nordic Semiconductor
     mpn: nRF5340-QKAA
     package: aQFN-94, 7.0 x 7.0 x 0.9 mm, 0.4 mm pitch
@@ -77,7 +77,7 @@ parts:
     status: verified
     url: https://www.ti.com/product/TPS22919
   mic_pdm:
-    function: Stereo far-field PDM MEMS microphone with wake-on-sound (2x for tabletop Plaud/Manent-Card & speakerphone)
+    function: Stereo far-field PDM MEMS microphone with wake-on-sound (2x for tabletop meeting recording & speakerphone)
     manufacturer: TDK InvenSense
     mpn: MMICT5838-00-012
     package: LGA bottom-port, 3.5 x 2.65 x 0.98 mm
@@ -101,7 +101,7 @@ parts:
     status: verified
     url: https://www.cuidevices.com/product/audio/speakers/miniature-10-mm-to-40-mm/cms-151135-078sp-67
   slide_rec:
-    function: Physical 2-position vermilion slide switch for instant tabletop Plaud/Manent-Card meeting recording
+    function: Physical 2-position vermilion slide switch for instant tabletop meeting & voice recording
     manufacturer: Alps Alpine
     mpn: SSSS811101
     package: SMD side-slide, 6.7 x 2.6 x 1.4 mm

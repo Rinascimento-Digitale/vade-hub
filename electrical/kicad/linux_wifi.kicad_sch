@@ -625,7 +625,7 @@
 		(property "Manufacturer" "Kioxia" (at 76.20 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "MPN" "THGBMDG6C1LBAIL" (at 76.20 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Package" "WFBGA-153" (at 76.20 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Note" "Linux OS & offline Plaud/Manent recordings" (at 76.20 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Note" "Linux OS & offline meeting/voice recordings" (at 76.20 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "93115a68-f4d5-57ba-90d2-a1afb97ea6c3"))
 		(pin "2" (uuid "49552853-422f-5a78-98c8-b6936a20a718"))
 		(pin "3" (uuid "dac77ffa-3905-5138-8867-563d402d1430"))

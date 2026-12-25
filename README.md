@@ -1,13 +1,13 @@
-# Vade hub: cellular pocket phone, 4-wearable dock & standalone Plaud/Manent-Card recorder
+# Vade hub: cellular pocket phone, 4+1 wearable dock & standalone tabletop meeting recorder
 
 Hardware design of **Vade hub**: a `116 × 78 × 24.5–25.8 mm` pocket cellular core and multi-device
 charging case that connects to the 4G LTE / VoLTE network, doubles as a **standalone tabletop
-voice recorder (Manent Card / Plaud Note replacement) and stereo speakerphone**, and coordinates
-four docked wearables:
+meeting & voice recorder and stereo speakerphone**, and coordinates
+four interior wearables plus the side-docked magnetic capsule:
 
-1. **`manent-ring`** (`Ø 24.2–28.2 × 8.0 mm`, docked on the central 3-bar magnetic post)
-2. **2× `manent-clip`** (`26.2 × 19.9 × 19.8 mm` open-ear LE Audio ear-cuffs, docked in left & right wells)
-3. **`vade-lens` (*Vide*)** (`104 × 38 × 7.4–7.8 mm` pince-nez micro-HUD eyewear, docked flat in the upper bay — compatible with both Variant A HUD-only and Variant B HUD+Camera — plus a **recessed lid stowage groove** for its `1.4 g` detachable magnetic *Ombraz*-style flat nape sport cord)
+1. **Vade Ring (`manent-ring`)** (`Ø 24.2–28.2 × 8.0 mm`, docked on the central 3-bar magnetic post)
+2. **2× Vade Clip (`manent-clip`)** (`26.2 × 19.9 × 19.8 mm` open-ear LE Audio ear-cuffs, docked in left & right wells)
+3. **Vade Vide (`vade-lens`)** (`104 × 38 × 7.4–7.8 mm` pince-nez micro-HUD eyewear, docked flat in the upper bay — compatible with both Variant A HUD-only and Variant B HUD+Camera — plus a **recessed lid stowage groove** for its `1.4 g` detachable magnetic *Ombraz*-style flat nape sport cord)
 
 ## Two variants on one shared 4-layer FR4 mainboard
 
@@ -21,7 +21,8 @@ the **physical vermilion slide switch (`Alps SSSS811101`) + hardware-wired recor
 Element** (`NXP PN7160B1HN` + `SE050C1HQ1` behind a flush right-sidewall zirconia-ceramic dielectric
 window for POS payments, transit passes, Limen locks, and passive tag reading/provisioning).
 
-All four interior docked devices — plus the **optional 5th wearable (`manent-pendant` or `manent-band`)**
+All four interior docked devices — plus the **optional 5th wearable (`Vade Manent`, unified `40 × 26 mm`
+pendant/wristband capsule)**
 that snaps magnetically onto the **flush left-sidewall overnight/travel dock** (`Y = 0.0 mm` centered on
 the `54 mm` flat left flank, `34.0 × 6.2 × 2.05 mm` carrier with `2.5 mm` pitch `GND-VBUS_AUX-GND` IP67
 pogo pins + 2× `NdFeB N52` `Ø 3.0 × 1.0 mm` antisymmetric `N`/`S` alignment magnets at `±14.0 mm` + 3-axis
@@ -35,7 +36,7 @@ paper, checked by parametric scripts.
 
 | What | Where |
 | --- | --- |
-| Design document: single-lid layout, standalone audio/Plaud mode, Variant B rear E-Ink | [docs/design.md](docs/design.md) |
+| Design document: single-lid layout, standalone tabletop meeting recorder, Variant B rear E-Ink | [docs/design.md](docs/design.md) |
 | Space & mass budget (Variants A & B, < 200 g loaded with all 4 wearables) | [docs/space-budget.md](docs/space-budget.md) |
 | Power & multi-day autonomy budget (~4.9 days mixed use, 0 mW static E-Ink hold) | [docs/power-budget.md](docs/power-budget.md) |
 | Open engineering questions | [docs/open-questions.md](docs/open-questions.md) |

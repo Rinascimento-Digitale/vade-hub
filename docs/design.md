@@ -47,10 +47,9 @@ Opening the clamshell lid exposes all four wearables on a single plane — no st
     and `manent-band`) and a **3-axis I2C linear Hall sensor (`TI TMAG5273A1QDBVR`, `U20`, 1.8 V `I2C1`)**
     mounted on the side-dock rigid-flex right behind the center pogo pin (routed ~45 mm to 6-pin FPC
     connector `J4` + 5th switch `U19` on the front PCB stem).
-  - **Overnight & travel ergonomics for optional `manent-pendant` (`40×26 mm`) or `manent-band` (`36×19 mm`):**
-    both snap horizontally onto the left flank so the pendant's chain or the band's silicone strap
-    rests flat on the nightstand with zero unclasping and **one single USB-C cable** charging Vade
-    Hub + all 5 wearables overnight (and symmetric `GND-VBUS-GND` works whether Variant B rests
+  - **Overnight & travel ergonomics for optional `Vade Manent` (`40 × 26 mm` unified pendant/wristband capsule):**
+    snaps horizontally onto the left flank for **single-cable USB-C** overnight charging of Vade
+    Hub + all 5 wearables (and symmetric `GND-VBUS-GND` works whether Variant B rests
     lid-up or E-Ink-up).
   - **Pocket safety (`0 V` at rest):** `VBUS_AUX` is switched by a dedicated 5th `STMPS2151STR` (`U19`)
     with a `100 kΩ` pull-down (`R32`) on `EN_AUX` and bidirectional ESD TVS `D7` (`ESD230-B1-W0201`)
@@ -59,9 +58,9 @@ Opening the clamshell lid exposes all four wearables on a single plane — no st
     calibrated paired-dipole `ΔB_y` signature (`B_x ≈ 0`, rejecting pocket keys), keeping the exposed
     sidewall contacts at `0 V` / high-Z whenever undocked.
 
-## Standalone Plaud / Manent-Card tabletop mode & speakerphone
+## Standalone tabletop meeting recorder & speakerphone
 
-Laying the closed Vade Hub on a meeting table or desk replaces a separate **Manent Card / Plaud Note**:
+Laying the closed Vade Hub on a meeting table or desk acts as a standalone stereo meeting recorder (retiring any separate recorder card):
 - Sliding `SW2` ON (or answering a ringing call on hands-free speakerphone via `SW1`) enables
   `TPS22919` (`U14`) through hardware Schottky-OR `D3`, powering `VMIC_HUB` (`1.8 V`) for stereo
   `MK1`/`MK2` (`T5838`) capture directly to the 8 GB eMMC.
@@ -78,6 +77,6 @@ Laying the closed Vade Hub on a meeting table or desk replaces a separate **Mane
   rear/bottom backplate** (`floor_z = 3.1 mm`, keeping `1.5 mm` solid structural aluminum behind the
   panel and `11.5 mm` solid bezel inside the `R12` corners).
 - Covering **3.4× more active surface** than a `2.13"` badge without adding a single tenth of a
-  millimetre in thickness, the `3.7"` e-paper sheet comfortably displays live Plaud meeting bullet
+  millimetre in thickness, the `3.7"` e-paper sheet comfortably displays live meeting summary bullet
   points, daily calendar agenda, full messages, boarding QR passes, and 4-wearable charge bars while
   remaining completely reflective, feed-free, and zero-hinge-ribbon.

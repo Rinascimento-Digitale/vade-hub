@@ -1,4 +1,4 @@
-"""The Vade Hub circuit as data: cellular pocket hub, 4-device dock, Plaud/Manent-Card recorder & speakerphone.
+"""The Vade Hub circuit as data: cellular pocket hub, 4+1 device dock, tabletop meeting recorder & speakerphone.
 
 Supports both mechanical/electrical variants on one shared 4-layer L-shaped FR4 PCB:
 - Variant A (`pure`, adopted): zero exterior screen.
@@ -9,13 +9,13 @@ Both variants include:
 1. Power & USB-C: 3500 mAh LiPo + high-side 10 mOhm shunt (SRP/SRN) for BQ27441-G1 gauge + TI BQ25895 charger/boost.
 2. Five isolated 5 V charging docks (STMPS2151 active-high switches -> symmetric GND-VBUS-GND contacts): four interior
    clamshell bays (Ring, Clip L, Clip R, Lens) plus one Hall-gated, ESD-protected left-sidewall magnetic aux dock
-   (`AUX`, strictly 0 V in pocket) for overnight/travel charging of optional `manent-pendant` or `manent-band`.
+   (`AUX`, strictly 0 V in pocket) for overnight/travel charging of optional `Vade Manent` (`40x26 mm` unified capsule).
 3. Headless Linux Compute: Octavo OSD32MP157C-512M-BAA SiP + 8 GB eMMC + Murata LBEE5KL1DX SDIO Wi-Fi.
 4. Cellular & GNSS: Quectel EG25-G (4G LTE Cat 4 + VoLTE + GPS/Galileo) + nano-SIM + wake-on-ring.
 5. BLE 5.4 & LE Audio CIS Hub: Nordic nRF5340-QKAA bridging VoLTE PCM and Linux SAI to wearable CIS streams.
 6. Contactless NFC Payments, Transit, Access & Tag Reader: NXP PN7160B1HN NCI 2.0 controller + NXP SE050C1HQ1
    EAL6+ Secure Element + 13.56 MHz ferrite-backed FPC loop behind a flush zirconia-ceramic sidewall window.
-7. Standalone Tabletop Recorder & Speakerphone (replaces Manent Card / Plaud Note):
+7. Standalone Tabletop Meeting Recorder & Speakerphone:
    - 2x TDK InvenSense T5838 stereo far-field PDM MEMS microphones + physical vermilion slide switch (Alps SSSS811101)
    - Hardware-wired recording privacy LED (D2) across VMIC_HUB (impossible to power mics without lighting D2)
    - 2x Analog Devices MAX98357A Class-D I2S amplifiers driving 2x CUI CMS-151135-078SP-67 sealed micro-speakers.
@@ -30,7 +30,7 @@ SHEETS = [
     ("linux_wifi", "OSD32MP157C Linux SiP, 8 GB eMMC and SDIO Wi-Fi"),
     ("cellular", "Quectel EG25-G LTE/VoLTE/GNSS modem and nano-SIM"),
     ("ble_audio_ui", "nRF5340 LE Audio CIS hub controller, PN7160/SE050 NFC payment & Hall UI"),
-    ("recorder_eink", "Plaud/Manent-Card stereo mics, MAX98357A speakerphone and optional rear E-Ink"),
+    ("recorder_eink", "Tabletop meeting stereo mics, MAX98357A speakerphone and optional rear E-Ink"),
 ]
 
 TYPES = {"pi": "power_in", "po": "power_out", "p": "passive", "i": "input", "o": "output",
@@ -479,7 +479,7 @@ def build(variant: str = "B") -> list[Component]:
         add(f"J_{bay}_2", CONTACT, f"{bay}_VBUS", "dock_bays", {"1": vout}, pkg=contact_pkg, note=f"{bay} center 5V")
         add(f"J_{bay}_3", CONTACT, f"{bay}_GND_B", "dock_bays", {"1": "GND"}, pkg=contact_pkg, note=f"{bay} outer GND")
 
-    # Left-sidewall magnetic aux dock (Manent Pendant / Manent Band): 6-pin FPC bridge to side rigid-flex,
+    # Left-sidewall magnetic aux dock (Vade Manent unified capsule): 6-pin FPC bridge to side rigid-flex,
     # 3-axis I2C Hall sensor TMAG5273 (subtracts static Hub magnet baseline B0), cold-boot pull-down & bidirectional ESD TVS
     add("J4", AUX_FPC, "Molex 505110-0691", "dock_bays", {
         "1": "VBUS_AUX", "2": "GND", "3": "V1V8",
@@ -540,7 +540,7 @@ def build(variant: str = "B") -> list[Component]:
         "4": "EMMC_CLK", "5": "EMMC_CMD",
         "6": "EMMC_D0", "7": "EMMC_D1", "8": "EMMC_D2", "9": "EMMC_D3",
         "10": "SYS_NRST",
-    }, mpn="THGBMDG6C1LBAIL", mfr="Kioxia", pkg="WFBGA-153", note="Linux OS & offline Plaud/Manent recordings")
+    }, mpn="THGBMDG6C1LBAIL", mfr="Kioxia", pkg="WFBGA-153", note="Linux OS & offline meeting/voice recordings")
     add("C17", C, "1uF", "linux_wifi", {"1": "V3V3", "2": "GND"}, pkg="0402", note="eMMC VCC cap")
     add("C18", C, "100nF", "linux_wifi", {"1": "V1V8", "2": "GND"}, pkg="0402", note="eMMC VCCQ cap")
 
@@ -657,11 +657,11 @@ def build(variant: str = "B") -> list[Component]:
         note="CC EAL6+ hardware Secure Element for contactless payment tokens, transit passes & Limen cryptographic keys")
     add("C59", C, "100nF", "ble_audio_ui", {"1": "V1V8", "2": "GND"}, pkg="0402", note="SE050 local decoupling")
 
-    # --- Sheet 6: Tabletop Plaud/Manent-Card stereo mics, MAX98357A speakerphone & optional rear E-Ink ---
+    # --- Sheet 6: Tabletop meeting stereo mics, MAX98357A speakerphone & optional rear E-Ink ---
     # 6A. Physical vermilion slide switch (SW2) OR speakerphone GPIO -> TPS22919 load switch (U14) -> VMIC_HUB
     add("SW2", SW, "SSSS811101", "recorder_eink", {"1": "V3V3", "2": "REC_SLIDE"},
         mpn="SSSS811101", mfr="Alps Alpine", pkg="SMD slide 6.7x2.6",
-        note="Physical vermilion slide switch for instant Plaud / Manent-Card tabletop meeting recording")
+        note="Physical vermilion slide switch for instant tabletop meeting & voice recording")
     add("R14", R, "100k", "recorder_eink", {"1": "REC_SLIDE", "2": "GND"}, pkg="0402",
         note="Pulls REC_SLIDE low when physical recording slider is off")
     add("C40", C, "100nF", "recorder_eink", {"1": "REC_SLIDE", "2": "GND"}, pkg="0402",
@@ -686,7 +686,7 @@ def build(variant: str = "B") -> list[Component]:
     add("C35", C, "100nF", "recorder_eink", {"1": "VMIC_HUB", "2": "GND"}, pkg="0402",
         note="VMIC_HUB 1.8V high-frequency decoupling")
 
-    # Hardware-enforced recording privacy LED (exact Manent-Card topology):
+    # Hardware-enforced recording privacy LED:
     # Q2 gate is hard-wired to 1.8V VMIC_HUB (PMZB290UNE2 Vgs(th) < 0.95 V), sinking current from VSYS (3.0-4.2 V)
     # through R16 + D2 (Vf=1.8 V). Physically impossible to power MK1/MK2 without lighting D2!
     add("R16", R, "2.2k", "recorder_eink", {"1": "VSYS", "2": "REC_LED_A"}, pkg="0402",

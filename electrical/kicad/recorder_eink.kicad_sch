@@ -1,7 +1,7 @@
 (kicad_sch (version 20250114) (generator "vade_hub_gen") (generator_version "1")
 	(uuid "2672afc2-2c6b-5680-9c74-1670d4375da8")
 	(paper "A3")
-	(title_block (title "Plaud/Manent-Card stereo mics, MAX98357A speakerphone and optional rear E-Ink") (company "Rinascimento Digitale — Vade"))
+	(title_block (title "Tabletop meeting stereo mics, MAX98357A speakerphone and optional rear E-Ink") (company "Rinascimento Digitale — Vade"))
 	(lib_symbols
 		(symbol "hub:SW" (pin_names (offset 0.508) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes)
 			(property "Reference" "SW" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
@@ -214,7 +214,7 @@
 		(property "Manufacturer" "Alps Alpine" (at 294.64 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "MPN" "SSSS811101" (at 294.64 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Package" "SMD slide 6.7x2.6" (at 294.64 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Note" "Physical vermilion slide switch for instant Plaud / Manent-Card tabletop meeting recording" (at 294.64 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Note" "Physical vermilion slide switch for instant tabletop meeting & voice recording" (at 294.64 40.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "02b858db-9bff-5ce3-90a6-974c947f2ba0"))
 		(pin "2" (uuid "2f5055ac-7731-5d12-a98d-d44f311ff378"))
 		(instances (project "hub" (path "/53ca3293-f260-53a9-bb33-58a3dbdc9a33/7c1d1b3b-a17d-5495-b6f3-35e99b646e01" (reference "SW2") (unit 1))))
