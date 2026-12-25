@@ -11,5 +11,5 @@
    `22.20 mm` (US 13); validate snap-fit polycarbonate sleeves around the `17.63 mm` core post.
 4. **Dock full-charge auto-shutoff:** read per-wearable SoC over BLE so `OSD32MP157C` disables
    `BQ25895` `OTG` 5.1 V boost (`DOCK_BOOST_EN=0`) once all docked wearables reach 100%.
-5. **Rear E-Ink cover lens impact resistance (Variant B):** test `0.50–0.55 mm` chemically
-   strengthened anti-glare aluminosilicate glass over `GDEY0213B74` against pocket keys and coins.
+5. **Rear 3.7" E-Ink cover lens impact resistance (Variant B):** test `0.50–0.55 mm` chemically
+   strengthened anti-glare aluminosilicate glass over `GDEY037T03` (`93.0 × 53.0 mm`) against pocket keys and coins.

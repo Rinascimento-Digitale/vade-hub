@@ -1,7 +1,7 @@
 """Solid 3D CAD model of Vade Hub in both variants (Envelope A Pure & Envelope B Charta E-Ink).
 
 Every internal bay (rear battery/LTE lower bay, front Linux/audio lower bay, left/right sealed
-front-firing speaker chambers, and Variant B rear 2.13" E-Ink bay + FPC slot) is truly hollowed
+front-firing speaker chambers, and Variant B rear 3.7" E-Ink bay + FPC slot) is truly hollowed
 inside the 3D-printable cradle with zero boolean intersection against any internal or docked part.
 
 Exports:
