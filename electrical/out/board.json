@@ -5,8 +5,8 @@
     37.0
   ],
   "front_mm": [
-    32.0,
-    27.0
+    38.0,
+    30.5
   ],
   "items": [
     {
@@ -131,11 +131,22 @@
       "kind": "power"
     },
     {
+      "ref": "J3",
+      "label": "E-Ink FPC24 (Env B)",
+      "zone": "rear",
+      "side": "B",
+      "x": 16.0,
+      "y": 14.0,
+      "w": 14.9,
+      "h": 3.5,
+      "kind": "ui"
+    },
+    {
       "ref": "U8",
       "label": "OSD32MP157C SiP",
       "zone": "front",
       "side": "F",
-      "x": 10.2,
+      "x": 9.8,
       "y": 9.8,
       "w": 18.0,
       "h": 18.0,
@@ -146,8 +157,8 @@
       "label": "BQ25895",
       "zone": "front",
       "side": "F",
-      "x": 25.5,
-      "y": 5.5,
+      "x": 23.0,
+      "y": 4.5,
       "w": 4.0,
       "h": 4.0,
       "kind": "power"
@@ -157,8 +168,8 @@
       "label": "2.2uH Chg",
       "zone": "front",
       "side": "F",
-      "x": 25.5,
-      "y": 11.2,
+      "x": 23.0,
+      "y": 9.5,
       "w": 2.5,
       "h": 2.0,
       "kind": "power"
@@ -168,44 +179,121 @@
       "label": "BQ27441",
       "zone": "front",
       "side": "F",
-      "x": 25.5,
-      "y": 15.8,
+      "x": 23.0,
+      "y": 14.0,
       "w": 4.0,
       "h": 2.5,
       "kind": "power"
+    },
+    {
+      "ref": "U14",
+      "label": "TPS22919 VMIC",
+      "zone": "front",
+      "side": "F",
+      "x": 29.5,
+      "y": 4.5,
+      "w": 2.0,
+      "h": 2.1,
+      "kind": "audio"
+    },
+    {
+      "ref": "U15",
+      "label": "MAX98357A L",
+      "zone": "front",
+      "side": "F",
+      "x": 34.5,
+      "y": 5.0,
+      "w": 3.0,
+      "h": 3.0,
+      "kind": "audio"
+    },
+    {
+      "ref": "U16",
+      "label": "MAX98357A R",
+      "zone": "front",
+      "side": "F",
+      "x": 34.5,
+      "y": 10.5,
+      "w": 3.0,
+      "h": 3.0,
+      "kind": "audio"
+    },
+    {
+      "ref": "MK1",
+      "label": "Mic L T5838",
+      "zone": "front",
+      "side": "F",
+      "x": 2.8,
+      "y": 28.2,
+      "w": 3.5,
+      "h": 2.65,
+      "kind": "audio"
+    },
+    {
+      "ref": "SW2",
+      "label": "Rec Slider",
+      "zone": "front",
+      "side": "F",
+      "x": 9.5,
+      "y": 28.5,
+      "w": 6.7,
+      "h": 2.6,
+      "kind": "ui"
     },
     {
       "ref": "J1",
       "label": "USB-C",
       "zone": "front",
       "side": "F",
-      "x": 25.5,
-      "y": 22.6,
+      "x": 24.5,
+      "y": 26.2,
       "w": 8.94,
       "h": 7.3,
       "kind": "ui"
     },
     {
-      "ref": "U9",
-      "label": "8GB eMMC",
+      "ref": "SW1",
+      "label": "Action Btn",
       "zone": "front",
-      "side": "B",
-      "x": 9.0,
-      "y": 9.0,
-      "w": 13.0,
-      "h": 11.5,
-      "kind": "ic"
+      "side": "F",
+      "x": 31.0,
+      "y": 28.8,
+      "w": 2.6,
+      "h": 1.6,
+      "kind": "ui"
+    },
+    {
+      "ref": "MK2",
+      "label": "Mic R T5838",
+      "zone": "front",
+      "side": "F",
+      "x": 35.3,
+      "y": 28.2,
+      "w": 3.5,
+      "h": 2.65,
+      "kind": "audio"
     },
     {
       "ref": "J2",
       "label": "Nano-SIM",
       "zone": "front",
       "side": "B",
-      "x": 23.8,
-      "y": 18.5,
+      "x": 10.5,
+      "y": 23.2,
       "w": 14.3,
       "h": 13.1,
       "kind": "rf"
+    },
+    {
+      "ref": "U9",
+      "label": "8GB eMMC",
+      "zone": "front",
+      "side": "B",
+      "x": 26.0,
+      "y": 10.0,
+      "w": 13.0,
+      "h": 11.5,
+      "kind": "ic"
     }
   ]
 }

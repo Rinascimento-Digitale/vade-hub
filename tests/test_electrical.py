@@ -3,12 +3,12 @@ from gen.board import check_floorplan, floorplan
 from gen.design import DOCK_BAYS, build, netlist
 
 
-def test_circuit_rules_hold():
+def test_circuit_rules_hold_across_both_variants():
     assert checks.lint() == []
 
 
 def test_four_isolated_symmetric_gnd_vbus_gnd_charging_bays():
-    comps = build()
+    comps = build("A")
     assert DOCK_BAYS == ("RING", "CLIPL", "CLIPR", "LENS")
     for bay in DOCK_BAYS:
         pads = [c for c in comps if c.ref.startswith(f"J_{bay}_")]
@@ -19,13 +19,32 @@ def test_volte_pcm_bridges_directly_to_nrf5340_le_audio_hub():
     nets = netlist()
     for sig in ("PCM_CLK", "PCM_SYNC", "PCM_MODEM_OUT", "PCM_MODEM_IN"):
         refs = {r for r, _ in nets[sig]}
-        assert {"U11", "U12"} <= refs  # Quectel EG25-G <-> Nordic nRF5340-QKAA
+        assert {"U11", "U12"} <= refs
 
 
-def test_hub_is_strictly_screenless():
+def test_standalone_plaud_recorder_mics_have_hardware_wired_privacy_led_and_stereo_speakers():
+    for variant in ("A", "B"):
+        by_ref = {c.ref: c for c in build(variant)}
+        assert by_ref["U14"].nets["1"] == "V1V8"
+        assert by_ref["U14"].nets["5"] == "VMIC_QOD"
+        assert by_ref["U14"].nets["6"] == "VMIC_HUB"
+        assert by_ref["MK1"].nets["7"] == "VMIC_HUB"
+        assert by_ref["MK2"].nets["7"] == "VMIC_HUB"
+        assert by_ref["Q2"].nets == {"1": "VMIC_HUB", "2": "GND", "3": "REC_LED_K"}
+        assert by_ref["D2"].nets == {"1": "REC_LED_K", "2": "REC_LED_A"}
+        assert set(by_ref["R16"].nets.values()) == {"VSYS", "REC_LED_A"}
+        assert not by_ref["SPK1"].dnp and not by_ref["SPK2"].dnp
+
+
+def test_no_backlit_video_screen_and_rear_eink_dnp_on_variant_a():
     nets = netlist()
-    assert not any("LCD" in n or "MIPI" in n or "DSI" in n for n in nets)
+    assert not any(tok in n for n in nets for tok in ("LCD", "MIPI", "DSI", "OLED", "HDMI"))
+    by_a = {c.ref: c for c in build("A")}
+    by_b = {c.ref: c for c in build("B")}
+    assert by_a["J3"].dnp and by_a["SW3"].dnp and by_a["SW4"].dnp
+    assert not by_b["J3"].dnp and not by_b["SW3"].dnp and not by_b["SW4"].dnp
 
 
 def test_four_layer_l_shaped_floorplan_has_no_collisions():
-    assert check_floorplan(floorplan()) == []
+    assert check_floorplan(floorplan("A")) == []
+    assert check_floorplan(floorplan("B")) == []

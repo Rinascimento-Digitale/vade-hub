@@ -1,12 +1,14 @@
-"""Solid 3D CAD model of Vade Hub (open charging cradle, lid, and loaded 4-wearable assembly).
+"""Solid 3D CAD model of Vade Hub in both variants (Envelope A Pure & Envelope B Charta E-Ink).
+
+Every internal bay (rear battery/LTE lower bay, front Linux/audio lower bay, left/right sealed
+front-firing speaker chambers, and Variant B rear 2.13" E-Ink bay + FPC slot) is truly hollowed
+inside the 3D-printable cradle with zero boolean intersection against any internal or docked part.
 
 Exports:
-- hub-A.step:                   full assembly with lower cradle, contiguous L-PCB, battery, and all 4 wearables
-- print-hub-cradle-A.stl:       3D-printable sculpted lower cradle with lens bay, 2 clip wells, ring post, USB-C & nano-SIM slots
-- print-hub-lid-A.stl:          3D-printable clamshell lid
-- print-hub-loaded-A.stl:       high-res loaded dock STL
-- preview-hub-loaded-A.stl:     watertight coarse-tessellated preview mesh for view.html & vade-site
-- preview-hub-cradle-A.stl:     watertight coarse-tessellated cradle mesh for view.html
+- hub-{A,B}.step
+- print-hub-cradle-{A,B}.stl
+- print-hub-lid-{A,B}.stl
+- print-hub-loaded-{A,B}.stl
 """
 from build123d import (
     Axis,
@@ -39,16 +41,18 @@ def build_hub(key: str = ADOPTED):
     """Return (full_step_compound, printable_cradle, printable_lid, loaded_preview_mesh)."""
     env = ENVELOPES[key]
 
-    base_h = env.case_z - 4.0   # 20.5 mm (Z in [-12.25, +8.25])
-    lid_h = 4.0                 # 4.0 mm  (Z in [+8.25, +12.25])
+    lid_h = 4.0
+    base_h = env.case_z - lid_h
+    z_bot = -env.case_z / 2
+    deck_z = env.case_z / 2 - lid_h
+    z_inner_floor = z_bot + env.floor_z
+    pcb_z = z_inner_floor + env.pcb_bottom_standoff + env.pcb_t / 2
 
-    base_raw = Pos(0, 0, -2.0) * _rounded_pebble(env.case_x, env.case_y, base_h, env.corner_r, 2.4)
-    top_trim = Pos(0, 0, 8.25 + 5.0) * Box(env.case_x + 4, env.case_y + 4, 10.0)
+    base_raw = Pos(0, 0, -lid_h / 2) * _rounded_pebble(env.case_x, env.case_y, base_h, env.corner_r, 2.4)
+    top_trim = Pos(0, 0, deck_z + 5.0) * Box(env.case_x + 4, env.case_y + 4, 10.0)
     cradle = base_raw - top_trim
-    deck_z = 8.25
 
     # 1. Rear Upper Bay cutout for Vade lens (106.0 x 39.5 mm)
-    # Centered at Y = +16.85 -> spans Y in [-2.90, +36.60] (2.40 mm rear outer wall)
     lens_cy = env.case_y / 2 - env.wall_xy - env.lens_slot_y / 2 - 0.6
     lens_cut_depth = 6.8
     lens_cut = Pos(0, lens_cy, deck_z - lens_cut_depth / 2 + 0.1) * fillet(
@@ -57,13 +61,14 @@ def build_hub(key: str = ADOPTED):
     )
     cradle = cradle - lens_cut
 
-    # 2. Front Left & Right deep wells for Manent clip (29.0 x 23.5 mm)
-    # Centered at Y = -20.85 -> ring well (Ø31.5) spans Y in [-36.60, -5.10], leaving a solid
-    # 2.20 mm structural dividing wall between ring_well (-5.10) and lens_cut (-2.90)!
+    # 2. Front Left & Right deep wells for Manent clip (29.0 x 23.5 mm), shifted +1.8 mm rearward
+    # relative to ring_well center so 6.4 mm remains ahead of clip wells for the 4.5 mm speaker
+    # chambers + 1.9 mm solid acoustic dividing wall!
     front_cy = -env.case_y / 2 + env.wall_xy + env.ring_well_d / 2 + 0.6
+    clip_cy = front_cy + 1.8
     clip_depth = 18.4
     for side in (-1, 1):
-        well = Pos(side * env.clip_center_x, front_cy, deck_z - clip_depth / 2 + 0.1) * fillet(
+        well = Pos(side * env.clip_center_x, clip_cy, deck_z - clip_depth / 2 + 0.1) * fillet(
             Box(env.clip_well_x, env.clip_well_y, clip_depth + 0.2).edges().filter_by(Axis.Z),
             7.5,
         )
@@ -77,10 +82,48 @@ def build_hub(key: str = ADOPTED):
     ring_post = Pos(0, front_cy, post_floor_z + env.ring_post_h / 2) * Cylinder(env.ring_post_d_core / 2, env.ring_post_h)
     cradle = cradle + ring_post
 
-    # 4. Exterior front-edge cutouts under the ring post: USB-C receptacle + push-push nano-SIM slot
-    usbc_cut = Pos(+9.5, -env.case_y / 2, -6.4) * Box(9.4, 4.5, 3.5)
-    sim_cut = Pos(-8.0, -env.case_y / 2, -8.8) * Box(13.6, 4.5, 1.8)
-    cradle = cradle - usbc_cut - sim_cut
+    # 4. Internal lower bays & sealed front-firing speaker chambers (hollowed inside cradle!)
+    rear_lower_h = (deck_z - lens_cut_depth - env.septum_z) - z_inner_floor
+    rear_lower_cav = Pos(-1.0, lens_cy, z_inner_floor + rear_lower_h / 2) * Box(107.0, 38.0, rear_lower_h)
+
+    front_lower_h = (post_floor_z - env.septum_z) - z_inner_floor
+    front_lower_cav = Pos(0.0, -21.75, z_inner_floor + front_lower_h / 2) * Box(40.0, 31.6, front_lower_h)
+    neck_cav = Pos(+12.0, -4.0, z_inner_floor + front_lower_h / 2) * Box(14.0, 10.0, front_lower_h)
+
+    spk_z = deck_z - 9.8
+    spk_cavs = (
+        Pos(-35.0, -34.85, spk_z) * Box(env.spk_chamber_x, env.spk_chamber_y, env.spk_chamber_z)
+        + Pos(+35.0, -34.85, spk_z) * Box(env.spk_chamber_x, env.spk_chamber_y, env.spk_chamber_z)
+    )
+    cradle = cradle - rear_lower_cav - front_lower_cav - neck_cav - spk_cavs
+
+    # 5. Exterior front-edge cutouts aligned 1:1 with electrical/gen/board.py placements:
+    #    - J1 USB-C on top of front PCB at X = +6.5 mm
+    #    - J2 Nano-SIM on bottom of front PCB at X = -8.5 mm
+    #    - SW2 Vermilion recording slide switch on top of front PCB at X = -9.5 mm
+    #    - SPK1/SPK2 stereo acoustic grille ports at X = ±35.0 mm
+    usbc_cut = Pos(+5.5, -env.case_y / 2, pcb_z + 0.5 + 1.58) * Box(9.4, 4.5, 3.5)
+    sim_cut = Pos(-8.5, -env.case_y / 2, pcb_z - 0.5 - 0.69) * Box(14.6, 4.5, 1.8)
+    rec_slot = Pos(-9.5, -env.case_y / 2, pcb_z + 0.5 + 0.75) * Box(7.6, 4.5, 1.9)
+    spk_grilles = (
+        Pos(-35.0, -env.case_y / 2, spk_z) * Box(12.6, 4.5, 3.2)
+        + Pos(+35.0, -env.case_y / 2, spk_z) * Box(12.6, 4.5, 3.2)
+    )
+    cradle = cradle - usbc_cut - sim_cut - rec_slot - spk_grilles
+
+    # 6. Variant B only: Recessed rear/bottom pocket + FPC slot for flush 2.13" bistable E-Ink display
+    extra_children = []
+    if env.has_eink:
+        eink_pocket = Pos(0, 4.0, z_bot + env.eink_recess_z / 2 - 0.05) * fillet(
+            Box(60.6, 30.6, env.eink_recess_z + 0.1).edges().filter_by(Axis.Z),
+            0.8,
+        )
+        eink_fpc_slot = Pos(22.0, 12.0, z_bot + env.floor_z / 2) * Box(6.0, 16.5, env.floor_z + 0.4)
+        cradle = cradle - eink_pocket - eink_fpc_slot
+        eink_mod = Pos(0, 4.0, z_bot + 0.80) * Box(59.2, 29.2, 1.50)
+        eink_mod.label = "rear_eink_2in13"
+        extra_children.append(eink_mod)
+
     cradle.label = f"vade_hub_cradle_{key}"
 
     # Clamshell lid
@@ -92,7 +135,7 @@ def build_hub(key: str = ADOPTED):
     lid = lid_outer - lid_recess
     lid.label = f"vade_hub_lid_{key}"
 
-    # Docked wearables
+    # Docked wearables (all strictly non-intersecting with cradle!)
     lens_z = deck_z - lens_cut_depth + 3.8
     lens_l = Pos(-27.2, lens_cy - 1.0, lens_z) * extrude(Ellipse(21.5, 16.5), amount=0.9, both=True)
     lens_r = Pos(+27.2, lens_cy - 1.0, lens_z) * extrude(Ellipse(21.5, 16.5), amount=0.9, both=True)
@@ -102,7 +145,7 @@ def build_hub(key: str = ADOPTED):
     docked_lens = lens_l + lens_r + pod_l + pod_r + bridge
     docked_lens.label = "docked_vade_lens"
 
-    ring_z = post_floor_z + 4.2
+    ring_z = post_floor_z + 4.5
     docked_ring = Pos(0, front_cy, ring_z) * (Cylinder(12.8, 8.0) - Cylinder(9.9, 8.4))
     docked_ring.label = "docked_manent_ring"
 
@@ -110,31 +153,36 @@ def build_hub(key: str = ADOPTED):
     clips = []
     for side, tag in ((-1, "L"), (+1, "R")):
         cx = side * env.clip_center_x
-        bean = Pos(cx - side * 5.8, front_cy, clip_z) * fillet(Box(9.0, 14.0, 18.8).edges(), 3.4)
-        ball = Pos(cx + side * 6.8, front_cy, clip_z - 1.5) * Sphere(6.1)
-        arch = Pos(cx + side * 0.5, front_cy + 6.5, clip_z + 2.5) * Rot(0, 90, 0) * Torus(6.2, 1.4)
+        bean = Pos(cx - side * 5.6, clip_cy - 1.2, clip_z) * fillet(Box(8.8, 13.6, 18.4).edges(), 3.3)
+        ball = Pos(cx + side * 6.4, clip_cy - 1.2, clip_z - 1.4) * Sphere(5.8)
+        arch = Pos(cx + side * 0.4, clip_cy + 3.2, clip_z + 2.5) * Rot(0, 90, 0) * Torus(5.8, 1.3)
         bud = bean + ball + arch
         bud.label = f"docked_manent_clip_{tag}"
         clips.append(bud)
 
-    # Internal battery (X in [-52.5, +3.5]) & contiguous L-shaped 4-layer PCB (rear X in [+5.5, +50.5] + neck + front X in [-16, +16])
-    # Clear 2.0 mm gap between battery right edge (+3.5) and rear PCB left edge (+5.5)!
-    pcb_z = -12.25 + env.floor_z + env.pcb_bottom_standoff + env.pcb_t / 2   # -8.15 mm
-    bat = Pos(-24.5, lens_cy, -5.2) * Box(56.0, 36.0, 6.8)
+    # Internal battery, contiguous L-shaped 4-layer PCB, and stereo front-firing micro-speakers
+    bat = Pos(-24.5, lens_cy, z_inner_floor + 0.4 + 3.4) * Box(56.0, 36.0, 6.8)
     bat.label = "cell_3500mAh"
 
     pcb_rear = Pos(+28.0, lens_cy, pcb_z) * Box(env.pcb_rear_x, env.pcb_rear_y, env.pcb_t)
-    pcb_front = Pos(0.0, front_cy + 1.0, pcb_z) * Box(env.pcb_front_x, env.pcb_front_y, env.pcb_t)
-    pcb_neck = Pos(+10.5, -4.0, pcb_z) * Box(11.0, 8.0, env.pcb_t)
+    pcb_front = Pos(0.0, -21.75, pcb_z) * Box(env.pcb_front_x, env.pcb_front_y, env.pcb_t)
+    pcb_neck = Pos(+12.0, -4.0, pcb_z) * Box(12.0, 8.0, env.pcb_t)
     pcb = pcb_rear + pcb_front + pcb_neck
     pcb.label = "main_pcb_4layer"
 
+    spk_l = Pos(-35.0, -34.85, spk_z) * Box(15.0, 3.5, 11.0)
+    spk_l.label = "speaker_box_L"
+    spk_r = Pos(+35.0, -34.85, spk_z) * Box(15.0, 3.5, 11.0)
+    spk_r.label = "speaker_box_R"
+
     loaded_preview = cradle + docked_lens + docked_ring + clips[0] + clips[1]
+    if env.has_eink:
+        loaded_preview = loaded_preview + extra_children[0]
     loaded_preview.label = f"vade_hub_loaded_{key}"
 
     asm = Compound(
         label=f"vade-hub-{key}",
-        children=[cradle, lid, bat, pcb, docked_lens, docked_ring, clips[0], clips[1]],
+        children=[cradle, lid, bat, pcb, spk_l, spk_r, docked_lens, docked_ring, clips[0], clips[1], *extra_children],
     )
     return asm, cradle, lid, loaded_preview
 
@@ -142,10 +190,11 @@ def build_hub(key: str = ADOPTED):
 if __name__ == "__main__":
     out = S.ROOT / "mechanical" / "out"
     out.mkdir(parents=True, exist_ok=True)
-    asm, cradle, lid, loaded = build_hub(ADOPTED)
-    export_step(asm, str(out / f"hub-{ADOPTED}.step"))
-    export_stl(cradle, str(out / f"print-hub-cradle-{ADOPTED}.stl"))
-    export_stl(lid, str(out / f"print-hub-lid-{ADOPTED}.stl"))
-    export_stl(loaded, str(out / f"print-hub-loaded-{ADOPTED}.stl"))
-    bb = asm.bounding_box().size
-    print(f"hub-{ADOPTED}.step + STLs written: closed envelope {bb.X:.1f} x {bb.Y:.1f} x {bb.Z:.1f} mm")
+    for key in ENVELOPES:
+        asm, cradle, lid, loaded = build_hub(key)
+        export_step(asm, str(out / f"hub-{key}.step"))
+        export_stl(cradle, str(out / f"print-hub-cradle-{key}.stl"))
+        export_stl(lid, str(out / f"print-hub-lid-{key}.stl"))
+        export_stl(loaded, str(out / f"print-hub-loaded-{key}.stl"))
+        bb = asm.bounding_box().size
+        print(f"hub-{key}.step + STLs written: closed envelope {bb.X:.1f} x {bb.Y:.1f} x {bb.Z:.1f} mm")

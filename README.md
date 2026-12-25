@@ -1,31 +1,40 @@
-# Vade hub: screenless cellular pocket phone & 4-wearable charging dock
+# Vade hub: cellular pocket phone, 4-wearable dock & standalone Plaud/Manent-Card recorder
 
-Hardware design of **Vade hub**: a screenless `116 × 78 × 24.5 mm` pocket phone and multi-device
-charging case that connects to the 4G LTE / VoLTE cellular network and acts as the central compute
-and Bluetooth LE Audio hub for:
+Hardware design of **Vade hub**: a `116 × 78 × 24.5–25.8 mm` pocket cellular core and multi-device
+charging case that connects to the 4G LTE / VoLTE network, doubles as a **standalone tabletop
+voice recorder (Manent Card / Plaud Note replacement) and stereo speakerphone**, and coordinates
+four docked wearables:
 
 1. **`manent-ring`** (`Ø 24.2–28.2 × 8.0 mm`, docked on the central 3-bar magnetic post)
 2. **2× `manent-clip`** (`26.2 × 19.9 × 19.8 mm` open-ear LE Audio ear-cuffs, docked in left & right wells)
 3. **`vade-lens` (*Vide*)** (`104 × 38 × 7.4–7.8 mm` pince-nez micro-HUD eyewear, docked flat in the upper bay — compatible with both Variant A HUD-only and Variant B HUD+Camera)
 
-All four devices share the exact same **3-contact symmetric `GND-VBUS-GND` 5 V charging interface**
-(isolated per bay via `STMPS2151STR` current-limited switches) and every IC in the bill of
-materials is a **public, off-the-shelf part with no NDA** (`Octavo OSD32MP157C-512M` Linux SiP +
-`Quectel EG25-G` LTE/VoLTE/GNSS + `Nordic nRF5340-QKAA` LE Audio CIS master + `Murata LBEE5KL1DX`
-Wi-Fi + `TI BQ25895` charger/boost) routable on a standard 4-layer FR4 PCB without laser microvias.
+## Two variants on one shared 4-layer FR4 mainboard
+
+- **Envelope A (`pure`, adopted, `116.0 × 78.0 × 24.5 mm`, ~184.5 g loaded):** pure screenless anodized pebble.
+- **Envelope B (`eink` / *Charta*, `116.0 × 78.0 × 25.8 mm`, ~195.8 g loaded):** adds a flush rear **2.13-inch `250×122` bistable monochrome E-Ink window** (`Good Display GDEY0213B74` / `SSD1680`, **0 mW static hold**) + 2 tactile buttons on the solid backplate (zero hinge flex cable!) for meeting recording timer, caller ID, train/boarding QR codes, and 4-wearable battery status.
+
+Both variants include **2× `TDK T5838` stereo far-field 1.8V PDM microphones** (`32.5 mm` front baseline),
+the **physical vermilion slide switch (`Alps SSSS811101`) + hardware-wired recording privacy LED**
+(`PMZB290UNE2` gate tied straight to `1.8V VMIC_HUB`), and **2× `MAX98357A` Class-D I2S amplifiers** driving **2× `CUI CMS-151135` sealed
+micro-speakers** for ringtones and hands-free speakerphone calls without taking out the earbuds.
+
+All four docked devices share the symmetric **3-contact `GND-VBUS-GND` 5 V charging interface**
+(isolated per bay via `STMPS2151STR` switches), and every IC in the BOM is a **public, off-the-shelf
+part with no NDA**.
 
 Nothing here has been built or measured on a bench yet. This is a first engineering design on
 paper, checked by parametric scripts.
 
 | What | Where |
 | --- | --- |
-| Design document: single-lid layout, cellular/LE Audio bridge, Genius integration | [docs/design.md](docs/design.md) |
-| Space & mass budget (116 × 78 × 24.5 mm, ~180 g loaded with all 4 wearables) | [docs/space-budget.md](docs/space-budget.md) |
-| Power & multi-day autonomy budget (~4.6 days without a smartphone screen) | [docs/power-budget.md](docs/power-budget.md) |
+| Design document: single-lid layout, standalone audio/Plaud mode, Variant B rear E-Ink | [docs/design.md](docs/design.md) |
+| Space & mass budget (Variants A & B, < 196 g loaded with all 4 wearables) | [docs/space-budget.md](docs/space-budget.md) |
+| Power & multi-day autonomy budget (~4.3 days mixed use, 0 mW static E-Ink hold) | [docs/power-budget.md](docs/power-budget.md) |
 | Open engineering questions | [docs/open-questions.md](docs/open-questions.md) |
 | Public off-the-shelf BOM & 3,500 mAh cell | [parts/parts.yaml](parts/parts.yaml) |
 | Circuit as data | [electrical/gen/design.py](electrical/gen/design.py) |
-| Interactive 3D preview (open dock with all 4 wearables vs printable cradle) | [view.html](view.html) |
+| Interactive 3D preview (Variants A, B, and printable cradle) | [view.html](view.html) |
 
 ## Build
 

@@ -1,15 +1,16 @@
-"""Parametric mechanical envelope for Vade Hub: screenless pocket cellular hub & 4-wearable charger.
+"""Parametric mechanical envelopes for Vade Hub: cellular pocket hub, 4-wearable dock,
+Plaud/Manent-Card tabletop voice recorder & stereo speakerphone.
 
-All dimensions in millimetres. Single-lid two-zone layout (zero removable trays):
-- Rear Zone:
-    * Upper flat bay (8.6 mm clear Z): Vade lens pince-nez (both Variant A 7.4 mm & Variant B 7.8 mm)
-    * Mid-floor septum (1.2 mm)
-    * Lower bay (11.1 mm clear Z): Left = 3500 mAh LiPo pouch cell; Right = 4-layer LTE/Wi-Fi/BLE wing
-- Front Zone (separated from Rear Zone by a solid 2.6 mm structural rib):
-    * Left full-depth well (20.4 mm clear Z): Left Manent clip (26.2 x 19.9 x 19.8 mm)
-    * Center upper post bay (11.5 mm clear Z): Manent ring (US 8..13) on Ø17.63 mm core 3-bar magnetic post
-    * Center lower bay under ring floor (8.2 mm clear Z): Linux SiP + eMMC + charger/boost + USB-C + nano-SIM
-    * Right full-depth well (20.4 mm clear Z): Right Manent clip (26.2 x 19.9 x 19.8 mm)
+Two variants share the exact same internal docking bays and 4-layer L-shaped FR4 mainboard:
+- Envelope A (`pure`, adopted): 116.0 x 78.0 x 24.5 mm, zero exterior screen.
+- Envelope B (`eink` / *Charta*): 116.0 x 78.0 x 25.8 mm (+1.3 mm rear backplate bay housing a flush
+  2.13-inch 250x122 monochrome bistable E-Ink display + 2 tactile buttons, 0 mW static power).
+
+Both envelopes integrate:
+- Front-left and front-right sealed acoustic chambers for 2x 15.0 x 11.0 x 3.5 mm micro-speakers
+- 32.5 mm front-edge stereo far-field 1.8V T5838 PDM microphone baseline + physical vermilion recording slide
+  switch (Alps SSSS811101) + hardware-wired recording privacy LED
+- Single-lid two-zone layout for Vade Vide pince-nez, Manent Ring, and 2x Manent Clip earbuds.
 """
 from dataclasses import dataclass
 
@@ -24,6 +25,8 @@ WEARABLES = {
 @dataclass(frozen=True)
 class HubEnvelope:
     key: str
+    variant: str
+    has_eink: bool
     cell_key: str
     case_x: float
     case_y: float
@@ -52,6 +55,10 @@ class HubEnvelope:
     pcb_front_y: float
     bat_bay_x: float
     bat_bay_y: float
+    spk_chamber_x: float
+    spk_chamber_y: float
+    spk_chamber_z: float
+    eink_recess_z: float
 
     @property
     def internal_z(self) -> float:
@@ -70,37 +77,56 @@ class HubEnvelope:
         return round(self.pcb_rear_x * self.pcb_rear_y + self.pcb_front_x * self.pcb_front_y, 1)
 
 
+_COMMON = dict(
+    cell_key="lipo_3500",
+    case_x=116.0,
+    case_y=78.0,
+    wall_xy=1.8,
+    lid_wall_z=1.8,
+    septum_z=1.2,
+    corner_r=12.0,
+    lens_slot_x=106.0,
+    lens_slot_y=39.5,
+    lens_slot_z=8.6,
+    clip_well_x=29.0,
+    clip_well_y=23.5,
+    clip_well_z=20.4,
+    clip_center_x=36.5,
+    ring_well_d=31.5,
+    ring_well_z=11.5,
+    ring_post_d_core=17.63,
+    ring_post_h=10.5,
+    pcb_t=1.0,
+    pcb_bottom_standoff=1.8,
+    pcb_rear_x=45.0,
+    pcb_rear_y=37.0,
+    pcb_front_x=38.0,
+    pcb_front_y=30.5,
+    bat_bay_x=58.0,
+    bat_bay_y=37.0,
+    spk_chamber_x=18.0,
+    spk_chamber_y=4.5,
+    spk_chamber_z=14.0,
+)
+
 ENVELOPES = {
     "A": HubEnvelope(
         key="A",
-        cell_key="lipo_3500",
-        case_x=116.0,
-        case_y=78.0,
+        variant="pure",
+        has_eink=False,
         case_z=24.5,
-        wall_xy=1.8,
         floor_z=1.8,
-        lid_wall_z=1.8,
-        septum_z=1.2,
-        corner_r=12.0,
-        lens_slot_x=106.0,
-        lens_slot_y=39.5,
-        lens_slot_z=8.6,
-        clip_well_x=29.0,
-        clip_well_y=23.5,
-        clip_well_z=20.4,
-        clip_center_x=36.5,
-        ring_well_d=31.5,
-        ring_well_z=11.5,
-        ring_post_d_core=17.63,   # US 8 bore (18.13) - 0.50 mm play; snap-on sleeves expand to US 9..13
-        ring_post_h=10.5,
-        pcb_t=1.0,
-        pcb_bottom_standoff=1.8,  # clears 1.38 mm bottom nano-SIM and 1.0 mm eMMC with >= 0.42 mm floor air gap
-        pcb_rear_x=45.0,
-        pcb_rear_y=37.0,
-        pcb_front_x=32.0,
-        pcb_front_y=27.0,
-        bat_bay_x=58.0,
-        bat_bay_y=37.0,
+        eink_recess_z=0.0,
+        **_COMMON,
+    ),
+    "B": HubEnvelope(
+        key="B",
+        variant="eink",
+        has_eink=True,
+        case_z=25.8,
+        floor_z=3.1,      # 1.5 mm solid structural aluminum floor + 1.6 mm flush rear E-Ink bay
+        eink_recess_z=1.6,
+        **_COMMON,
     ),
 }
 

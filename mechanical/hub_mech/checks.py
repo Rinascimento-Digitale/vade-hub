@@ -1,4 +1,4 @@
-"""Fit, 4-wearable docking clearance, XY/Z non-collision, and mass checks for Vade Hub."""
+"""Fit, 4-wearable docking clearance, stereo speaker & rear E-Ink fit, XY/Z non-collision, and mass checks."""
 import json
 
 from . import stack as S
@@ -23,6 +23,12 @@ def envelope_report(key: str) -> dict:
         problems.append(f"front PCB Z spare {z['front_pcb_z']} too tight")
     if z["clip_well_z_spare"] < 0.2:
         problems.append(f"clip well Z spare {z['clip_well_z_spare']} mm < 0.2 mm")
+    if any(s < 0.8 for s in z["speaker_chamber_spare_mm"]):
+        problems.append(f"speaker chamber clearance < 0.8 mm: {z['speaker_chamber_spare_mm']}")
+    if z["rear_floor_solid_wall_mm"] < 1.4:
+        problems.append(f"solid floor wall behind rear E-Ink {z['rear_floor_solid_wall_mm']} mm < 1.4 mm")
+    if env.has_eink and z["eink_recess_spare_mm"] < 0.0:
+        problems.append(f"rear E-Ink protrudes outside backplate ({z['eink_recess_spare_mm']} mm)")
 
     for wname, margins in wc.items():
         if any(m < 0.5 for m in margins):
@@ -32,6 +38,10 @@ def envelope_report(key: str) -> dict:
         problems.append(f"wall between ring well and clip wells {xy['wall_ring_to_clip_mm']} mm < 2.0 mm")
     if xy["wall_clip_to_case_mm"] < 3.0:
         problems.append(f"outer corner margin around clip well {xy['wall_clip_to_case_mm']} mm < 3.0 mm")
+    if xy["front_pcb_to_clip_mm"] < 1.5:
+        problems.append(f"front PCB to clip well clearance {xy['front_pcb_to_clip_mm']} mm < 1.5 mm")
+    if xy["spk_to_clip_wall_mm"] < 1.5:
+        problems.append(f"speaker chamber to clip well wall {xy['spk_to_clip_wall_mm']} mm < 1.5 mm")
     if xy["y_spare_mm"] < 1.0:
         problems.append(f"Y tiling spare {xy['y_spare_mm']} mm < 1.0 mm")
     if xy["rear_x_spare_mm"] < 1.0:
@@ -47,6 +57,8 @@ def envelope_report(key: str) -> dict:
 
     return {
         "envelope": key,
+        "variant": env.variant,
+        "has_eink": env.has_eink,
         "ok": not problems,
         "problems": problems,
         "case_mm": [env.case_x, env.case_y, env.case_z],
@@ -72,7 +84,7 @@ if __name__ == "__main__":
     out.write_text(json.dumps(rep, indent=2))
     for k, e in rep["envelopes"].items():
         status = "OK" if e["ok"] else "FAIL: " + "; ".join(e["problems"])
-        print(f"Envelope {k}: {status} | {e['case_mm'][0]}x{e['case_mm'][1]}x{e['case_mm'][2]} mm | "
+        print(f"Envelope {k} ({e['variant']}): {status} | {e['case_mm'][0]}x{e['case_mm'][1]}x{e['case_mm'][2]} mm | "
               f"hub {e['mass']['hub_empty_g']} g (loaded {e['mass']['total_loaded_pocket_g']} g) | "
               f"PCB {e['area']['share_of_free']:.0%} full")
     if not all(e["ok"] for e in rep["envelopes"].values()):

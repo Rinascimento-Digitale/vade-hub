@@ -1,4 +1,7 @@
 # Single source for public, off-the-shelf (no NDA) components and cell options in Vade Hub.
+# Covers both Envelope A (pure screenless hub) and Envelope B (charta hub with rear 2.13" E-Ink).
+# Both variants include stereo far-field T5838 microphones, physical recording slide switch with
+# hardware-wired privacy LED (Plaud / Manent-Card tabletop mode), and stereo MAX98357A speakerphone.
 # size: [length, width, height above the board], millimetres.
 parts:
   sip_linux:
@@ -7,10 +10,10 @@ parts:
     mpn: OSD32MP157C-512M-BAA
     package: BGA-400, 18.0 x 18.0 mm, 1.27 mm pitch (routes on standard 4-layer FR4)
     size: [18.0, 18.0, 2.5]
-    status: verified         # public datasheet, KiCad library, mainline Linux, DigiKey/Mouser stock
+    status: verified
     url: https://octavosystems.com/octavo_products/osd32mp15x/
   emmc:
-    function: 8 GB eMMC 5.1 NAND storage (Linux rootfs, offline voice queue, WireGuard/Genius cache)
+    function: 8 GB eMMC 5.1 NAND storage (Linux rootfs, offline Plaud/Manent recordings, Genius cache)
     manufacturer: Kioxia
     mpn: THGBMDG6C1LBAIL
     package: WFBGA-153, 11.5 x 13.0 x 1.0 mm
@@ -23,7 +26,7 @@ parts:
     mpn: EG25-G
     package: LGA-144, 29.0 x 32.0 x 2.4 mm
     size: [32.0, 29.0, 2.4]
-    status: verified         # proven open-phone modem (PinePhone), mainline ModemManager / qmi_wwan
+    status: verified
     url: https://www.quectel.com/product/lte-eg25-g/
   ble_hub:
     function: Bluetooth 5.4 LE Audio CIS/BIS + BLE multi-device hub controller (2x Manent Clip, Manent Ring, Vade Lens)
@@ -31,7 +34,7 @@ parts:
     mpn: nRF5340-QKAA
     package: aQFN-94, 7.0 x 7.0 x 0.9 mm, 0.4 mm pitch
     size: [7.0, 7.0, 0.9]
-    status: verified         # standard 4-layer routable package (unlike WLCSP), Zephyr LE Audio initiator
+    status: verified
     url: https://www.nordicsemi.com/Products/nRF5340
   wifi_mod:
     function: 2.4 GHz 802.11b/g/n SDIO Wi-Fi transceiver (home LAN fast-path to Genius & Home Assistant)
@@ -47,7 +50,7 @@ parts:
     mpn: BQ25895RTWR
     package: WQFN-24, 4.0 x 4.0 x 0.8 mm
     size: [4.0, 4.0, 0.8]
-    status: verified         # public TI datasheet & mainline Linux bq25890_charger driver
+    status: verified
     url: https://www.ti.com/product/BQ25895
   fuel_gauge:
     function: System-side Impedance Track I2C battery fuel gauge
@@ -63,10 +66,66 @@ parts:
     mpn: STMPS2151STR
     package: SOT23-5, 2.9 x 2.8 x 1.1 mm
     size: [2.9, 2.8, 1.1]
-    status: verified         # isolates short-circuits on exposed pogo bars/pins per bay
+    status: verified
     url: https://www.st.com/en/power-management/stmps2151.html
+  mic_load_sw:
+    function: Controlled slew-rate 3.3 V load switch with quick-output-discharge for VMIC_HUB + privacy LED rail
+    manufacturer: Texas Instruments
+    mpn: TPS22919DCKR
+    package: SC70-6, 2.0 x 2.1 x 0.95 mm
+    size: [2.0, 2.1, 0.95]
+    status: verified
+    url: https://www.ti.com/product/TPS22919
+  mic_pdm:
+    function: Stereo far-field PDM MEMS microphone with wake-on-sound (2x for tabletop Plaud/Manent-Card & speakerphone)
+    manufacturer: TDK InvenSense
+    mpn: MMICT5838-00-012
+    package: LGA bottom-port, 3.5 x 2.65 x 0.98 mm
+    size: [3.5, 2.65, 0.98]
+    status: verified
+    url: https://invensense.tdk.com/products/digital/t5838/
+  spk_amp:
+    function: Filterless 3.2 W Class-D I2S digital audio power amplifier (2x for stereo speakerphone & ringtones)
+    manufacturer: Analog Devices / Maxim
+    mpn: MAX98357AETE+T
+    package: TQFN-16, 3.0 x 3.0 x 0.8 mm
+    size: [3.0, 3.0, 0.8]
+    status: verified
+    url: https://www.analog.com/en/products/max98357a.html
+  speaker_box:
+    function: IP67 sealed micro-speaker acoustic module (2x mounted in front-left & front-right acoustic chambers)
+    manufacturer: CUI Devices
+    mpn: CMS-151135-078SP-67
+    package: Sealed chassis box, 15.0 x 11.0 x 3.5 mm (spring/wire pads off-PCB)
+    size: [15.0, 11.0, 3.5]
+    status: verified
+    url: https://www.cuidevices.com/product/audio/speakers/miniature-10-mm-to-40-mm/cms-151135-078sp-67
+  slide_rec:
+    function: Physical 2-position vermilion slide switch for instant tabletop Plaud/Manent-Card meeting recording
+    manufacturer: Alps Alpine
+    mpn: SSSS811101
+    package: SMD side-slide, 6.7 x 2.6 x 1.4 mm
+    size: [6.7, 2.6, 1.4]
+    status: verified
+    url: https://tech.alpsalpine.com/e/products/detail/SSSS811101/
+  eink_fpc:
+    function: 24-pin 0.5 mm ZIF FPC connector for optional rear 2.13-inch bistable E-Ink (Variant B only)
+    manufacturer: Molex
+    mpn: 505110-2491
+    package: SMD 24-pin 0.5 mm right-angle FPC, 14.9 x 3.5 x 1.2 mm
+    size: [14.9, 3.5, 1.2]
+    status: verified
+    url: https://www.molex.com/
+  eink_panel:
+    function: 2.13-inch 250x122 monochrome bistable E-Ink display (SSD1680, 0 mW static hold, Variant B backplate)
+    manufacturer: Good Display
+    mpn: GDEY0213B74
+    package: Glass e-paper panel + anti-glare cover, 59.2 x 29.2 x 1.05 mm (recessed in Variant B rear floor)
+    size: [59.2, 29.2, 1.05]
+    status: verified
+    url: https://www.good-display.com/product/391.html
   usbc:
-    function: USB Type-C 16-pin mid-mount/top-mount receptacle (charging + USB Ethernet debug)
+    function: USB Type-C 16-pin receptacle (charging + USB Ethernet debug)
     manufacturer: GCT
     mpn: USB4105-GF-A
     package: SMD USB-C, 8.94 x 7.30 x 3.16 mm
@@ -90,7 +149,7 @@ parts:
     status: verified
     url: https://www.ti.com/product/DRV5032
   button:
-    function: Exterior pocket button (hold for power/SOS, double-click mute all radios)
+    function: Tactile action/speakerphone/bookmark button (plus 2x rear E-Ink page/OK buttons on Variant B)
     manufacturer: Panasonic
     mpn: EVPBB2A9B000
     package: SMD 2.6 x 1.6 mm, IP67
@@ -98,9 +157,9 @@ parts:
     status: secondary
     url: ""
   led:
-    function: Exterior minimal pinhole status/charge LED (no screen!)
+    function: Discreet status & hardware-wired recording privacy LEDs
     manufacturer: Rohm
-    mpn: SML-P11VT
+    mpn: SML-P11UT
     package: "0402"
     size: [1.0, 0.6, 0.2]
     status: verified
@@ -113,6 +172,30 @@ parts:
     size: [2.5, 2.0, 1.2]
     status: secondary
     url: ""
+  inductor_eink:
+    function: SSD1680 E-Ink boost inductor, 10 uH, 0.54 A (Variant B only, Good Display reference value)
+    manufacturer: TDK
+    mpn: VLS201610HBX-100M-1
+    package: "0806 (2016)"
+    size: [2.0, 1.6, 1.0]
+    status: verified
+    url: https://product.tdk.com/
+  eink_fet:
+    function: 30 V N-channel MOSFET for SSD1680 +-20 V boost stage (Variant B only)
+    manufacturer: Vishay
+    mpn: Si1308EDL-T1-GE3
+    package: "SOT-323 (SC-70)"
+    size: [2.0, 2.1, 0.95]
+    status: verified
+    url: https://www.vishay.com/
+  priv_nfet:
+    function: Low-Vgs(th) N-channel MOSFET hard-wiring recording LED D2 to 1.8 V VMIC_HUB rail
+    manufacturer: Nexperia
+    mpn: PMZB290UNE2
+    package: "DFN1006B-3"
+    size: [1.0, 0.6, 0.4]
+    status: verified
+    url: https://www.nexperia.com/pip/PMZB290UNE2
   xtal24m:
     function: 24 MHz HSE crystal for OSD32MP157C
     manufacturer: Kyocera
@@ -148,7 +231,7 @@ parts:
   ant_lte_main:
     function: Wideband 698-2700 MHz LTE FPC internal adhesive antenna (U.FL)
     manufacturer: Taoglas
-    mpn: FXUB63.07.0150C (trimmed/folded internal side-wall mount)
+    mpn: FXUB63.07.0150C
     package: FPC + U.FL receptacle (2.6 x 2.6 x 1.25 mm on PCB)
     size: [2.6, 2.6, 1.25]
     status: secondary
@@ -156,7 +239,7 @@ parts:
   ant_gnss:
     function: Internal GPS/Galileo ceramic patch / FPC antenna (U.FL)
     manufacturer: Taoglas
-    mpn: FXP611 (U.FL receptacle on PCB)
+    mpn: FXP611
     package: U.FL receptacle, 2.6 x 2.6 x 1.25 mm
     size: [2.6, 2.6, 1.25]
     status: secondary

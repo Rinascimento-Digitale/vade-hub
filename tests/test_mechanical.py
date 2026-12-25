@@ -1,32 +1,52 @@
 from hub_mech.cad import build_hub
 from hub_mech.checks import envelope_report, full_report
-from hub_mech.params import ADOPTED, ENVELOPES
+from hub_mech.params import ENVELOPES
 
 
-def test_hub_envelope_fits_all_four_wearables_and_electronics():
+def test_both_hub_envelopes_fit_all_wearables_speakers_and_electronics():
     rep = full_report()
+    assert set(rep["envelopes"].keys()) == {"A", "B"}
     for key, env in rep["envelopes"].items():
         assert env["ok"], f"Envelope {key} failed: {env['problems']}"
 
 
-def test_closed_cad_bounding_box_and_internal_non_collision():
-    env = ENVELOPES[ADOPTED]
-    asm, cradle, lid, _ = build_hub(ADOPTED)
-    bb = asm.bounding_box().size
-    assert abs(bb.X - env.case_x) < 0.5
-    assert abs(bb.Y - env.case_y) < 0.5
-    assert abs(bb.Z - env.case_z) < 0.5
-    assert cradle.volume > 1000.0
-    assert lid.volume > 500.0
-    by_label = {c.label: c for c in asm.children}
-    # Battery and 4-layer L-PCB must not intersect each other or protrude outside cradle floor
-    assert (by_label["cell_3500mAh"] & by_label["main_pcb_4layer"]).volume == 0.0
-    # Docked wearables must not collide with one another
-    assert (by_label["docked_vade_lens"] & by_label["docked_manent_ring"]).volume == 0.0
-    assert (by_label["docked_manent_ring"] & by_label["docked_manent_clip_L"]).volume == 0.0
-    assert (by_label["docked_manent_ring"] & by_label["docked_manent_clip_R"]).volume == 0.0
+def test_closed_cad_bounding_box_and_strict_zero_intersection_for_both_variants():
+    for key, env in ENVELOPES.items():
+        asm, cradle, lid, _ = build_hub(key)
+        bb = asm.bounding_box().size
+        assert abs(bb.X - env.case_x) < 0.5
+        assert abs(bb.Y - env.case_y) < 0.5
+        assert abs(bb.Z - env.case_z) < 0.5
+        assert cradle.volume > 1000.0
+        assert lid.volume > 500.0
+        by_label = {c.label: c for c in asm.children}
+        # Every internal module and every docked wearable must have zero 3D interference with the sculpted cradle
+        for child_lbl in (
+            "cell_3500mAh",
+            "main_pcb_4layer",
+            "speaker_box_L",
+            "speaker_box_R",
+            "docked_vade_lens",
+            "docked_manent_ring",
+            "docked_manent_clip_L",
+            "docked_manent_clip_R",
+        ):
+            vol = (cradle & by_label[child_lbl]).volume
+            assert vol < 1e-3, f"Envelope {key}: cradle intersects {child_lbl} ({vol:.3f} mm^3)"
+        assert (by_label["cell_3500mAh"] & by_label["main_pcb_4layer"]).volume == 0.0
+        assert (by_label["speaker_box_L"] & by_label["docked_manent_clip_L"]).volume == 0.0
+        assert (by_label["speaker_box_R"] & by_label["docked_manent_clip_R"]).volume == 0.0
+        assert (by_label["speaker_box_L"] & by_label["main_pcb_4layer"]).volume == 0.0
+        assert (by_label["speaker_box_R"] & by_label["main_pcb_4layer"]).volume == 0.0
+        assert (by_label["docked_vade_lens"] & by_label["docked_manent_ring"]).volume == 0.0
+        assert (by_label["docked_manent_ring"] & by_label["docked_manent_clip_L"]).volume == 0.0
+        assert (by_label["docked_manent_ring"] & by_label["docked_manent_clip_R"]).volume == 0.0
+        if env.has_eink:
+            assert (cradle & by_label["rear_eink_2in13"]).volume < 1e-3
+            assert (by_label["rear_eink_2in13"] & by_label["cell_3500mAh"]).volume == 0.0
+            assert (by_label["rear_eink_2in13"] & by_label["main_pcb_4layer"]).volume == 0.0
 
 
 def test_loaded_pocket_mass_stays_under_200g_smartphone_benchmark():
-    e = envelope_report(ADOPTED)
-    assert e["mass"]["total_loaded_pocket_g"] <= 190.0
+    assert envelope_report("A")["mass"]["total_loaded_pocket_g"] <= 190.0
+    assert envelope_report("B")["mass"]["total_loaded_pocket_g"] <= 200.0

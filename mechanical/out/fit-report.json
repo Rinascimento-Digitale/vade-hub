@@ -3,6 +3,8 @@
   "envelopes": {
     "A": {
       "envelope": "A",
+      "variant": "pure",
+      "has_eink": false,
       "ok": true,
       "problems": [],
       "case_mm": [
@@ -28,7 +30,14 @@
           "spare": 1.74,
           "bottom_spare": 0.42
         },
-        "clip_well_z_spare": 0.5
+        "clip_well_z_spare": 0.5,
+        "speaker_chamber_spare_mm": [
+          3.0,
+          1.0,
+          3.0
+        ],
+        "rear_floor_solid_wall_mm": 1.8,
+        "eink_recess_spare_mm": 0.0
       },
       "wearable_clearances": {
         "vade_lens_B_margin_mm": [
@@ -54,6 +63,8 @@
         ],
         "wall_ring_to_clip_mm": 6.25,
         "wall_clip_to_case_mm": 5.2,
+        "front_pcb_to_clip_mm": 3.0,
+        "spk_to_clip_wall_mm": 1.9,
         "y_spare_mm": 1.2,
         "rear_x_spare_mm": 7.6,
         "cell_xy_spare_mm": [
@@ -62,22 +73,116 @@
         ]
       },
       "area": {
-        "board_mm2": 2529.0,
-        "large_parts_mm2": 2155.7,
-        "free_mm2": 373.3,
-        "small_parts_count": 58,
-        "small_need_mm2": 139.2,
-        "share_of_free": 0.37
+        "board_mm2": 2824.0,
+        "large_parts_mm2": 2260.8,
+        "free_mm2": 563.2,
+        "small_parts_count": 64,
+        "small_need_mm2": 140.8,
+        "share_of_free": 0.25
       },
       "mass": {
         "cell_3500mah_g": 52.0,
         "modem_and_antennas_g": 11.5,
-        "pcb_and_ics_g": 20.6,
+        "speakers_and_mics_g": 3.2,
+        "pcb_and_ics_g": 22.3,
         "pogo_magnets_hinge_g": 9.5,
+        "eink_rear_module_g": 0.0,
         "enclosure_g": 60.5,
-        "hub_empty_g": 154.1,
+        "hub_empty_g": 159.0,
         "all_four_wearables_g": 25.9,
-        "total_loaded_pocket_g": 180.0
+        "total_loaded_pocket_g": 184.9
+      }
+    },
+    "B": {
+      "envelope": "B",
+      "variant": "eink",
+      "has_eink": true,
+      "ok": true,
+      "problems": [],
+      "case_mm": [
+        116.0,
+        78.0,
+        25.8
+      ],
+      "z_stacks": {
+        "internal_z_mm": 20.9,
+        "rear_lower_z_mm": 11.1,
+        "front_lower_z_mm": 8.2,
+        "battery_z": {
+          "used": 8.24,
+          "spare": 2.86
+        },
+        "rear_pcb_z": {
+          "used": 5.7,
+          "spare": 5.4,
+          "bottom_spare": 0.6
+        },
+        "front_pcb_z": {
+          "used": 6.46,
+          "spare": 1.74,
+          "bottom_spare": 0.42
+        },
+        "clip_well_z_spare": 0.5,
+        "speaker_chamber_spare_mm": [
+          3.0,
+          1.0,
+          3.0
+        ],
+        "rear_floor_solid_wall_mm": 1.5,
+        "eink_recess_spare_mm": 0.05
+      },
+      "wearable_clearances": {
+        "vade_lens_B_margin_mm": [
+          2.0,
+          1.5,
+          0.8
+        ],
+        "manent_clip_margin_mm": [
+          2.8,
+          3.6,
+          0.6
+        ],
+        "manent_ring_us13_margin_mm": [
+          3.3,
+          1.0,
+          2.5
+        ]
+      },
+      "xy_tiling": {
+        "inner_xy_mm": [
+          112.4,
+          74.4
+        ],
+        "wall_ring_to_clip_mm": 6.25,
+        "wall_clip_to_case_mm": 5.2,
+        "front_pcb_to_clip_mm": 3.0,
+        "spk_to_clip_wall_mm": 1.9,
+        "y_spare_mm": 1.2,
+        "rear_x_spare_mm": 7.6,
+        "cell_xy_spare_mm": [
+          2.0,
+          1.0
+        ]
+      },
+      "area": {
+        "board_mm2": 2824.0,
+        "large_parts_mm2": 2368.2,
+        "free_mm2": 455.8,
+        "small_parts_count": 82,
+        "small_need_mm2": 180.4,
+        "share_of_free": 0.4
+      },
+      "mass": {
+        "cell_3500mah_g": 52.0,
+        "modem_and_antennas_g": 11.5,
+        "speakers_and_mics_g": 3.2,
+        "pcb_and_ics_g": 22.3,
+        "pogo_magnets_hinge_g": 9.5,
+        "eink_rear_module_g": 8.4,
+        "enclosure_g": 63.2,
+        "hub_empty_g": 170.1,
+        "all_four_wearables_g": 25.9,
+        "total_loaded_pocket_g": 196.0
       }
     }
   }

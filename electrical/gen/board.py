@@ -1,8 +1,9 @@
 """4-layer FR4 L-shaped mainboard floorplan and collision check for Vade Hub.
 
-Two connected rectangular regions that clear the full-depth Left and Right Manent clip wells:
-- Rear-Right Wing (45.0 x 37.0 mm, under Vade lens bay): Quectel EG25-G LTE modem + Murata Wi-Fi + nRF5340 LE Audio hub
-- Front-Center Stem (32.0 x 27.0 mm, under Manent ring post): OSD32MP157C Linux SiP + 8 GB eMMC + BQ25895 + USB-C + nano-SIM
+Two connected rectangular regions that clear the full-depth Left and Right Manent clip wells
+and the front-firing stereo micro-speaker chambers:
+- Rear-Right Wing (45.0 x 37.0 mm, under Vade lens bay): Quectel EG25-G LTE modem + Wi-Fi + nRF5340 LE Audio + E-Ink FPC (B)
+- Front-Center Stem (38.0 x 27.0 mm, under Manent ring post): OSD32MP157C SiP + eMMC + BQ25895 + stereo MAX98357A + mics + slider + USB-C + SIM
 """
 import json
 from dataclasses import asdict, dataclass
@@ -30,10 +31,10 @@ class Placed:
 def floorplan(key: str = ADOPTED) -> dict:
     env = ENVELOPES[key]
     rx, ry = env.pcb_rear_x, env.pcb_rear_y    # 45.0 x 37.0 mm
-    fx, fy = env.pcb_front_x, env.pcb_front_y  # 32.0 x 27.0 mm
+    fx, fy = env.pcb_front_x, env.pcb_front_y  # 38.0 x 27.0 mm
 
     items = [
-        # Rear-Right Wing (45 x 37 mm): Cellular + LE Audio + Wi-Fi
+        # Rear-Right Wing (45 x 37 mm): Cellular + LE Audio + Wi-Fi (Top F) & Slot switches + E-Ink FPC (Bottom B)
         Placed("U11", "Quectel EG25-G LTE", "rear", "F", 17.5, 16.0, 32.0, 29.0, "rf"),
         Placed("AE2", "LTE U.FL", "rear", "F", 38.5, 4.5, 2.6, 2.6, "rf"),
         Placed("AE3", "GNSS U.FL", "rear", "F", 38.5, 9.5, 2.6, 2.6, "rf"),
@@ -41,21 +42,29 @@ def floorplan(key: str = ADOPTED) -> dict:
         Placed("AE4", "BLE Ant", "rear", "F", 42.5, 27.5, 1.6, 0.8, "ble"),
         Placed("U10", "Wi-Fi 1DX", "rear", "F", 38.5, 33.2, 8.1, 4.6, "rf"),
         Placed("AE1", "Wi-Fi Ant", "rear", "F", 29.5, 34.0, 1.6, 0.8, "rf"),
-        # 4x per-slot 5V switches on rear bottom face near pogo harnesses
+        # Rear bottom face: 4x per-slot 5V switches + Variant B 24-pin E-Ink ZIF FPC connector
         Placed("U4", "SW_RING", "rear", "B", 8.0, 33.0, 2.9, 2.8, "power"),
         Placed("U5", "SW_CLIPL", "rear", "B", 14.0, 33.0, 2.9, 2.8, "power"),
         Placed("U6", "SW_CLIPR", "rear", "B", 20.0, 33.0, 2.9, 2.8, "power"),
         Placed("U7", "SW_LENS", "rear", "B", 26.0, 33.0, 2.9, 2.8, "power"),
+        Placed("J3", "E-Ink FPC24 (Env B)", "rear", "B", 16.0, 14.0, 14.9, 3.5, "ui"),
 
-        # Front-Center Stem (32 x 27 mm, underneath Manent ring post): Linux SiP + USB-C + nano-SIM + Charger
-        Placed("U8", "OSD32MP157C SiP", "front", "F", 10.2, 9.8, 18.0, 18.0, "ic"),
-        Placed("U3", "BQ25895", "front", "F", 25.5, 5.5, 4.0, 4.0, "power"),
-        Placed("L1", "2.2uH Chg", "front", "F", 25.5, 11.2, 2.5, 2.0, "power"),
-        Placed("U2", "BQ27441", "front", "F", 25.5, 15.8, 4.0, 2.5, "power"),
-        Placed("J1", "USB-C", "front", "F", 25.5, 22.6, 8.94, 7.30, "ui"),
-        # Bottom face of Front-Center Stem: 8 GB eMMC + push-push nano-SIM
-        Placed("U9", "8GB eMMC", "front", "B", 9.0, 9.0, 13.0, 11.5, "ic"),
-        Placed("J2", "Nano-SIM", "front", "B", 23.8, 18.5, 14.3, 13.1, "rf"),
+        # Front-Center Stem (38 x 30.5 mm, front edge y=30.5 at Y_cad=-37.0 mm right behind front case wall):
+        Placed("U8", "OSD32MP157C SiP", "front", "F", 9.8, 9.8, 18.0, 18.0, "ic"),
+        Placed("U3", "BQ25895", "front", "F", 23.0, 4.5, 4.0, 4.0, "power"),
+        Placed("L1", "2.2uH Chg", "front", "F", 23.0, 9.5, 2.5, 2.0, "power"),
+        Placed("U2", "BQ27441", "front", "F", 23.0, 14.0, 4.0, 2.5, "power"),
+        Placed("U14", "TPS22919 VMIC", "front", "F", 29.5, 4.5, 2.0, 2.1, "audio"),
+        Placed("U15", "MAX98357A L", "front", "F", 34.5, 5.0, 3.0, 3.0, "audio"),
+        Placed("U16", "MAX98357A R", "front", "F", 34.5, 10.5, 3.0, 3.0, "audio"),
+        Placed("MK1", "Mic L T5838", "front", "F", 2.8, 28.2, 3.5, 2.65, "audio"),
+        Placed("SW2", "Rec Slider", "front", "F", 9.5, 28.5, 6.7, 2.6, "ui"),
+        Placed("J1", "USB-C", "front", "F", 24.5, 26.2, 8.94, 7.30, "ui"),
+        Placed("SW1", "Action Btn", "front", "F", 31.0, 28.8, 2.6, 1.6, "ui"),
+        Placed("MK2", "Mic R T5838", "front", "F", 35.3, 28.2, 3.5, 2.65, "audio"),
+        # Bottom face of Front-Center Stem: push-push nano-SIM at front-left (X=-8.5) + 8 GB eMMC at right-rear
+        Placed("J2", "Nano-SIM", "front", "B", 10.5, 23.2, 14.3, 13.1, "rf"),
+        Placed("U9", "8GB eMMC", "front", "B", 26.0, 10.0, 13.0, 11.5, "ic"),
     ]
     return {
         "envelope": key,
@@ -92,7 +101,6 @@ def render_svg(fp: dict) -> str:
     rx, ry = fp["rear_mm"]
     fx, fy = fp["front_mm"]
     pad = 26
-    # Draw Rear-Right wing above, connected on left-bottom to Front-Center stem
     rox, roy = pad + 18 * s, pad + 16
     fox, foy = pad, roy + ry * s
     w = int(rox + rx * s + pad)
@@ -103,6 +111,7 @@ def render_svg(fp: dict) -> str:
         "rf": ("#7c2d12", "#ffedd5"),
         "ble": ("#14532d", "#dcfce7"),
         "power": ("#713f12", "#fef9c3"),
+        "audio": ("#991b1b", "#fee2e2"),
         "ui": ("#4c1d95", "#ede9fe"),
     }
     out = [
@@ -121,7 +130,7 @@ def render_svg(fp: dict) -> str:
         dash = ' stroke-dasharray="4,3"' if it["side"] == "B" else ""
         op = ' fill-opacity="0.45"' if it["side"] == "B" else ""
         out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{iw:.1f}" height="{ih:.1f}" rx="3" fill="{fill}"{op} stroke="{stroke}" stroke-width="1.4"{dash}/>')
-        out.append(f'<text x="{x + iw / 2:.1f}" y="{y + ih / 2 + 3:.1f}" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#111">{it["label"]}</text>')
+        out.append(f'<text x="{x + iw / 2:.1f}" y="{y + ih / 2 + 3:.1f}" text-anchor="middle" font-family="sans-serif" font-size="7.8" fill="#111">{it["label"]}</text>')
 
     out.append(f'<text x="18" y="{h - 10}" font-family="sans-serif" font-size="10" fill="#555">Rear wing ({rx}×{ry} mm, under lens bay) + Front stem ({fx}×{fy} mm, under ring post). Dashed = bottom face.</text>')
     out.append('</svg>')

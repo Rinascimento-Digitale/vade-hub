@@ -1,4 +1,4 @@
-"""Electrical checks and BOM generator for Vade Hub."""
+"""Electrical checks, hardware recording privacy-LED enforcement check, variant A/B DNP check, and BOM generator."""
 import csv
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -27,7 +27,7 @@ def compare(path: Path) -> list[str]:
     return out
 
 
-def check_erc_pin_matrix(comps) -> list[str]:
+def check_erc_pin_matrix(comps, tag: str) -> list[str]:
     pin_types: dict[str, list[tuple[str, str, str]]] = {}
     for c in comps:
         if c.dnp:
@@ -43,59 +43,85 @@ def check_erc_pin_matrix(comps) -> list[str]:
         po = [r for r, _, e in plist if e == "power_out"]
         out_pp = [r for r, _, e in plist if e == "output"]
         if len(po) > 1:
-            errs.append(f"net {net} shorts multiple power_out drivers: {po}")
+            errs.append(f"[{tag}] net {net} shorts multiple power_out drivers: {po}")
         if "power_in" in etypes and len(po) == 0:
-            errs.append(f"power_in net {net} has no power_out or PWR_FLAG driver")
+            errs.append(f"[{tag}] power_in net {net} has no power_out or PWR_FLAG driver")
         if len(out_pp) > 1:
-            errs.append(f"net {net} shorts multiple push-pull outputs: {out_pp}")
+            errs.append(f"[{tag}] net {net} shorts multiple push-pull outputs: {out_pp}")
         if len(out_pp) >= 1 and len(po) >= 1:
-            errs.append(f"net {net} shorts push-pull output {out_pp} to power_out {po}")
+            errs.append(f"[{tag}] net {net} shorts push-pull output {out_pp} to power_out {po}")
     return errs
 
 
 def lint() -> list[str]:
-    comps = build()
-    nets = netlist(comps)
-    out = [f"net {n} has a single pin" for n, pins in nets.items() if len(pins) < 2]
-    refs = [c.ref for c in comps]
-    out += [f"duplicate reference {r}" for r in set(refs) if refs.count(r) > 1]
-    out += check_erc_pin_matrix(comps)
+    out = []
+    for variant in ("A", "B"):
+        comps = build(variant=variant)
+        nets = netlist(comps)
+        out += [f"[{variant}] net {n} has a single pin" for n, pins in nets.items() if len(pins) < 2]
+        refs = [c.ref for c in comps]
+        out += [f"[{variant}] duplicate reference {r}" for r in set(refs) if refs.count(r) > 1]
+        out += check_erc_pin_matrix(comps, variant)
 
-    with_cap = {c.nets["1"] for c in comps if c.sym.name == "C" and c.nets["2"] == "GND" and not c.dnp}
-    for c in comps:
-        if c.sym.prefix in ("U", "J"):
-            for p in c.sym.pins:
-                net = c.nets.get(p.number)
-                if p.etype == "power_in" and net not in ("GND", None) and net not in with_cap:
-                    out.append(f"{c.ref} pin {p.name} ({net}) has no decoupling capacitor")
+        with_cap = {c.nets["1"] for c in comps if c.sym.name == "C" and c.nets["2"] == "GND" and not c.dnp}
+        for c in comps:
+            if c.dnp:
+                continue
+            if c.sym.prefix in ("U", "J", "MK"):
+                for p in c.sym.pins:
+                    net = c.nets.get(p.number)
+                    if p.etype == "power_in" and net not in ("GND", None) and net not in with_cap:
+                        out.append(f"[{variant}] {c.ref} pin {p.name} ({net}) has no decoupling capacitor")
 
-    # Verify all 4 wearable charging bays expose symmetric GND - VBUS_<BAY> - GND through individual current-limit switches
-    for bay in DOCK_BAYS:
-        contacts = [c for c in comps if c.ref.startswith(f"J_{bay}_")]
-        expected = ["GND", f"VBUS_{bay}", "GND"]
-        if [c.nets["1"] for c in contacts] != expected:
-            out.append(f"bay {bay} contacts do not match symmetric {expected}")
-        switches = [c for c in comps if c.value == "STMPS2151STR" and c.nets.get("5") == f"VBUS_{bay}"]
-        if len(switches) != 1 or switches[0].nets.get("1") != "V5V_DOCK":
-            out.append(f"bay {bay} lacks dedicated STMPS2151STR switch on V5V_DOCK")
+        # Verify all 4 wearable charging bays expose symmetric GND - VBUS_<BAY> - GND
+        for bay in DOCK_BAYS:
+            contacts = [c for c in comps if c.ref.startswith(f"J_{bay}_")]
+            expected = ["GND", f"VBUS_{bay}", "GND"]
+            if [c.nets["1"] for c in contacts] != expected:
+                out.append(f"[{variant}] bay {bay} contacts do not match symmetric {expected}")
+            switches = [c for c in comps if c.value == "STMPS2151STR" and c.nets.get("5") == f"VBUS_{bay}"]
+            if len(switches) != 1 or switches[0].nets.get("1") != "V5V_DOCK":
+                out.append(f"[{variant}] bay {bay} lacks dedicated STMPS2151STR switch on V5V_DOCK")
 
-    # Verify LE Audio CIS 32.768 kHz master crystal is fitted
-    if not any(c.value == "32.768 kHz" and not c.dnp for c in comps):
-        out.append("32.768 kHz crystal must be fitted for nRF5340 LE Audio CIS master timing")
+        # Verify LE Audio CIS 32.768 kHz master crystal is fitted
+        if not any(c.value == "32.768 kHz" and not c.dnp for c in comps):
+            out.append(f"[{variant}] 32.768 kHz crystal must be fitted for nRF5340 LE Audio CIS master timing")
 
-    # Verify zero display connectors exist (screenless phone principle!)
-    if any("MIPI" in n or "DSI" in n or "LCD" in n for n in nets):
-        out.append("Vade Hub must remain strictly screenless (no LCD/DSI nets)")
+        # Verify Plaud/Manent-Card 1.8V stereo mics + hardware-enforced recording privacy LED + stereo speakerphone
+        by_ref = {c.ref: c for c in comps}
+        if by_ref["U14"].nets["1"] != "V1V8" or by_ref["U14"].nets["6"] != "VMIC_HUB" or by_ref["U14"].nets["5"] != "VMIC_QOD":
+            out.append(f"[{variant}] TPS22919 U14 must switch 1.8V V1V8 -> VMIC_HUB with QOD on Pin 5")
+        if by_ref["MK1"].nets["7"] != "VMIC_HUB" or by_ref["MK2"].nets["7"] != "VMIC_HUB":
+            out.append(f"[{variant}] Stereo T5838 microphones MK1/MK2 must be powered solely from 1.8V VMIC_HUB")
+        if by_ref["MK1"].nets["2"] == by_ref["MK2"].nets["2"]:
+            out.append(f"[{variant}] MK1 and MK2 SELECT pins must be opposite (GND vs VMIC_HUB) for stereo PDM")
+        if (by_ref["Q2"].nets != {"1": "VMIC_HUB", "2": "GND", "3": "REC_LED_K"}
+                or by_ref["D2"].nets != {"1": "REC_LED_K", "2": "REC_LED_A"}
+                or set(by_ref["R16"].nets.values()) != {"VSYS", "REC_LED_A"}):
+            out.append(f"[{variant}] Recording privacy LED D2 must be hard-wired to VMIC_HUB via Q2 gate -> D2 -> R16 -> VSYS")
+        if by_ref["SPK1"].dnp or by_ref["SPK2"].dnp or by_ref["U15"].dnp or by_ref["U16"].dnp:
+            out.append(f"[{variant}] Stereo MAX98357A speakerphone amps and speakers must be fitted on all variants")
+        if by_ref["J3"].nets.get("8") != "GND":
+            out.append(f"[{variant}] GDEY0213B74 Pin 8 (BS1) must be strapped to GND for 4-wire SPI")
 
-    out += [f"{c.ref} has no package" for c in comps if not c.sym.virtual and c.sym.name != "PAD"
-            and not c.fields.get("Package") and not c.fields.get("MPN")]
+        # Verify zero backlit video display interfaces exist, and rear bistable E-Ink is DNP on Variant A and fitted on B
+        if any(tok in n for n in nets for tok in ("MIPI", "DSI", "LCD", "OLED", "HDMI")):
+            out.append(f"[{variant}] No backlit LCD/OLED/MIPI-DSI video screen nets allowed")
+        eink_parts = [by_ref["J3"], by_ref["SW3"], by_ref["SW4"], by_ref["Q1"], by_ref["L4"]]
+        if variant == "A" and not all(p.dnp for p in eink_parts):
+            out.append("[A] Variant A (Pure) must mark rear E-Ink connector, boost, and rear buttons DNP")
+        if variant == "B" and any(p.dnp for p in eink_parts):
+            out.append("[B] Variant B (Charta) must populate rear E-Ink connector, boost, and rear buttons")
+
+        out += [f"[{variant}] {c.ref} has no package" for c in comps if not c.sym.virtual and c.sym.name != "PAD"
+                and not c.fields.get("Package") and not c.fields.get("MPN")]
     return out
 
 
-def write_bom(path: Path):
+def write_bom(path: Path, variant: str = "B"):
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = {}
-    for c in build():
+    for c in build(variant=variant):
         if c.sym.virtual or c.sym.name == "PAD":
             continue
         key = (c.sym.name, c.value, c.fields.get("MPN", ""), c.fields.get("Package", ""), c.dnp)
@@ -118,7 +144,7 @@ if __name__ == "__main__":
     xml = ROOT / "electrical" / "out" / "netlist.xml"
     if xml.exists():
         problems += compare(xml)
-    n, lines = write_bom(ROOT / "electrical" / "out" / "bom.csv")
+    n, lines = write_bom(ROOT / "electrical" / "out" / "bom.csv", variant="B")
     print(f"BOM: {n} parts on {lines} lines -> electrical/out/bom.csv")
     if problems:
         for p in problems:

@@ -1,13 +1,15 @@
 # Open questions
 
 1. **Cellular SAR & internal FPC antenna detuning:** measure `Taoglas FXUB63` return loss along the
-   polycarbonate side/rear wall with the `3,500 mAh` cell and docked wearables in place, and verify
-   specific absorption rate (SAR) compliance for in-pocket VoLTE calls.
-2. **Interchangeable ring-post sleeve:** `manent-ring` bore ranges from `18.13 mm` (US 8) to
-   `22.20 mm` (US 13); design a snap-fit slip-over polycarbonate collar around a common `17.6 mm`
-   core post + extended spring shoe stroke so one hub SKU fits all ring sizes.
-3. **Dock full-charge auto-shutoff:** read per-wearable SoC over BLE (or sense < 3 mA tail current)
-   so `OSD32MP157C` disables `BQ25895` `OTG` 5.1 V boost once all docked wearables reach 100%,
-   avoiding continuous boost quiescent current in the pocket.
-4. **Thermal dissipation during USB-C fast charge:** limit `BQ25895` input current to 1.5 A inside
-   the closed polycarbonate shell until internal NTC rise under simultaneous LTE + charging is measured.
+   side/rear wall with the `3,500 mAh` cell, docked wearables, and Variant B's rear E-Ink panel in
+   place, and verify specific absorption rate (SAR) compliance for in-pocket VoLTE calls.
+2. **Full-duplex acoustic echo cancellation (AEC) on tabletop speakerphone:** tune WebRTC / SpeexDSP
+   AEC between the front `CMS-151135` stereo micro-speakers (`±35 mm`) and the `T5838` stereo PDM
+   microphones (`±16.25 mm`, `32.5 mm` baseline), and verify silicone boot sealing around the speaker gasket ports so
+   internal case vibration does not couple directly into `MK1`/`MK2`.
+3. **Interchangeable ring-post sleeve:** `manent-ring` bore ranges from `18.13 mm` (US 8) to
+   `22.20 mm` (US 13); validate snap-fit polycarbonate sleeves around the `17.63 mm` core post.
+4. **Dock full-charge auto-shutoff:** read per-wearable SoC over BLE so `OSD32MP157C` disables
+   `BQ25895` `OTG` 5.1 V boost (`DOCK_BOOST_EN=0`) once all docked wearables reach 100%.
+5. **Rear E-Ink cover lens impact resistance (Variant B):** test `0.50–0.55 mm` chemically
+   strengthened anti-glare aluminosilicate glass over `GDEY0213B74` against pocket keys and coins.

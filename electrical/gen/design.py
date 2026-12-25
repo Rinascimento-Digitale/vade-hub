@@ -1,14 +1,20 @@
-"""The Vade Hub circuit as data: screenless cellular pocket phone & 4-device dock.
+"""The Vade Hub circuit as data: cellular pocket hub, 4-device dock, Plaud/Manent-Card recorder & speakerphone.
 
-Datasheet-verified power & audio topology:
-1. Power & USB-C: 3500 mAh LiPo + high-side 10 mOhm shunt (SRP/SRN) for BQ27441-G1 Impedance Track gauge +
-   TI BQ25895 (3.9 A charger + GPIO-controlled DOCK_BOOST_EN 5.1 V PMID OTG boost).
-2. Four isolated 5 V charging bays (STMPS2151 active-high current-limited switches -> GND-VBUS-GND contacts):
-   RING, CLIPL, CLIPR, LENS.
+Supports both mechanical/electrical variants on one shared 4-layer L-shaped FR4 PCB:
+- Variant A (`pure`, adopted): zero exterior screen.
+- Variant B (`eink` / *Charta*): adds a rear 2.13-inch 250x122 monochrome bistable E-Ink display
+  (Good Display GDEY0213B74 / SSD1680, 0 mW static hold) + 2 flush rear tactile buttons (DNP on Variant A).
+
+Both variants include:
+1. Power & USB-C: 3500 mAh LiPo + high-side 10 mOhm shunt (SRP/SRN) for BQ27441-G1 gauge + TI BQ25895 charger/boost.
+2. Four isolated 5 V charging bays (STMPS2151 active-high switches -> symmetric GND-VBUS-GND contacts).
 3. Headless Linux Compute: Octavo OSD32MP157C-512M-BAA SiP + 8 GB eMMC + Murata LBEE5KL1DX SDIO Wi-Fi.
 4. Cellular & GNSS: Quectel EG25-G (4G LTE Cat 4 + VoLTE + GPS/Galileo) + nano-SIM + wake-on-ring.
-5. BLE 5.4 & LE Audio CIS Hub: Nordic nRF5340-QKAA (VDD=VDDH=3.3V Normal Voltage mode) with two separate
-   digital audio ports (I2S0 to Linux SAI, PDM/I2S1 PCM bridge to EG25-G VoLTE).
+5. BLE 5.4 & LE Audio CIS Hub: Nordic nRF5340-QKAA bridging VoLTE PCM and Linux SAI to wearable CIS streams.
+6. Standalone Tabletop Recorder & Speakerphone (replaces Manent Card / Plaud Note):
+   - 2x TDK InvenSense T5838 stereo far-field PDM MEMS microphones + physical vermilion slide switch (Alps SSSS811101)
+   - Hardware-wired recording privacy LED (D2) across VMIC_HUB (impossible to power mics without lighting D2)
+   - 2x Analog Devices MAX98357A Class-D I2S amplifiers driving 2x CUI CMS-151135-078SP-67 sealed micro-speakers.
 """
 from collections import defaultdict
 
@@ -20,6 +26,7 @@ SHEETS = [
     ("linux_wifi", "OSD32MP157C Linux SiP, 8 GB eMMC and SDIO Wi-Fi"),
     ("cellular", "Quectel EG25-G LTE/VoLTE/GNSS modem and nano-SIM"),
     ("ble_audio_ui", "nRF5340 LE Audio CIS hub controller, Hall lid sensor and UI"),
+    ("recorder_eink", "Plaud/Manent-Card stereo mics, MAX98357A speakerphone and optional rear E-Ink"),
 ]
 
 TYPES = {"pi": "power_in", "po": "power_out", "p": "passive", "i": "input", "o": "output",
@@ -33,10 +40,14 @@ def ic(name, prefix, spec, width=33.02):
 
 R, C, L = (two_pin(n, p) for n, p in (("R", "R"), ("C", "C"), ("L", "L")))
 LED = two_pin("LED", "D")
+DIODE = ic("DIODE", "D", "1 K p L\n2 A p R", width=10.16)
 XTAL = two_pin("XTAL", "Y")
 XTAL4 = ic("XTAL4", "Y", "1 X1 p L\n3 X2 p R\n2 CASE p L\n4 CASE p R", width=10.16)
 SW = two_pin("SW", "SW")
+SPEAKER = two_pin("SPEAKER", "SPK")
 CELL = two_pin("CELL", "BT")
+NFET = ic("NFET", "Q", "1 G i L\n2 S p R\n3 D p R", width=12.70)
+DUAL_OR_DIODE = ic("BAT54C", "D", "1 AN1 p L\n2 AN2 p L\n3 CAT p R", width=12.70)
 PAD = SymDef("PAD", "TP", (Pin("1", "~", "passive", "L"),), width=5.08)
 CONTACT = SymDef("CONTACT", "J", (Pin("1", "~", "passive", "L"),), width=5.08)
 ANT = SymDef("ANTENNA", "AE", (Pin("1", "FEED", "passive", "L"),), width=10.16)
@@ -97,6 +108,68 @@ SLOT_SW = ic("STMPS2151STR", "U", """
 5 OUT po R
 """, width=17.78)
 
+LOAD_SW = ic("TPS22919DCKR", "U", """
+1 IN pi L
+2 GND pi L
+3 ON i L
+4 NC nc R
+5 QOD p R
+6 VOUT po R
+""", width=17.78)
+
+MIC_PDM = ic("T5838", "MK", """
+7 VDD pi L
+3 GND pi L
+2 SELECT i L
+6 CLK i R
+1 DATA t R
+5 THSEL i L
+4 WAKE o R
+""", width=17.78)
+
+SPK_AMP = ic("MAX98357A", "U", """
+7 VDD pi L
+8 VDD2 pi L
+3 GND pi L
+11 GND2 pi L
+15 GND3 pi L
+17 EP pi L
+4 SD_MODE_N i L
+2 GAIN i L
+16 BCLK i L
+14 LRCLK i L
+1 DIN i L
+9 OUTP o R
+10 OUTN o R
+""", width=22.86)
+
+EINK_FPC = ic("GDEY0213B74_FPC24", "J", """
+1 NC1 nc L
+2 GDR o R
+3 RESE i R
+4 NC4 nc L
+5 VSH2 nc R
+6 TSCL nc L
+7 TSDA nc L
+8 BS1 i L
+9 BUSY o L
+10 RES_N i L
+11 DC i L
+12 CS_N i L
+13 D0_SCK i L
+14 D1_MOSI i L
+15 VDDIO pi L
+16 VCI pi L
+17 VSS pi L
+18 VDDD po R
+19 VPP nc R
+20 VSH1 p R
+21 PREVGH p R
+22 VSL p R
+23 PREVGL p R
+24 VCOM p R
+""", width=25.40)
+
 SIP = ic("OSD32MP157C-512M", "U", """
 1 VIN pi L
 2 VDD3V3 po R
@@ -148,6 +221,20 @@ SIP = ic("OSD32MP157C-512M", "U", """
 48 UART_DBG_TX o L
 49 UART_DBG_RX i L
 50 DOCK_BOOST_EN o L
+51 SAI2_SD_SPK o R
+52 SPK_AMP_EN o L
+53 SPKPHONE_MIC_EN o L
+54 REC_SLIDE_IN i L
+55 PDM_HUB_CLK o R
+56 PDM_HUB_DIN i R
+57 EINK_SPI_SCK o R
+58 EINK_SPI_MOSI o R
+59 EINK_CS_N o R
+60 EINK_DC o R
+61 EINK_RST_N o R
+62 EINK_BUSY i R
+63 EINK_BTN_PREV_N i L
+64 EINK_BTN_OK_N i L
 """, width=38.10)
 
 EMMC = ic("THGBMDG6C1LBAIL", "U", """
@@ -244,8 +331,9 @@ HALL = ic("DRV5032", "U", "1 VCC pi L\n2 GND pi L\n3 OUT o R", width=15.24)
 DOCK_BAYS = ("RING", "CLIPL", "CLIPR", "LENS")
 
 
-def build() -> list[Component]:
+def build(variant: str = "B") -> list[Component]:
     comps: list[Component] = []
+    eink_dnp = (variant == "A")
 
     def add(ref, sym, val, sheet, nets, mpn="", mfr="", pkg="", note="", dnp=False):
         fields = {}
@@ -260,7 +348,6 @@ def build() -> list[Component]:
         comps.append(Component(ref, sym, val, sheet, nets, fields, dnp))
 
     # --- Sheet 1: USB-C, 3500 mAh cell, high-side BQ27441 gauge, BQ25895 charger/boost ---
-    # Only passive/battery rails get PWR_FLAG; VBUS_USB, VSYS, V5V_DOCK, V3V3, V1V8 already have power_out drivers!
     add("#FLG1", FLAG, "PWR_FLAG", "power_usb", {"1": "GND"})
 
     add("J1", USBC, "USB4105-GF-A", "power_usb", {
@@ -275,7 +362,6 @@ def build() -> list[Component]:
     }, mpn="USBLC6-2SC6", mfr="STMicroelectronics", pkg="SOT23-6", note="USB-C ESD array")
     add("C1", C, "4.7uF", "power_usb", {"1": "VBUS_USB", "2": "GND"}, pkg="0603", note="VBUS input decoupling")
 
-    # High-side 10 mOhm current sense between battery pack positive (VBAT_CELL) and charger BAT node (VBAT)
     add("BT1", CELL, "3500 mAh LiPo", "power_usb", {"1": "VBAT_CELL", "2": "GND"},
         mpn="GRP683656-3500", mfr="Grepow", pkg="Pouch 56x36x6.8 mm", note="12.95 Wh primary pocket cell")
     add("R3", R, "10mR", "power_usb", {"1": "VBAT_CELL", "2": "VBAT"}, pkg="0603",
@@ -336,8 +422,13 @@ def build() -> list[Component]:
         "42": "EN_RING", "43": "EN_CLIPL", "44": "EN_CLIPR", "45": "EN_LENS",
         "46": "FAULT_DOCK", "47": "LID_OPEN",
         "48": "UART_DBG_TX", "49": "UART_DBG_RX", "50": "DOCK_BOOST_EN",
+        "51": "I2S_SPK_DOUT", "52": "SPK_AMP_EN", "53": "SPKPHONE_MIC_EN", "54": "REC_SLIDE",
+        "55": "PDM_HUB_CLK", "56": "PDM_HUB_DIN",
+        "57": "EINK_SPI_SCK", "58": "EINK_SPI_MOSI", "59": "EINK_CS_N",
+        "60": "EINK_DC", "61": "EINK_RST_N", "62": "EINK_BUSY",
+        "63": "EINK_BTN_PREV_N", "64": "EINK_BTN_OK_N",
     }, mpn="OSD32MP157C-512M-BAA", mfr="Octavo Systems", pkg="BGA-400 18x18",
-        note="Dual Cortex-A7 Linux SiP (3.3V VDD IO bank for BLE/dock control; 1.8V rail for eMMC/Wi-Fi IO)")
+        note="Dual Cortex-A7 Linux SiP (3.3V IO bank for BLE/dock/speaker amps/E-Ink; 1.8V IO bank for eMMC/Wi-Fi/T5838 PDM mics)")
     add("C12", C, "10uF", "linux_wifi", {"1": "VSYS", "2": "GND"}, pkg="0603", note="SiP VIN bulk cap")
     add("C13", C, "4.7uF", "linux_wifi", {"1": "V3V3", "2": "GND"}, pkg="0402", note="VDD3V3 cap")
     add("C14", C, "4.7uF", "linux_wifi", {"1": "V1V8", "2": "GND"}, pkg="0402", note="VDD1V8 cap")
@@ -355,7 +446,7 @@ def build() -> list[Component]:
         "4": "EMMC_CLK", "5": "EMMC_CMD",
         "6": "EMMC_D0", "7": "EMMC_D1", "8": "EMMC_D2", "9": "EMMC_D3",
         "10": "SYS_NRST",
-    }, mpn="THGBMDG6C1LBAIL", mfr="Kioxia", pkg="WFBGA-153", note="Linux OS & offline voice buffer")
+    }, mpn="THGBMDG6C1LBAIL", mfr="Kioxia", pkg="WFBGA-153", note="Linux OS & offline Plaud/Manent recordings")
     add("C17", C, "1uF", "linux_wifi", {"1": "V3V3", "2": "GND"}, pkg="0402", note="eMMC VCC cap")
     add("C18", C, "100nF", "linux_wifi", {"1": "V1V8", "2": "GND"}, pkg="0402", note="eMMC VCCQ cap")
 
@@ -402,7 +493,7 @@ def build() -> list[Component]:
         "21": "BLE_SPI_SCK", "22": "BLE_SPI_MOSI", "23": "BLE_SPI_MISO", "24": "BLE_SPI_CS",
         "25": "BLE_WAKE", "26": "HUB_LED_A",
     }, mpn="nRF5340-QKAA", mfr="Nordic Semiconductor", pkg="aQFN-94 7x7",
-        note="Normal Voltage 3.3V mode (VDD=VDDH=V3V3); bridges Linux SAI and EG25-G PCM (via SPIM/I2S bridge) to LE Audio CIS")
+        note="Normal Voltage 3.3V mode (VDD=VDDH=V3V3); bridges Linux SAI and EG25-G PCM to LE Audio CIS")
     add("C23", C, "4.7uF", "ble_audio_ui", {"1": "V3V3", "2": "GND"}, pkg="0402", note="nRF5340 VDD bulk cap")
     add("C24", C, "100nF", "ble_audio_ui", {"1": "V3V3", "2": "GND"}, pkg="0402", note="nRF5340 VDDH high-freq cap")
     add("L2", L, "10uH", "ble_audio_ui", {"1": "BLE_DCC", "2": "BLE_DECD"}, pkg="0603", mpn="LQM18PN100MFR",
@@ -426,24 +517,171 @@ def build() -> list[Component]:
         mpn="DRV5032FAEDBZR", mfr="Texas Instruments", pkg="SOT-23", note="Lid open/close wake sensor")
     add("C31", C, "100nF", "ble_audio_ui", {"1": "V3V3", "2": "GND"}, pkg="0402", note="Hall sensor decoupling")
 
-    # STPMIC1A PONKEYn has an internal pull-up to VBAT/VIN; no external V3V3 pull-up so cold boot works cleanly
     add("SW1", SW, "EVP-BB", "ble_audio_ui", {"1": "PWR_BTN_N", "2": "GND"},
-        mpn="EVPBB2A9B000", mfr="Panasonic", pkg="SMD 2.6x1.6", note="Exterior pocket button to STPMIC1A PONKEYn")
+        mpn="EVPBB2A9B000", mfr="Panasonic", pkg="SMD 2.6x1.6",
+        note="Exterior action button (answer speakerphone call, drop recording bookmark, hold power)")
     add("C33", C, "100nF", "ble_audio_ui", {"1": "PWR_BTN_N", "2": "GND"}, pkg="0402", note="Button ESD/debounce")
     add("R11", R, "1.5k", "ble_audio_ui", {"1": "HUB_LED_A", "2": "HUB_LED_R"}, pkg="0402",
-        note="Pinhole LED resistor (~1.0 mA from 3.3V GPIO into 1.8V Vf red LED)")
+        note="Status pinhole LED resistor (~1.0 mA)")
     add("D1", LED, "SML-P11VT", "ble_audio_ui", {"1": "GND", "2": "HUB_LED_R"},
-        mpn="SML-P11VT", mfr="Rohm", pkg="0402", note="Single discreet pinhole LED (zero screen)")
+        mpn="SML-P11VT", mfr="Rohm", pkg="0402", note="Status / charge pinhole LED")
 
     for idx, net in enumerate(("BLE_SWDIO", "BLE_SWDCLK", "UART_DBG_TX", "UART_DBG_RX", "V3V3", "GND"), start=1):
         add(f"TP{idx}", PAD, net, "ble_audio_ui", {"1": net}, pkg="Pad 1.0 mm", note="Debug / SWD pad")
+
+    # --- Sheet 6: Tabletop Plaud/Manent-Card stereo mics, MAX98357A speakerphone & optional rear E-Ink ---
+    # 6A. Physical vermilion slide switch (SW2) OR speakerphone GPIO -> TPS22919 load switch (U14) -> VMIC_HUB
+    add("SW2", SW, "SSSS811101", "recorder_eink", {"1": "V3V3", "2": "REC_SLIDE"},
+        mpn="SSSS811101", mfr="Alps Alpine", pkg="SMD slide 6.7x2.6",
+        note="Physical vermilion slide switch for instant Plaud / Manent-Card tabletop meeting recording")
+    add("R14", R, "100k", "recorder_eink", {"1": "REC_SLIDE", "2": "GND"}, pkg="0402",
+        note="Pulls REC_SLIDE low when physical recording slider is off")
+    add("C40", C, "100nF", "recorder_eink", {"1": "REC_SLIDE", "2": "GND"}, pkg="0402",
+        note="Slide switch ESD/debounce cap")
+    add("R21", R, "100k", "recorder_eink", {"1": "SPKPHONE_MIC_EN", "2": "GND"}, pkg="0402",
+        note="Keeps speakerphone mic enable low during cold boot")
+    add("D3", DUAL_OR_DIODE, "BAT54C", "recorder_eink", {
+        "1": "REC_SLIDE", "2": "SPKPHONE_MIC_EN", "3": "HUB_MIC_EN",
+    }, mpn="BAT54C,215", mfr="Nexperia", pkg="SOT-23",
+        note="Hardware OR: powers VMIC_HUB (and privacy LED D2) on either physical slider SW2 or speakerphone call")
+    add("R15", R, "100k", "recorder_eink", {"1": "HUB_MIC_EN", "2": "GND"}, pkg="0402",
+        note="Ensures TPS22919 stays off when both SW2 and SPKPHONE_MIC_EN are off")
+
+    add("U14", LOAD_SW, "TPS22919DCKR", "recorder_eink", {
+        "1": "V1V8", "2": "GND", "3": "HUB_MIC_EN", "4": None, "5": "VMIC_QOD", "6": "VMIC_HUB",
+    }, mpn="TPS22919DCKR", mfr="Texas Instruments", pkg="SC70-6",
+        note="Switches 1.8V V1V8 onto VMIC_HUB (T5838 VDD max is 1.98V); Pin 5 QOD discharges rail when off")
+    add("R22", R, "100R", "recorder_eink", {"1": "VMIC_HUB", "2": "VMIC_QOD"}, pkg="0402",
+        note="Quick-output-discharge resistor on Pin 5 QOD so VMIC_HUB and Q2 gate drop to 0 V immediately")
+    add("C34", C, "1uF", "recorder_eink", {"1": "VMIC_HUB", "2": "GND"}, pkg="0402",
+        note="VMIC_HUB 1.8V bulk decoupling")
+    add("C35", C, "100nF", "recorder_eink", {"1": "VMIC_HUB", "2": "GND"}, pkg="0402",
+        note="VMIC_HUB 1.8V high-frequency decoupling")
+
+    # Hardware-enforced recording privacy LED (exact Manent-Card topology):
+    # Q2 gate is hard-wired to 1.8V VMIC_HUB (PMZB290UNE2 Vgs(th) < 0.95 V), sinking current from VSYS (3.0-4.2 V)
+    # through R16 + D2 (Vf=1.8 V). Physically impossible to power MK1/MK2 without lighting D2!
+    add("R16", R, "2.2k", "recorder_eink", {"1": "VSYS", "2": "REC_LED_A"}, pkg="0402",
+        note="Supplies recording privacy LED D2 from VSYS (0.55-1.1 mA across full LiPo range)")
+    add("D2", LED, "SML-P11UT", "recorder_eink", {"1": "REC_LED_K", "2": "REC_LED_A"},
+        mpn="SML-P11UT", mfr="Rohm", pkg="0402",
+        note="Hardware-enforced recording privacy LED (Vf=1.8 V): cathode switched solely by VMIC_HUB via Q2")
+    add("Q2", NFET, "PMZB290UNE2", "recorder_eink", {"1": "VMIC_HUB", "2": "GND", "3": "REC_LED_K"},
+        mpn="PMZB290UNE2", mfr="Nexperia", pkg="DFN1006B-3",
+        note="Gate tied directly to 1.8V VMIC_HUB (Vgs(th)<0.95V): zero GPIO override possible")
+
+    # Stereo far-field 1.8V PDM MEMS microphones (32.5 mm front-edge acoustic baseline)
+    add("MK1", MIC_PDM, "T5838", "recorder_eink", {
+        "7": "VMIC_HUB", "3": "GND", "2": "GND",
+        "6": "PDM_HUB_CLK", "1": "PDM_HUB_DIN", "5": "GND", "4": None,
+    }, mpn="MMICT5838-00-012", mfr="TDK InvenSense", pkg="LGA 3.5x2.65",
+        note="Left far-field 1.8V PDM mic (SELECT=GND -> Left slot; WAKE unused, push-pull left open)")
+    add("MK2", MIC_PDM, "T5838", "recorder_eink", {
+        "7": "VMIC_HUB", "3": "GND", "2": "VMIC_HUB",
+        "6": "PDM_HUB_CLK", "1": "PDM_HUB_DIN", "5": "GND", "4": None,
+    }, mpn="MMICT5838-00-012", mfr="TDK InvenSense", pkg="LGA 3.5x2.65",
+        note="Right far-field 1.8V PDM mic (SELECT=VMIC_HUB -> Right slot; WAKE unused, push-pull left open)")
+
+    # 6B. Stereo Class-D I2S speakerphone & ringtone amplifiers + sealed 15x11x3.5 mm micro-speakers
+    add("R17", R, "100k", "recorder_eink", {"1": "SPK_AMP_EN", "2": "GND"}, pkg="0402",
+        note="Holds MAX98357A stereo amps in < 1 uA shutdown during standby")
+    add("R18", R, "20k", "recorder_eink", {"1": "SPK_AMP_EN", "2": "SPK_R_SD"}, pkg="0402",
+        note="20k upper leg with 10k || 100k(internal) = 9.09k centers Right SD_MODE at 1.031 V inside 0.825-1.245 V window")
+    add("R19", R, "10k", "recorder_eink", {"1": "SPK_R_SD", "2": "GND"}, pkg="0402",
+        note="10k lower leg of Right-channel SD_MODE divider on U16")
+
+    add("U15", SPK_AMP, "MAX98357A", "recorder_eink", {
+        "7": "VSYS", "8": "VSYS", "3": "GND", "11": "GND", "15": "GND", "17": "GND",
+        "4": "SPK_AMP_EN", "2": "VSYS",
+        "16": "I2S_SCK", "14": "I2S_LRCK", "1": "I2S_SPK_DOUT",
+        "9": "SPK_L_P", "10": "SPK_L_N",
+    }, mpn="MAX98357AETE+T", mfr="Analog Devices", pkg="TQFN-16 3x3",
+        note="Left speakerphone amp (SD_MODE=3.3V -> Left; GAIN=VSYS -> +6 dB, ~0.5 W safe for 0.7 W 8-ohm speaker)")
+    add("C36", C, "10uF", "recorder_eink", {"1": "VSYS", "2": "GND"}, pkg="0603", note="Left speaker amp bulk cap")
+    add("C37", C, "100nF", "recorder_eink", {"1": "VSYS", "2": "GND"}, pkg="0402", note="Left speaker amp HF cap")
+    add("SPK1", SPEAKER, "CMS-151135", "recorder_eink", {"1": "SPK_L_P", "2": "SPK_L_N"},
+        mpn="CMS-151135-078SP-67", mfr="CUI Devices", pkg="Box 15x11x3.5 mm",
+        note="Left front-firing IP67 sealed 8-ohm 0.7 W RMS micro-speaker box")
+
+    add("U16", SPK_AMP, "MAX98357A", "recorder_eink", {
+        "7": "VSYS", "8": "VSYS", "3": "GND", "11": "GND", "15": "GND", "17": "GND",
+        "4": "SPK_R_SD", "2": "VSYS",
+        "16": "I2S_SCK", "14": "I2S_LRCK", "1": "I2S_SPK_DOUT",
+        "9": "SPK_R_P", "10": "SPK_R_N",
+    }, mpn="MAX98357AETE+T", mfr="Analog Devices", pkg="TQFN-16 3x3",
+        note="Right speakerphone amp (SD_MODE=1.03V -> Right; GAIN=VSYS -> +6 dB, ~0.5 W safe for 0.7 W 8-ohm speaker)")
+    add("C38", C, "10uF", "recorder_eink", {"1": "VSYS", "2": "GND"}, pkg="0603", note="Right speaker amp bulk cap")
+    add("C39", C, "100nF", "recorder_eink", {"1": "VSYS", "2": "GND"}, pkg="0402", note="Right speaker amp HF cap")
+    add("SPK2", SPEAKER, "CMS-151135", "recorder_eink", {"1": "SPK_R_P", "2": "SPK_R_N"},
+        mpn="CMS-151135-078SP-67", mfr="CUI Devices", pkg="Box 15x11x3.5 mm",
+        note="Right front-firing IP67 sealed 8-ohm 0.7 W RMS micro-speaker box")
+
+    # 6C. Variant B only (DNP on Variant A): Official 24-pin GDEY0213B74 / SSD1680 2.13" bistable E-Ink + 30V boost
+    add("J3", EINK_FPC, "GDEY0213B74", "recorder_eink", {
+        "1": None, "2": "EINK_GDR", "3": "EINK_RESE", "4": None, "5": None, "6": None, "7": None,
+        "8": "GND", "9": "EINK_BUSY", "10": "EINK_RST_N", "11": "EINK_DC", "12": "EINK_CS_N",
+        "13": "EINK_SPI_SCK", "14": "EINK_SPI_MOSI", "15": "V3V3", "16": "V3V3", "17": "GND",
+        "18": "EINK_VDDD", "19": None, "20": "EINK_VSH", "21": "EINK_VGH",
+        "22": "EINK_VSL", "23": "EINK_VGL", "24": "EINK_VCOM",
+    }, mpn="505110-2491", mfr="Molex", pkg="FPC-24 0.5mm", dnp=eink_dnp,
+        note="Official GDEY0213B74 24-pin FPC (Pin 8 BS1=GND selects 4-wire SPI; DNP on Variant A Pure)")
+    add("R24", R, "10k", "recorder_eink", {"1": "EINK_CS_N", "2": "V3V3"}, pkg="0402", dnp=eink_dnp,
+        note="E-Ink SPI CS pull-up")
+    add("C41", C, "1uF", "recorder_eink", {"1": "V3V3", "2": "GND"}, pkg="0402", dnp=eink_dnp,
+        note="E-Ink VCI/VDDIO decoupling")
+    add("C42", C, "1uF", "recorder_eink", {"1": "EINK_VDDD", "2": "GND"}, pkg="0402", dnp=eink_dnp,
+        note="SSD1680 internal 1.8V VDDD LDO cap")
+    add("L4", L, "10uH", "recorder_eink", {"1": "V3V3", "2": "EINK_SW"},
+        mpn="VLS201610HBX-100M-1", mfr="TDK", pkg="0806", dnp=eink_dnp,
+        note="SSD1680 10 uH 0.54 A boost inductor per Good Display DESPI-C02 reference")
+    add("Q1", NFET, "Si1308EDL", "recorder_eink", {"1": "EINK_GDR", "2": "EINK_RESE", "3": "EINK_SW"},
+        mpn="Si1308EDL-T1-GE3", mfr="Vishay", pkg="SOT-323", dnp=eink_dnp,
+        note="30 V Vds N-MOSFET for +-20 V SSD1680 boost switching")
+    add("R27", R, "10k", "recorder_eink", {"1": "EINK_GDR", "2": "GND"}, pkg="0402", dnp=eink_dnp,
+        note="Keeps E-Ink boost FET off in deep sleep")
+    add("R20", R, "0.47R", "recorder_eink", {"1": "EINK_RESE", "2": "GND"}, pkg="0402", dnp=eink_dnp,
+        note="SSD1680 boost current-sense resistor")
+    add("D4", DIODE, "MBR0530", "recorder_eink", {"1": "EINK_VGH", "2": "EINK_SW"},
+        mpn="MBR0530", mfr="onsemi", pkg="SOD-123", dnp=eink_dnp, note="Positive +20 V PREVGH rectifier (1=K, 2=A)")
+    add("C43", C, "1uF/50V", "recorder_eink", {"1": "EINK_VGH", "2": "GND"}, pkg="0603", dnp=eink_dnp,
+        note="50 V X7R 0603 PREVGH reservoir cap")
+    add("C49", C, "1uF/50V", "recorder_eink", {"1": "EINK_SW", "2": "EINK_NEG_PUMP"}, pkg="0603", dnp=eink_dnp,
+        note="50 V X7R 0603 inverting charge-pump flying cap for PREVGL")
+    add("D5", DIODE, "MBR0530", "recorder_eink", {"1": "GND", "2": "EINK_NEG_PUMP"},
+        mpn="MBR0530", mfr="onsemi", pkg="SOD-123", dnp=eink_dnp, note="Negative pump clamp (1=K=GND, 2=A)")
+    add("D6", DIODE, "MBR0530", "recorder_eink", {"1": "EINK_NEG_PUMP", "2": "EINK_VGL"},
+        mpn="MBR0530", mfr="onsemi", pkg="SOD-123", dnp=eink_dnp, note="Negative -20 V PREVGL rectifier (1=K, 2=A)")
+    add("C44", C, "1uF/50V", "recorder_eink", {"1": "EINK_VGL", "2": "GND"}, pkg="0603", dnp=eink_dnp,
+        note="50 V X7R 0603 PREVGL reservoir cap")
+    add("C45", C, "1uF/50V", "recorder_eink", {"1": "EINK_VSH", "2": "GND"}, pkg="0603", dnp=eink_dnp,
+        note="50 V X7R 0603 VSH1 cap")
+    add("C46", C, "1uF/50V", "recorder_eink", {"1": "EINK_VSL", "2": "GND"}, pkg="0603", dnp=eink_dnp,
+        note="50 V X7R 0603 VSL cap")
+    add("C50", C, "1uF/50V", "recorder_eink", {"1": "EINK_VCOM", "2": "GND"}, pkg="0603", dnp=eink_dnp,
+        note="50 V X7R 0603 VCOM cap")
+
+    add("SW3", SW, "EVP-BB", "recorder_eink", {"1": "EINK_BTN_PREV_N", "2": "GND"},
+        mpn="EVPBB2A9B000", mfr="Panasonic", pkg="SMD 2.6x1.6", dnp=eink_dnp,
+        note="Rear E-Ink page/reject tactile button (Variant B only)")
+    add("R25", R, "10k", "recorder_eink", {"1": "EINK_BTN_PREV_N", "2": "V3V3"}, pkg="0402", dnp=eink_dnp,
+        note="Rear button pull-up")
+    add("C47", C, "100nF", "recorder_eink", {"1": "EINK_BTN_PREV_N", "2": "GND"}, pkg="0402", dnp=eink_dnp,
+        note="Rear button debounce")
+
+    add("SW4", SW, "EVP-BB", "recorder_eink", {"1": "EINK_BTN_OK_N", "2": "GND"},
+        mpn="EVPBB2A9B000", mfr="Panasonic", pkg="SMD 2.6x1.6", dnp=eink_dnp,
+        note="Rear E-Ink confirm/QR tactile button (Variant B only)")
+    add("R26", R, "10k", "recorder_eink", {"1": "EINK_BTN_OK_N", "2": "V3V3"}, pkg="0402", dnp=eink_dnp,
+        note="Rear button pull-up")
+    add("C48", C, "100nF", "recorder_eink", {"1": "EINK_BTN_OK_N", "2": "GND"}, pkg="0402", dnp=eink_dnp,
+        note="Rear button debounce")
 
     return comps
 
 
 def netlist(comps: list[Component] | None = None) -> dict[str, set[tuple[str, str]]]:
     nets: dict[str, set[tuple[str, str]]] = defaultdict(set)
-    for c in build() if comps is None else comps:
+    for c in build(variant="B") if comps is None else comps:
         for pnum, net in c.nets.items():
             if net is not None:
                 nets[net].add((c.ref, pnum))
