@@ -102,7 +102,7 @@ def lint() -> list[str]:
         if by_ref["SPK1"].dnp or by_ref["SPK2"].dnp or by_ref["U15"].dnp or by_ref["U16"].dnp:
             out.append(f"[{variant}] Stereo MAX98357A speakerphone amps and speakers must be fitted on all variants")
         if by_ref["J3"].nets.get("8") != "GND":
-            out.append(f"[{variant}] GDEY0213B74 Pin 8 (BS1) must be strapped to GND for 4-wire SPI")
+            out.append(f"[{variant}] GDEY037T03 Pin 8 (BS1) must be strapped to GND for 4-wire SPI")
 
         # Verify zero backlit video display interfaces exist, and rear bistable E-Ink is DNP on Variant A and fitted on B
         if any(tok in n for n in nets for tok in ("MIPI", "DSI", "LCD", "OLED", "HDMI")):

@@ -42,12 +42,14 @@ Laying the closed Vade Hub on a meeting table or desk replaces a separate **Mane
   hard-wired directly to `VMIC_HUB` (`1.8 V`) with zero GPIO in series: **neither physical slider
   nor firmware speakerphone mode can power the hub microphones without lighting the recording LED**.
 
-## Variant B (*Charta*): Flush rear 2.13-inch bistable E-Ink (`+1.3 mm`)
+## Variant B (*Charta*): Flush rear 3.7-inch (`416×240`) bistable E-Ink (`+1.3 mm`)
 
-- Mounts a `Good Display GDEY0213B74` (`250×122 px`, `SSD1680`, **0 mW static hold**) + `0.50 mm`
-  matte anti-glare cover glass flush inside a `1.6 mm` exterior pocket on the **solid rear/bottom
-  backplate** (`floor_z = 3.1 mm`, keeping `1.5 mm` solid structural aluminum behind the panel).
-- Mounting on the solid backplate instead of the clamshell lid eliminates any 24-conductor FPC
-  crossing the hinge, keeps the pebble distraction-free when resting lid-up, and lets you flip it
-  face-down on a table to read the Plaud recording timer, caller ID, train/boarding QR code, or
-  4-wearable charge bars.
+- Mounts a `Good Display GDEY037T03` (`3.7"`, `416×240 px`, `UC8253`, 4-grayscale + `0.3 s` fast
+  partial refresh, `81.54 × 47.04 mm` active area, `93.0 × 53.0 × 1.02 mm` module, **0 mW static hold**)
+  + `0.50 mm` matte anti-glare cover glass flush inside a `1.6 mm` exterior pocket on the **solid
+  rear/bottom backplate** (`floor_z = 3.1 mm`, keeping `1.5 mm` solid structural aluminum behind the
+  panel and `11.5 mm` solid bezel inside the `R12` corners).
+- Covering **3.4× more active surface** than a `2.13"` badge without adding a single tenth of a
+  millimetre in thickness, the `3.7"` e-paper sheet comfortably displays live Plaud meeting bullet
+  points, daily calendar agenda, full messages, boarding QR passes, and 4-wearable charge bars while
+  remaining completely reflective, feed-free, and zero-hinge-ribbon.

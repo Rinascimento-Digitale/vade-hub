@@ -51,8 +51,8 @@ def z_stacks(env, parts: dict) -> dict:
         round(env.spk_chamber_z - spk_h, 2),
     ]
 
-    # Variant B rear E-Ink structural backing wall check
-    eink_panel_t = parts["parts"]["eink_panel"]["size"][2] + 0.50  # 1.05 mm panel + 0.50 mm matte cover glass
+    # Variant B rear 3.7" E-Ink structural backing wall check
+    eink_panel_t = round(parts["parts"]["eink_panel"]["size"][2] + 0.50, 2)  # 1.02 mm panel + 0.50 mm matte cover glass = 1.52 mm
     eink_backwall_mm = round(env.floor_z - env.eink_recess_z, 2)
     eink_depth_spare = round(env.eink_recess_z - eink_panel_t, 2) if env.has_eink else 0.0
 
@@ -172,8 +172,8 @@ def mass_estimate(env, parts: dict) -> dict:
     speakers_and_mics_g = 3.2   # 2x CMS-151135 sealed micro-speakers (2 x 1.4 g) + dual mics & slider
     pcb_and_ics_g = round(env.pcb_area_mm2 * 0.0032 + 13.3, 1)
     pogo_magnets_hinge_g = 9.5
-    eink_g = 8.4 if env.has_eink else 0.0  # GDEY0213B74 2.13" e-paper + anti-glare cover glass + FPC
-    enclosure_g = 63.2 if env.has_eink else 60.5
+    eink_g = 13.6 if env.has_eink else 0.0  # GDEY037T03 3.7" e-paper (81.5x47.0 mm active) + anti-glare cover glass + FPC
+    enclosure_g = 60.8 if env.has_eink else 60.5  # larger 93x53 mm rear E-Ink pocket removes ~2.4 g of aluminum vs 2.13"
     hub_empty_g = round(
         cell_g + modem_and_antennas_g + speakers_and_mics_g + pcb_and_ics_g + pogo_magnets_hinge_g + eink_g + enclosure_g,
         1,

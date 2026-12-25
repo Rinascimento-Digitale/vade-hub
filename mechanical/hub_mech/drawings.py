@@ -40,8 +40,8 @@ def draw_layout(key: str = ADOPTED) -> str:
 
         f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="{env.corner_r * s:.1f}" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>',
 
-        # Dashed outline of Variant B rear 2.13" E-Ink window on backplate
-        f'<rect x="{cx - 59.2 * s / 2:.1f}" y="{top_cy - 4 * s - 29.2 * s / 2:.1f}" width="{59.2 * s:.1f}" height="{29.2 * s:.1f}" rx="8" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>',
+        # Dashed outline of Variant B rear 3.7" (93.0 x 53.0 mm) E-Ink window on backplate
+        f'<rect x="{cx - 93.0 * s / 2:.1f}" y="{top_cy - 3 * s - 53.0 * s / 2:.1f}" width="{93.0 * s:.1f}" height="{53.0 * s:.1f}" rx="11" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4"/>',
 
         # Rear Upper Bay: Vade lens pince-nez
         f'<rect x="{ls_x:.1f}" y="{ls_y:.1f}" width="{ls_w:.1f}" height="{ls_h:.1f}" rx="18" fill="#e0f2fe" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.8"/>',
@@ -89,13 +89,13 @@ def draw_layout(key: str = ADOPTED) -> str:
         f'Front edge: Stereo Speakers (L/R) · 2× T5838 Mics · Vermilion Rec Slider + HW Privacy LED · SIM · USB-C</text>',
 
         # Side cross-section schematic (Y-Z)
-        f'<text x="20" y="352" font-family="sans-serif" font-size="11.2" font-weight="bold">Y–Z Cross-section (24.5 mm Env A / 25.8 mm Env B with flush rear 2.13" bistable E-Ink)</text>',
+        f'<text x="20" y="352" font-family="sans-serif" font-size="11.2" font-weight="bold">Y–Z Cross-section (24.5 mm Env A / 25.8 mm Env B with flush rear 3.7" 416×240 bistable E-Ink)</text>',
         f'<rect x="{sx0:.1f}" y="{sec_y0:.1f}" width="{sec_w:.1f}" height="{sec_h:.1f}" rx="14" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>',
         f'<rect x="{sx0 + 10:.1f}" y="{sec_y0 + 8:.1f}" width="{sec_w * 0.54:.1f}" height="34" rx="5" fill="#bae6fd" stroke="#0284c7"/>',
         f'<text x="{sx0 + 10 + sec_w * 0.27:.1f}" y="{sec_y0 + 28:.1f}" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0c4a6e">Vade lens (8.6 mm Z)</text>',
         f'<rect x="{sx0 + 10:.1f}" y="{sec_y0 + 48:.1f}" width="{sec_w * 0.54:.1f}" height="40" rx="5" fill="#fde68a" stroke="#b45309"/>',
         f'<text x="{sx0 + 10 + sec_w * 0.27:.1f}" y="{sec_y0 + 71:.1f}" text-anchor="middle" font-family="sans-serif" font-size="9.2" fill="#78350f">3500 mAh + LTE + Linux (11.1 mm Z)</text>',
-        f'<rect x="{sx0 + 36:.1f}" y="{sec_y0 + sec_h - 6:.1f}" width="{sec_w * 0.36:.1f}" height="5" rx="2" fill="#e2e8f0" stroke="#475569" stroke-dasharray="3,2"/>',
+        f'<rect x="{sx0 + 18:.1f}" y="{sec_y0 + sec_h - 6:.1f}" width="{sec_w * 0.68:.1f}" height="5" rx="2" fill="#e2e8f0" stroke="#475569" stroke-dasharray="3,2"/>',
         f'<rect x="{sx0 + sec_w * 0.58:.1f}" y="{sec_y0 + 8:.1f}" width="{sec_w * 0.39:.1f}" height="80" rx="8" fill="#dcfce7" stroke="#15803d"/>',
         f'<text x="{sx0 + sec_w * 0.775:.1f}" y="{sec_y0 + 46:.1f}" text-anchor="middle" font-family="sans-serif" font-size="9.2" fill="#14532d">Clips, Ring &amp; Front</text>',
         f'<text x="{sx0 + sec_w * 0.775:.1f}" y="{sec_y0 + 59:.1f}" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#991b1b">Stereo Speakers/Mics</text>',

@@ -106,10 +106,10 @@ th {{ font-size:11px; text-transform:uppercase; color:var(--cyan); }}
 <body>
 <main>
   <h1>Vade hub — Cellular pocket core, 4-bay dock &amp; Plaud/Manent-Card recorder</h1>
-  <p class="sub">LTE/VoLTE + Linux + LE Audio CIS + stereo speakerphone &amp; far-field mics · Two variants: <strong>A (Pure)</strong> and <strong>B (Charta 2.13" rear E-Ink)</strong>.</p>
+  <p class="sub">LTE/VoLTE + Linux + LE Audio CIS + stereo speakerphone &amp; far-field mics · Two variants: <strong>A (Pure)</strong> and <strong>B (Charta 3.7" 416×240 rear E-Ink)</strong>.</p>
   <div class="cards">
     <div class="card"><div class="k">Variant A · Pure</div><div class="v">116 × 78 × 24.5 mm</div><div class="d">{ea['mass']['total_loaded_pocket_g']} g loaded · zero screen</div></div>
-    <div class="card"><div class="k">Variant B · Charta E-Ink</div><div class="v">116 × 78 × 25.8 mm</div><div class="d">{eb['mass']['total_loaded_pocket_g']} g loaded · rear 2.13" bistable E-Ink</div></div>
+    <div class="card"><div class="k">Variant B · Charta E-Ink</div><div class="v">116 × 78 × 25.8 mm</div><div class="d">{eb['mass']['total_loaded_pocket_g']} g loaded · rear 3.7" 416×240 E-Ink</div></div>
     <div class="card"><div class="k">Standalone Audio</div><div class="v">2× Mics + 2× Spk</div><div class="d">Replaces Manent Card / Plaud + speakerphone</div></div>
     <div class="card"><div class="k">Battery &amp; Runtime</div><div class="v">3,500 mAh (~4.3 d)</div><div class="d">0 mW static E-Ink hold · ~8.5% per suite charge</div></div>
   </div>
@@ -128,7 +128,7 @@ th {{ font-size:11px; text-transform:uppercase; color:var(--cyan); }}
   </div>
 
   <h2>Bay plan and Y–Z cross-section</h2>
-  <figure>{layout_svg}<figcaption>Single-plane dock + front-firing stereo speakers, 32.5 mm stereo mic baseline, vermilion recording slider &amp; optional rear 2.13" E-Ink</figcaption></figure>
+  <figure>{layout_svg}<figcaption>Single-plane dock + front-firing stereo speakers, 32.5 mm stereo mic baseline, vermilion recording slider &amp; optional rear 3.7" 416×240 E-Ink</figcaption></figure>
 
   <h2>Contiguous L-shaped 4-layer FR4 PCB floorplan (zero microvias)</h2>
   <figure>{board_svg}<figcaption>Rear wing (LTE + LE Audio + Wi-Fi + E-Ink FPC) + Front stem (Linux SiP + stereo MAX98357A + mics + slider + USB-C + nano-SIM)</figcaption></figure>

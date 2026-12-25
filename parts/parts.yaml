@@ -1,5 +1,5 @@
 # Single source for public, off-the-shelf (no NDA) components and cell options in Vade Hub.
-# Covers both Envelope A (pure screenless hub) and Envelope B (charta hub with rear 2.13" E-Ink).
+# Covers both Envelope A (pure screenless hub) and Envelope B (charta hub with rear 3.7" E-Ink).
 # Both variants include stereo far-field T5838 microphones, physical recording slide switch with
 # hardware-wired privacy LED (Plaud / Manent-Card tabletop mode), and stereo MAX98357A speakerphone.
 # size: [length, width, height above the board], millimetres.
@@ -109,7 +109,7 @@ parts:
     status: verified
     url: https://tech.alpsalpine.com/e/products/detail/SSSS811101/
   eink_fpc:
-    function: 24-pin 0.5 mm ZIF FPC connector for optional rear 2.13-inch bistable E-Ink (Variant B only)
+    function: 24-pin 0.5 mm ZIF FPC connector for optional rear 3.7-inch bistable E-Ink (Variant B only)
     manufacturer: Molex
     mpn: 505110-2491
     package: SMD 24-pin 0.5 mm right-angle FPC, 14.9 x 3.5 x 1.2 mm
@@ -117,13 +117,13 @@ parts:
     status: verified
     url: https://www.molex.com/
   eink_panel:
-    function: 2.13-inch 250x122 monochrome bistable E-Ink display (SSD1680, 0 mW static hold, Variant B backplate)
+    function: 3.7-inch 416x240 monochrome 4-grayscale bistable E-Ink display (UC8253, 0.3 s partial refresh, 0 mW static hold)
     manufacturer: Good Display
-    mpn: GDEY0213B74
-    package: Glass e-paper panel + anti-glare cover, 59.2 x 29.2 x 1.05 mm (recessed in Variant B rear floor)
-    size: [59.2, 29.2, 1.05]
+    mpn: GDEY037T03
+    package: Glass e-paper panel + anti-glare cover, 93.0 x 53.0 x 1.02 mm (active 81.54 x 47.04 mm, Variant B rear floor)
+    size: [93.0, 53.0, 1.02]
     status: verified
-    url: https://www.good-display.com/product/391.html
+    url: https://www.good-display.com/product/432.html
   usbc:
     function: USB Type-C 16-pin receptacle (charging + USB Ethernet debug)
     manufacturer: GCT
@@ -173,7 +173,7 @@ parts:
     status: secondary
     url: ""
   inductor_eink:
-    function: SSD1680 E-Ink boost inductor, 10 uH, 0.54 A (Variant B only, Good Display reference value)
+    function: UC8253 E-Ink boost inductor, 10 uH, 0.54 A (Variant B only, Good Display DESPI-C02 reference)
     manufacturer: TDK
     mpn: VLS201610HBX-100M-1
     package: "0806 (2016)"
@@ -181,7 +181,7 @@ parts:
     status: verified
     url: https://product.tdk.com/
   eink_fet:
-    function: 30 V N-channel MOSFET for SSD1680 +-20 V boost stage (Variant B only)
+    function: 30 V N-channel MOSFET for UC8253 +-20 V boost stage (Variant B only)
     manufacturer: Vishay
     mpn: Si1308EDL-T1-GE3
     package: "SOT-323 (SC-70)"

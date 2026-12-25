@@ -45,9 +45,9 @@ def test_closed_cad_bounding_box_and_strict_zero_intersection_for_both_variants(
         assert (by_label["docked_manent_ring"] & by_label["docked_manent_clip_L"]).volume == 0.0
         assert (by_label["docked_manent_ring"] & by_label["docked_manent_clip_R"]).volume == 0.0
         if env.has_eink:
-            assert (cradle & by_label["rear_eink_2in13"]).volume < 1e-3
-            assert (by_label["rear_eink_2in13"] & by_label["cell_3500mAh"]).volume == 0.0
-            assert (by_label["rear_eink_2in13"] & by_label["main_pcb_4layer"]).volume == 0.0
+            assert (cradle & by_label["rear_eink_3in7"]).volume < 1e-3
+            assert (by_label["rear_eink_3in7"] & by_label["cell_3500mAh"]).volume == 0.0
+            assert (by_label["rear_eink_3in7"] & by_label["main_pcb_4layer"]).volume == 0.0
 
 
 def test_loaded_pocket_mass_stays_under_200g_smartphone_benchmark():

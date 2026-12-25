@@ -111,17 +111,20 @@ def build_hub(key: str = ADOPTED):
     )
     cradle = cradle - usbc_cut - sim_cut - rec_slot - spk_grilles
 
-    # 6. Variant B only: Recessed rear/bottom pocket + FPC slot for flush 2.13" bistable E-Ink display
+    # 6. Variant B only: Recessed rear/bottom pocket + FPC slot for flush 3.7" (93.0 x 53.0 mm) bistable E-Ink display
     extra_children = []
     if env.has_eink:
-        eink_pocket = Pos(0, 4.0, z_bot + env.eink_recess_z / 2 - 0.05) * fillet(
-            Box(60.6, 30.6, env.eink_recess_z + 0.1).edges().filter_by(Axis.Z),
-            0.8,
+        eink_pocket = Pos(0, 3.0, z_bot + env.eink_recess_z / 2 - 0.05) * fillet(
+            Box(94.6, 54.6, env.eink_recess_z + 0.1).edges().filter_by(Axis.Z),
+            2.2,
         )
-        eink_fpc_slot = Pos(22.0, 12.0, z_bot + env.floor_z / 2) * Box(6.0, 16.5, env.floor_z + 0.4)
+        eink_fpc_slot = Pos(26.0, 14.0, z_bot + env.floor_z / 2) * Box(6.5, 16.5, env.floor_z + 0.4)
         cradle = cradle - eink_pocket - eink_fpc_slot
-        eink_mod = Pos(0, 4.0, z_bot + 0.80) * Box(59.2, 29.2, 1.50)
-        eink_mod.label = "rear_eink_2in13"
+        eink_mod = Pos(0, 3.0, z_bot + 0.78) * fillet(
+            Box(93.0, 53.0, 1.48).edges().filter_by(Axis.Z),
+            1.8,
+        )
+        eink_mod.label = "rear_eink_3in7"
         extra_children.append(eink_mod)
 
     cradle.label = f"vade_hub_cradle_{key}"

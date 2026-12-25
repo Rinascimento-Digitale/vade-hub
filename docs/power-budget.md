@@ -22,10 +22,10 @@ meeting recording (Plaud / Manent Card replacement) and stereo speakerphone call
 | Tabletop Plaud / Manent-Card recording | Vermilion slider ON → `TPS22919` (`VMIC_HUB`) + `2× T5838` stereo PDM + hardware privacy LED + eMMC log | ~28.0 mA (~125 h continuous!) |
 | VoLTE call via LE Audio (`manent-clip`) | `EG25-G` VoLTE PCM ↔ `nRF5340` LE Audio CIS | ~165 mA |
 | Hands-free speakerphone VoLTE call | `EG25-G` VoLTE + `2× MAX98357A` stereo speakers + `2× T5838` mics + privacy LED | ~275 mA |
-| Rear 2.13" E-Ink static hold (Variant B) | `GDEY0213B74` bistable e-paper showing timer, QR ticket, caller ID, battery bars | **0.0 mA** (`~0.24 mAh/day` for 60 refreshes) |
+| Rear 3.7" E-Ink static hold (Variant B) | `GDEY037T03` `416×240` bistable e-paper showing meeting notes, agenda, QR ticket, battery bars | **0.0 mA** (`~0.28 mAh/day` for 60 refreshes) |
 
 ## Multi-day mixed autonomy
 
 Daily profile: **14 h** LTE + **10 h** home Wi-Fi + **30 min** LE Audio calls + **15 min** speakerphone calls + **1 h** tabletop meeting recording + **40** Genius voice turns + **65% daily recharge** of the wearable suite:
 - **Envelope A (`pure`):** `~717.1 mAh / day` → **~4.9 days per USB-C charge**
-- **Envelope B (`eink` / *Charta*):** `~717.3 mAh / day` → **~4.9 days per USB-C charge** (zero standby penalty from bistable E-Ink)
+- **Envelope B (`eink` / *Charta*):** `~717.4 mAh / day` → **~4.9 days per USB-C charge** (zero standby penalty from bistable E-Ink)

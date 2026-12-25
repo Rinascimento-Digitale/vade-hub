@@ -4,7 +4,7 @@ Plaud/Manent-Card tabletop voice recorder & stereo speakerphone.
 Two variants share the exact same internal docking bays and 4-layer L-shaped FR4 mainboard:
 - Envelope A (`pure`, adopted): 116.0 x 78.0 x 24.5 mm, zero exterior screen.
 - Envelope B (`eink` / *Charta*): 116.0 x 78.0 x 25.8 mm (+1.3 mm rear backplate bay housing a flush
-  2.13-inch 250x122 monochrome bistable E-Ink display + 2 tactile buttons, 0 mW static power).
+  3.7-inch 416x240 monochrome 4-grayscale bistable E-Ink display + 2 tactile buttons, 0 mW static power).
 
 Both envelopes integrate:
 - Front-left and front-right sealed acoustic chambers for 2x 15.0 x 11.0 x 3.5 mm micro-speakers

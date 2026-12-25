@@ -2,8 +2,8 @@
 
 Supports both mechanical/electrical variants on one shared 4-layer L-shaped FR4 PCB:
 - Variant A (`pure`, adopted): zero exterior screen.
-- Variant B (`eink` / *Charta*): adds a rear 2.13-inch 250x122 monochrome bistable E-Ink display
-  (Good Display GDEY0213B74 / SSD1680, 0 mW static hold) + 2 flush rear tactile buttons (DNP on Variant A).
+- Variant B (`eink` / *Charta*): adds a rear 3.7-inch 416x240 monochrome 4-grayscale bistable E-Ink display
+  (Good Display GDEY037T03 / UC8253, 0.3 s fast partial refresh, 0 mW static hold) + 2 flush rear tactile buttons (DNP on Variant A).
 
 Both variants include:
 1. Power & USB-C: 3500 mAh LiPo + high-side 10 mOhm shunt (SRP/SRN) for BQ27441-G1 gauge + TI BQ25895 charger/boost.
@@ -143,7 +143,7 @@ SPK_AMP = ic("MAX98357A", "U", """
 10 OUTN o R
 """, width=22.86)
 
-EINK_FPC = ic("GDEY0213B74_FPC24", "J", """
+EINK_FPC = ic("GDEY037T03_FPC24", "J", """
 1 NC1 nc L
 2 GDR o R
 3 RESE i R
@@ -616,31 +616,31 @@ def build(variant: str = "B") -> list[Component]:
         mpn="CMS-151135-078SP-67", mfr="CUI Devices", pkg="Box 15x11x3.5 mm",
         note="Right front-firing IP67 sealed 8-ohm 0.7 W RMS micro-speaker box")
 
-    # 6C. Variant B only (DNP on Variant A): Official 24-pin GDEY0213B74 / SSD1680 2.13" bistable E-Ink + 30V boost
-    add("J3", EINK_FPC, "GDEY0213B74", "recorder_eink", {
+    # 6C. Variant B only (DNP on Variant A): Official 24-pin GDEY037T03 / UC8253 3.7" (416x240) bistable E-Ink + 30V boost
+    add("J3", EINK_FPC, "GDEY037T03", "recorder_eink", {
         "1": None, "2": "EINK_GDR", "3": "EINK_RESE", "4": None, "5": None, "6": None, "7": None,
         "8": "GND", "9": "EINK_BUSY", "10": "EINK_RST_N", "11": "EINK_DC", "12": "EINK_CS_N",
         "13": "EINK_SPI_SCK", "14": "EINK_SPI_MOSI", "15": "V3V3", "16": "V3V3", "17": "GND",
         "18": "EINK_VDDD", "19": None, "20": "EINK_VSH", "21": "EINK_VGH",
         "22": "EINK_VSL", "23": "EINK_VGL", "24": "EINK_VCOM",
     }, mpn="505110-2491", mfr="Molex", pkg="FPC-24 0.5mm", dnp=eink_dnp,
-        note="Official GDEY0213B74 24-pin FPC (Pin 8 BS1=GND selects 4-wire SPI; DNP on Variant A Pure)")
+        note="Official GDEY037T03 3.7-inch 416x240 24-pin FPC (Pin 8 BS1=GND selects 4-wire SPI; DNP on Variant A Pure)")
     add("R24", R, "10k", "recorder_eink", {"1": "EINK_CS_N", "2": "V3V3"}, pkg="0402", dnp=eink_dnp,
         note="E-Ink SPI CS pull-up")
     add("C41", C, "1uF", "recorder_eink", {"1": "V3V3", "2": "GND"}, pkg="0402", dnp=eink_dnp,
         note="E-Ink VCI/VDDIO decoupling")
     add("C42", C, "1uF", "recorder_eink", {"1": "EINK_VDDD", "2": "GND"}, pkg="0402", dnp=eink_dnp,
-        note="SSD1680 internal 1.8V VDDD LDO cap")
+        note="UC8253 internal VDDD LDO cap")
     add("L4", L, "10uH", "recorder_eink", {"1": "V3V3", "2": "EINK_SW"},
         mpn="VLS201610HBX-100M-1", mfr="TDK", pkg="0806", dnp=eink_dnp,
-        note="SSD1680 10 uH 0.54 A boost inductor per Good Display DESPI-C02 reference")
+        note="UC8253 10 uH 0.54 A boost inductor per Good Display DESPI-C02 reference")
     add("Q1", NFET, "Si1308EDL", "recorder_eink", {"1": "EINK_GDR", "2": "EINK_RESE", "3": "EINK_SW"},
         mpn="Si1308EDL-T1-GE3", mfr="Vishay", pkg="SOT-323", dnp=eink_dnp,
-        note="30 V Vds N-MOSFET for +-20 V SSD1680 boost switching")
+        note="30 V Vds N-MOSFET for +-20 V UC8253 boost switching")
     add("R27", R, "10k", "recorder_eink", {"1": "EINK_GDR", "2": "GND"}, pkg="0402", dnp=eink_dnp,
         note="Keeps E-Ink boost FET off in deep sleep")
-    add("R20", R, "0.47R", "recorder_eink", {"1": "EINK_RESE", "2": "GND"}, pkg="0402", dnp=eink_dnp,
-        note="SSD1680 boost current-sense resistor")
+    add("R20", R, "2.2R", "recorder_eink", {"1": "EINK_RESE", "2": "GND"}, pkg="0402", dnp=eink_dnp,
+        note="UC8253 boost current-sense resistor (DESPI-C02 UltraChip RESE setting)")
     add("D4", DIODE, "MBR0530", "recorder_eink", {"1": "EINK_VGH", "2": "EINK_SW"},
         mpn="MBR0530", mfr="onsemi", pkg="SOD-123", dnp=eink_dnp, note="Positive +20 V PREVGH rectifier (1=K, 2=A)")
     add("C43", C, "1uF/50V", "recorder_eink", {"1": "EINK_VGH", "2": "GND"}, pkg="0603", dnp=eink_dnp,

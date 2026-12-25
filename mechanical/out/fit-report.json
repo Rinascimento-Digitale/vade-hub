@@ -129,7 +129,7 @@
           3.0
         ],
         "rear_floor_solid_wall_mm": 1.5,
-        "eink_recess_spare_mm": 0.05
+        "eink_recess_spare_mm": 0.08
       },
       "wearable_clearances": {
         "vade_lens_B_margin_mm": [
@@ -178,11 +178,11 @@
         "speakers_and_mics_g": 3.2,
         "pcb_and_ics_g": 22.3,
         "pogo_magnets_hinge_g": 9.5,
-        "eink_rear_module_g": 8.4,
-        "enclosure_g": 63.2,
-        "hub_empty_g": 170.1,
+        "eink_rear_module_g": 13.6,
+        "enclosure_g": 60.8,
+        "hub_empty_g": 172.9,
         "all_four_wearables_g": 26.6,
-        "total_loaded_pocket_g": 196.7
+        "total_loaded_pocket_g": 199.5
       }
     }
   }

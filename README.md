@@ -11,8 +11,8 @@ four docked wearables:
 
 ## Two variants on one shared 4-layer FR4 mainboard
 
-- **Envelope A (`pure`, adopted, `116.0 × 78.0 × 24.5 mm`, ~184.5 g loaded):** pure screenless anodized pebble.
-- **Envelope B (`eink` / *Charta*, `116.0 × 78.0 × 25.8 mm`, ~195.8 g loaded):** adds a flush rear **2.13-inch `250×122` bistable monochrome E-Ink window** (`Good Display GDEY0213B74` / `SSD1680`, **0 mW static hold**) + 2 tactile buttons on the solid backplate (zero hinge flex cable!) for meeting recording timer, caller ID, train/boarding QR codes, and 4-wearable battery status.
+- **Envelope A (`pure`, adopted, `116.0 × 78.0 × 24.5 mm`, ~185.6 g loaded):** pure screenless anodized pebble.
+- **Envelope B (`eink` / *Charta*, `116.0 × 78.0 × 25.8 mm`, ~199.5 g loaded):** adds a generous flush rear **3.7-inch `416×240` 4-grayscale bistable E-Ink window** (`Good Display GDEY037T03` / `UC8253`, `81.5 × 47.0 mm` active e-paper, `0.3 s` partial refresh, **0 mW static hold**) + 2 tactile buttons on the solid backplate (zero hinge flex cable!) for meeting summary & recording timer, daily agenda, full messages, boarding QR codes, and 4-wearable battery status.
 
 Both variants include **2× `TDK T5838` stereo far-field 1.8V PDM microphones** (`32.5 mm` front baseline),
 the **physical vermilion slide switch (`Alps SSSS811101`) + hardware-wired recording privacy LED**

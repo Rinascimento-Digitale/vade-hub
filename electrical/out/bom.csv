@@ -6,7 +6,7 @@ C1,1,4.7uF,,,0603,yes,VBUS input decoupling
 BT1,1,3500 mAh LiPo,Grepow,GRP683656-3500,Pouch 56x36x6.8 mm,yes,12.95 Wh primary pocket cell
 R3,1,10mR,,,0603,yes,"High-side Kelvin sense resistor (SRP=VBAT_CELL, SRN=VBAT) per BQ27441-G1 datasheet"
 U2,1,BQ27441-G1,Texas Instruments,BQ27441DRZR-G1A,SON-12,yes,High-side Impedance Track fuel gauge
-C2 C8 C9 C10 C11 C17 C34 C41 C42,9,1uF,,,0402,yes,Gauge decoupling | RING dock output cap | CLIPL dock output cap | CLIPR dock output cap | LENS dock output cap | eMMC VCC cap | VMIC_HUB 1.8V bulk decoupling | E-Ink VCI/VDDIO decoupling | SSD1680 internal 1.8V VDDD LDO cap
+C2 C8 C9 C10 C11 C17 C34 C41 C42,9,1uF,,,0402,yes,Gauge decoupling | RING dock output cap | CLIPL dock output cap | CLIPR dock output cap | LENS dock output cap | eMMC VCC cap | VMIC_HUB 1.8V bulk decoupling | E-Ink VCI/VDDIO decoupling | UC8253 internal VDDD LDO cap
 U3,1,BQ25895,Texas Instruments,BQ25895RTWR,WQFN-24,yes,OTG pin driven by DOCK_BOOST_EN GPIO so 5.1 V PMID boost shuts down once wearables finish charging
 R12 R14 R21 R15 R17,5,100k,,,0402,yes,Keeps 5.1 V OTG boost off during cold reset | Pulls REC_SLIDE low when physical recording slider is off | Keeps speakerphone mic enable low during cold boot | Ensures TPS22919 stays off when both SW2 and SPKPHONE_MIC_EN are off | Holds MAX98357A stereo amps in < 1 uA shutdown during standby
 R13 R5 R6 R9 R19 R24 R27 R25 R26,9,10k,,,0402,yes,Open-drain interrupt pull-up shared by BQ25895 INT_N and BQ27441 GPOUT | TS bias divider | Open-drain dock fault pull-up | Reset pull-up | 10k lower leg of Right-channel SD_MODE divider on U16 | E-Ink SPI CS pull-up | Keeps E-Ink boost FET off in deep sleep | Rear button pull-up
@@ -65,9 +65,9 @@ MK1 MK2,2,T5838,TDK InvenSense,MMICT5838-00-012,LGA 3.5x2.65,yes,"Left far-field
 R18,1,20k,,,0402,yes,20k upper leg with 10k || 100k(internal) = 9.09k centers Right SD_MODE at 1.031 V inside 0.825-1.245 V window
 U15 U16,2,MAX98357A,Analog Devices,MAX98357AETE+T,TQFN-16 3x3,yes,"Left speakerphone amp (SD_MODE=3.3V -> Left; GAIN=VSYS -> +6 dB, ~0.5 W safe for 0.7 W 8-ohm speaker) | Right speakerphone amp (SD_MODE=1.03V -> Right; GAIN=VSYS -> +6 dB, ~0.5 W safe for 0.7 W 8-ohm speaker)"
 SPK1 SPK2,2,CMS-151135,CUI Devices,CMS-151135-078SP-67,Box 15x11x3.5 mm,yes,Left front-firing IP67 sealed 8-ohm 0.7 W RMS micro-speaker box | Right front-firing IP67 sealed 8-ohm 0.7 W RMS micro-speaker box
-J3,1,GDEY0213B74,Molex,505110-2491,FPC-24 0.5mm,yes,Official GDEY0213B74 24-pin FPC (Pin 8 BS1=GND selects 4-wire SPI; DNP on Variant A Pure)
-L4,1,10uH,TDK,VLS201610HBX-100M-1,0806,yes,SSD1680 10 uH 0.54 A boost inductor per Good Display DESPI-C02 reference
-Q1,1,Si1308EDL,Vishay,Si1308EDL-T1-GE3,SOT-323,yes,30 V Vds N-MOSFET for +-20 V SSD1680 boost switching
-R20,1,0.47R,,,0402,yes,SSD1680 boost current-sense resistor
+J3,1,GDEY037T03,Molex,505110-2491,FPC-24 0.5mm,yes,Official GDEY037T03 3.7-inch 416x240 24-pin FPC (Pin 8 BS1=GND selects 4-wire SPI; DNP on Variant A Pure)
+L4,1,10uH,TDK,VLS201610HBX-100M-1,0806,yes,UC8253 10 uH 0.54 A boost inductor per Good Display DESPI-C02 reference
+Q1,1,Si1308EDL,Vishay,Si1308EDL-T1-GE3,SOT-323,yes,30 V Vds N-MOSFET for +-20 V UC8253 boost switching
+R20,1,2.2R,,,0402,yes,UC8253 boost current-sense resistor (DESPI-C02 UltraChip RESE setting)
 D4 D5 D6,3,MBR0530,onsemi,MBR0530,SOD-123,yes,"Positive +20 V PREVGH rectifier (1=K, 2=A) | Negative pump clamp (1=K=GND, 2=A) | Negative -20 V PREVGL rectifier (1=K, 2=A)"
 C43 C49 C44 C45 C46 C50,6,1uF/50V,,,0603,yes,50 V X7R 0603 PREVGH reservoir cap | 50 V X7R 0603 inverting charge-pump flying cap for PREVGL | 50 V X7R 0603 PREVGL reservoir cap | 50 V X7R 0603 VSH1 cap | 50 V X7R 0603 VSL cap | 50 V X7R 0603 VCOM cap

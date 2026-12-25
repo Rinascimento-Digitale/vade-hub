@@ -18,12 +18,12 @@ def main():
     # - 30 min LE Audio VoLTE calls (~165 mA) + 15 min hands-free stereo speakerphone calls (~275 mA)
     # - 1 h tabletop Plaud/Manent-Card stereo meeting recording to eMMC (~28 mA: 2x T5838 + privacy LED + LP audio capture)
     # - 40 Genius AI voice turns (~240 mA x 6 s)
-    # - Variant B 2.13" bistable E-Ink: 0 mW static hold, ~18 mA during 0.8 s refresh (60 refreshes/day = 0.24 mAh/day!)
+    # - Variant B 3.7" bistable E-Ink (GDEY037T03): 0 mW static hold, ~22 mA during 0.3 s partial / 1.5 s fast refresh (~0.28 mAh/day!)
     daily_standby_mah = 14 * 12.2 + 10 * 15.7
     daily_calls_mah = 0.50 * 165.0 + 0.25 * 275.0
     daily_rec_mah = 1.0 * 28.0
     daily_ai_mah = (40 * 6 / 3600.0) * 240.0
-    daily_eink_mah = round((60 * 0.8 / 3600.0) * 18.0, 2)
+    daily_eink_mah = round((60 * 0.75 / 3600.0) * 22.0, 2)
     daily_dock_mah = hub_cost_per_full_suite * 0.65
 
     daily_a = round(daily_standby_mah + daily_calls_mah + daily_rec_mah + daily_ai_mah + daily_dock_mah, 1)
@@ -55,7 +55,7 @@ meeting recording (Plaud / Manent Card replacement) and stereo speakerphone call
 | Tabletop Plaud / Manent-Card recording | Vermilion slider ON → `TPS22919` (`VMIC_HUB`) + `2× T5838` stereo PDM + hardware privacy LED + eMMC log | ~28.0 mA (~125 h continuous!) |
 | VoLTE call via LE Audio (`manent-clip`) | `EG25-G` VoLTE PCM ↔ `nRF5340` LE Audio CIS | ~165 mA |
 | Hands-free speakerphone VoLTE call | `EG25-G` VoLTE + `2× MAX98357A` stereo speakers + `2× T5838` mics + privacy LED | ~275 mA |
-| Rear 2.13" E-Ink static hold (Variant B) | `GDEY0213B74` bistable e-paper showing timer, QR ticket, caller ID, battery bars | **0.0 mA** (`~{daily_eink_mah} mAh/day` for 60 refreshes) |
+| Rear 3.7" E-Ink static hold (Variant B) | `GDEY037T03` `416×240` bistable e-paper showing meeting notes, agenda, QR ticket, battery bars | **0.0 mA** (`~{daily_eink_mah} mAh/day` for 60 refreshes) |
 
 ## Multi-day mixed autonomy
 

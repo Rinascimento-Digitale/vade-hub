@@ -25,7 +25,7 @@ def main():
         "| Variant | Closed envelope (mm) | Exterior display | Hub empty | Loaded (all 4 wearables) | Status |",
         "| --- | --- | --- | --- | --- | --- |",
         f"| **Envelope A (`pure`, adopted)** | `{ea['case_mm'][0]} × {ea['case_mm'][1]} × {ea['case_mm'][2]}` | None (pure screenless pebble) | `~{ea['mass']['hub_empty_g']} g` | **`~{ea['mass']['total_loaded_pocket_g']} g`** | {'OK' if ea['ok'] else 'FAIL'} |",
-        f"| **Envelope B (`eink` / *Charta*)** | `{eb['case_mm'][0]} × {eb['case_mm'][1]} × {eb['case_mm'][2]}` | Rear flush `2.13\"` bistable E-Ink (`250×122`, 0 mW hold) + 2 buttons | `~{eb['mass']['hub_empty_g']} g` | **`~{eb['mass']['total_loaded_pocket_g']} g`** | {'OK' if eb['ok'] else 'FAIL'} |",
+        f"| **Envelope B (`eink` / *Charta*)** | `{eb['case_mm'][0]} × {eb['case_mm'][1]} × {eb['case_mm'][2]}` | Rear flush `3.7\"` bistable E-Ink (`416×240`, 0 mW hold) + 2 buttons | `~{eb['mass']['hub_empty_g']} g` | **`~{eb['mass']['total_loaded_pocket_g']} g`** | {'OK' if eb['ok'] else 'FAIL'} |",
         "",
         "Both variants integrate **2× front-firing sealed micro-speakers (`15.0 × 11.0 × 3.5 mm`)**, **2× far-field stereo 1.8V `T5838` PDM microphones** (`32.5 mm` baseline), and the **physical vermilion recording slide switch + hardware-wired privacy LED** (replacing Manent Card / Plaud Note on a meeting table).",
         "",
@@ -47,7 +47,7 @@ def main():
         f"  - Right 4-layer FR4 wing (`EG25-G` + `nRF5340` + Wi-Fi + `J3` E-Ink FPC): `{zb['rear_pcb_z']['used']} mm` (`+{zb['rear_pcb_z']['spare']} mm` top spare, `+{zb['rear_pcb_z']['bottom_spare']} mm` bottom spare).",
         f"- **Front center bay (`{za['front_lower_z_mm']} mm` clear Z under ring post):**",
         f"  - 4-layer FR4 stem (`OSD32MP157C` + eMMC + `BQ25895` + `2× MAX98357A` + `2× T5838` + slider + USB-C + SIM): `{za['front_pcb_z']['used']} mm` (`+{za['front_pcb_z']['spare']} mm` spare).",
-        f"- **Variant B rear E-Ink bay:** `1.60 mm` exterior recess holds `1.05 mm` `GDEY0213B74` + `0.50 mm` matte cover glass flush (`+{zb['eink_recess_spare_mm']} mm` margin), backed by a `{zb['rear_floor_solid_wall_mm']} mm` solid structural aluminum wall.",
+        f"- **Variant B rear 3.7\" E-Ink bay:** `1.60 mm` exterior recess (`94.4 × 54.4 mm`) holds `1.02 mm` `GDEY037T03` (`81.5 × 47.0 mm` active area) + `0.50 mm` matte cover glass flush (`+{zb['eink_recess_spare_mm']} mm` margin), backed by a `{zb['rear_floor_solid_wall_mm']} mm` solid structural aluminum wall.",
         f"- **PCB packing:** `{eb['area']['board_mm2']} mm²` total area, small passives take `{ea['area']['share_of_free']:.0%}` (Env A) / `{eb['area']['share_of_free']:.0%}` (Env B) of free area (`<= 60%` rule).",
         "",
     ]
