@@ -29,7 +29,7 @@
 	)
 	(sheet (at 110 100) (size 60 30) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0)) (uuid "385eb3de-ef6e-5386-bd32-8b2dfeca4a4c")
-		(property "Sheetname" "nRF5340 LE Audio CIS hub controller, Hall lid sensor and UI" (at 110 99.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetname" "nRF5340 LE Audio CIS hub controller, PN7160/SE050 NFC payment & Hall UI" (at 110 99.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Sheetfile" "ble_audio_ui.kicad_sch" (at 110 130.6 0) (effects (font (size 1.27 1.27)) (justify left top)))
 		(instances (project "hub" (path "/53ca3293-f260-53a9-bb33-58a3dbdc9a33" (page "6"))))
 	)

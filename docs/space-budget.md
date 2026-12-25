@@ -30,4 +30,4 @@ Both variants integrate **2× front-firing sealed micro-speakers (`15.0 × 11.0 
 - **Front center bay (`8.2 mm` clear Z under ring post):**
   - 4-layer FR4 stem (`OSD32MP157C` + eMMC + `BQ25895` + `2× MAX98357A` + `2× T5838` + slider + USB-C + SIM): `6.46 mm` (`+1.74 mm` spare).
 - **Variant B rear 3.7" E-Ink bay:** `1.60 mm` exterior recess (`94.4 × 54.4 mm`) holds `1.02 mm` `GDEY037T03` (`81.5 × 47.0 mm` active area) + `0.50 mm` matte cover glass flush (`+0.08 mm` margin), backed by a `1.5 mm` solid structural aluminum wall.
-- **PCB packing:** `2824.0 mm²` total area, small passives take `25%` (Env A) / `40%` (Env B) of free area (`<= 60%` rule).
+- **PCB packing:** `2824.0 mm²` total area, small passives take `28%` (Env A) / `46%` (Env B) of free area (`<= 60%` rule).

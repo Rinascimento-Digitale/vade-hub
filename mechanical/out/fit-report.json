@@ -74,11 +74,11 @@
       },
       "area": {
         "board_mm2": 2824.0,
-        "large_parts_mm2": 2260.8,
-        "free_mm2": 563.2,
+        "large_parts_mm2": 2320.2,
+        "free_mm2": 503.8,
         "small_parts_count": 64,
         "small_need_mm2": 140.8,
-        "share_of_free": 0.25
+        "share_of_free": 0.28
       },
       "mass": {
         "cell_3500mah_g": 52.0,
@@ -166,11 +166,11 @@
       },
       "area": {
         "board_mm2": 2824.0,
-        "large_parts_mm2": 2368.2,
-        "free_mm2": 455.8,
+        "large_parts_mm2": 2427.6,
+        "free_mm2": 396.4,
         "small_parts_count": 82,
         "small_need_mm2": 180.4,
-        "share_of_free": 0.4
+        "share_of_free": 0.46
       },
       "mass": {
         "cell_3500mah_g": 52.0,

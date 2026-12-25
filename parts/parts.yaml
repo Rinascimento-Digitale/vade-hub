@@ -244,6 +244,30 @@ parts:
     size: [2.6, 2.6, 1.25]
     status: secondary
     url: https://www.taoglas.com/
+  nfc_ctrl:
+    function: 13.56 MHz NCI 2.0 NFC Reader/Writer & Card-Emulation controller (tap-to-pay, transit, Limen keys & tag reader)
+    manufacturer: NXP Semiconductors
+    mpn: PN7160B1HN/C100Y
+    package: HVQFN-32, 5.0 x 5.0 x 0.85 mm (mainline Linux nxp-nci_i2c, public datasheet)
+    size: [5.0, 5.0, 0.85]
+    status: verified
+    url: https://www.nxp.com/products/rfid-nfc/nfc-hf/nfc-readers/pn7160-plug-and-play-nfc-controller:PN7160
+  secure_elem:
+    function: Common Criteria EAL6+ hardware Secure Element for contactless payment tokenization, transit & FIDO2/Limen keys
+    manufacturer: NXP Semiconductors
+    mpn: SE050C1HQ1/Z01SCZ
+    package: HXSON-8, 2.6 x 2.6 x 0.60 mm (public Plug & Trust stack)
+    size: [2.6, 2.6, 0.60]
+    status: verified
+    url: https://www.nxp.com/products/security-and-authentication/authentication/edgelock-se050:SE050
+  ant_nfc:
+    function: Ferrite-backed 13.56 MHz FPC loop antenna behind right-sidewall zirconia-ceramic dielectric tap window
+    manufacturer: Molex
+    mpn: 146236-0001
+    package: 2-pad SMD feed + 25 x 11 x 0.25 mm ferrite-FPC coil, 2.5 x 2.0 x 0.60 mm on PCB
+    size: [2.5, 2.0, 0.60]
+    status: verified
+    url: https://www.molex.com/
   tvs_usb:
     function: USB-C VBUS + D+/D- ESD protection array
     manufacturer: STMicroelectronics

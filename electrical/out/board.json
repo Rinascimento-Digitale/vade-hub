@@ -142,6 +142,39 @@
       "kind": "ui"
     },
     {
+      "ref": "U17",
+      "label": "PN7160 NFC",
+      "zone": "rear",
+      "side": "B",
+      "x": 36.5,
+      "y": 14.0,
+      "w": 5.0,
+      "h": 5.0,
+      "kind": "rf"
+    },
+    {
+      "ref": "U18",
+      "label": "SE050 Pay SE",
+      "zone": "rear",
+      "side": "B",
+      "x": 36.5,
+      "y": 21.5,
+      "w": 2.6,
+      "h": 2.6,
+      "kind": "ic"
+    },
+    {
+      "ref": "AE5",
+      "label": "NFC 13.56M",
+      "zone": "rear",
+      "side": "B",
+      "x": 42.2,
+      "y": 14.0,
+      "w": 2.5,
+      "h": 2.0,
+      "kind": "rf"
+    },
+    {
       "ref": "U8",
       "label": "OSD32MP157C SiP",
       "zone": "front",

@@ -16,7 +16,10 @@ Opening the clamshell lid exposes all four wearables on a single plane — no st
     lenses below).
   - **Lower bay (`11.1 mm` clear Z underneath `1.2 mm` septum):** `3,500 mAh` LiPo pouch cell on
     the left (`56 × 36 × 6.8 mm` + 8% swell) and the 4-layer RF wing (`Quectel EG25-G` LTE +
-    `nRF5340-QKAA` LE Audio + `LBEE5KL1DX` Wi-Fi + `J3` E-Ink FPC) on the right.
+    `nRF5340-QKAA` LE Audio + `LBEE5KL1DX` Wi-Fi + `NXP PN7160B1HN` 13.56 MHz NFC + `SE050C1HQ1`
+    EAL6+ Payment Secure Element + `J3` E-Ink FPC) on the right, paired with a **flush `25.6 × 8.0 mm`
+    dark zirconia-ceramic dielectric window** on the right sidewall (`X = +58.0 mm`) that serves both
+    as the contactless POS / transit / Limen tap zone and as a low-loss RF aperture for internal antennas.
 - **Front Zone:**
   - **Left & Right full-depth wells (`29.0 × 23.5 × 20.4 mm`):** sculpted cradles for Left and
     Right `manent-clip` earbuds (`26.2 × 19.9 × 19.8 mm`).

@@ -31,6 +31,7 @@ def test_closed_cad_bounding_box_and_strict_zero_intersection_for_both_variants(
             "docked_manent_clip_L",
             "docked_manent_clip_R",
             "stowed_nape_cord",
+            "nfc_ceramic_window",
         ):
             vol = (cradle & by_label[child_lbl]).volume
             assert vol < 1e-3, f"Envelope {key}: cradle intersects {child_lbl} ({vol:.3f} mm^3)"

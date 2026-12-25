@@ -16,8 +16,10 @@ four docked wearables:
 
 Both variants include **2× `TDK T5838` stereo far-field 1.8V PDM microphones** (`32.5 mm` front baseline),
 the **physical vermilion slide switch (`Alps SSSS811101`) + hardware-wired recording privacy LED**
-(`PMZB290UNE2` gate tied straight to `1.8V VMIC_HUB`), and **2× `MAX98357A` Class-D I2S amplifiers** driving **2× `CUI CMS-151135` sealed
-micro-speakers** for ringtones and hands-free speakerphone calls without taking out the earbuds.
+(`PMZB290UNE2` gate tied straight to `1.8V VMIC_HUB`), **2× `MAX98357A` Class-D I2S amplifiers** driving
+**2× `CUI CMS-151135` sealed micro-speakers**, and **13.56 MHz contactless NFC + EAL6+ Payment Secure
+Element** (`NXP PN7160B1HN` + `SE050C1HQ1` behind a flush right-sidewall zirconia-ceramic dielectric
+window for POS payments, transit passes, Limen locks, and passive tag reading/provisioning).
 
 All four docked devices share the symmetric **3-contact `GND-VBUS-GND` 5 V charging interface**
 (isolated per bay via `STMPS2151STR` switches), and every IC in the BOM is a **public, off-the-shelf

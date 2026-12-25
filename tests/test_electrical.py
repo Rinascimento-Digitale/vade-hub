@@ -48,3 +48,13 @@ def test_no_backlit_video_screen_and_rear_eink_dnp_on_variant_a():
 def test_four_layer_l_shaped_floorplan_has_no_collisions():
     assert check_floorplan(floorplan("A")) == []
     assert check_floorplan(floorplan("B")) == []
+
+
+def test_contactless_nfc_controller_and_payment_secure_element_fitted_on_both_variants():
+    for variant in ("A", "B"):
+        by_ref = {c.ref: c for c in build(variant)}
+        assert not by_ref["U17"].dnp and by_ref["U17"].value == "PN7160B1HN"
+        assert not by_ref["U18"].dnp and by_ref["U18"].value == "SE050C1HQ1"
+        assert not by_ref["AE5"].dnp
+        assert by_ref["U17"].nets["2"] == "V1V8"
+        assert by_ref["U18"].nets["1"] == "V1V8"

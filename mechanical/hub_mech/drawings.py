@@ -39,6 +39,9 @@ def draw_layout(key: str = ADOPTED) -> str:
         f'&amp; B Charta E-Ink (25.8 mm, {rep_b["mass"]["total_loaded_pocket_g"]} g)</text>',
 
         f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="{env.corner_r * s:.1f}" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>',
+        # Right-sidewall flush zirconia-ceramic NFC / contactless payment & RF window
+        f'<rect x="{x0 + cw - 4.5:.1f}" y="{ls_y + 28:.1f}" width="6.5" height="{25.6 * s:.1f}" rx="3" fill="#1e293b" stroke="#dab87e" stroke-width="1.4"/>',
+        f'<text x="{x0 + cw - 11:.1f}" y="{ls_y + 28 + 12.8 * s:.1f}" text-anchor="end" font-family="sans-serif" font-size="8.2" font-weight="bold" fill="#334155">NFC Pay</text>',
 
         # Dashed outline of Variant B rear 3.7" (93.0 x 53.0 mm) E-Ink window on backplate
         f'<rect x="{cx - 93.0 * s / 2:.1f}" y="{top_cy - 3 * s - 53.0 * s / 2:.1f}" width="{93.0 * s:.1f}" height="{53.0 * s:.1f}" rx="11" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4"/>',

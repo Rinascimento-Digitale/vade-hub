@@ -109,7 +109,19 @@ def build_hub(key: str = ADOPTED):
         Pos(-35.0, -env.case_y / 2, spk_z) * Box(12.6, 4.5, 3.2)
         + Pos(+35.0, -env.case_y / 2, spk_z) * Box(12.6, 4.5, 3.2)
     )
-    cradle = cradle - usbc_cut - sim_cut - rec_slot - spk_grilles
+    # Right-sidewall dielectric zirconia-ceramic NFC / contactless payment & RF aperture window (zero hinge cable!)
+    nfc_win_z = pcb_z + 1.8
+    nfc_win_pocket = Pos(+env.case_x / 2 - 0.55, lens_cy - 2.0, nfc_win_z) * fillet(
+        Box(1.30, 26.4, 8.8).edges().filter_by(Axis.X),
+        3.8,
+    )
+    cradle = cradle - usbc_cut - sim_cut - rec_slot - spk_grilles - nfc_win_pocket
+
+    nfc_ceramic = Pos(+env.case_x / 2 - 0.45, lens_cy - 2.0, nfc_win_z) * fillet(
+        Box(0.85, 25.6, 8.0).edges().filter_by(Axis.X),
+        3.4,
+    )
+    nfc_ceramic.label = "nfc_ceramic_window"
 
     # 6. Variant B only: Recessed rear/bottom pocket + FPC slot for flush 3.7" (93.0 x 53.0 mm) bistable E-Ink display
     extra_children = []
@@ -199,7 +211,7 @@ def build_hub(key: str = ADOPTED):
     asm = Compound(
         label=f"vade-hub-{key}",
         children=[
-            cradle, lid, stowed_cord, bat, pcb, spk_l, spk_r,
+            cradle, lid, stowed_cord, nfc_ceramic, bat, pcb, spk_l, spk_r,
             docked_lens, docked_ring, clips[0], clips[1], *extra_children,
         ],
     )

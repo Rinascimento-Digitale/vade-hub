@@ -26,7 +26,7 @@ def z_stacks(env, parts: dict) -> dict:
     bat_spare = round(env.rear_lower_z - bat_used, 2)
 
     rear_top = max(parts["parts"][k]["size"][2] for k in ("modem_lte", "wifi_mod", "ble_hub", "ant_lte_main"))
-    rear_bot_keys = ("slot_switch", "eink_fpc") if env.has_eink else ("slot_switch",)
+    rear_bot_keys = ("slot_switch", "nfc_ctrl", "secure_elem", "ant_nfc", "eink_fpc") if env.has_eink else ("slot_switch", "nfc_ctrl", "secure_elem", "ant_nfc")
     rear_bot = max(parts["parts"][k]["size"][2] for k in rear_bot_keys)
     rear_pcb_used = round(env.pcb_bottom_standoff + env.pcb_t + rear_top + TOP_CLEAR, 2)
     rear_pcb_spare = round(env.rear_lower_z - rear_pcb_used, 2)
@@ -138,7 +138,8 @@ def board_area(env, parts: dict) -> dict:
         "sip_linux", "emmc", "modem_lte", "ble_hub", "wifi_mod",
         "charger_boost", "fuel_gauge", "usbc", "nanosim", "hall",
         "button", "slide_rec", "mic_load_sw", "priv_nfet", "inductor_chg",
-        "xtal24m", "xtal32m", "xtal32k", "ant_ble", "ant_lte_main", "ant_gnss", "tvs_usb",
+        "xtal24m", "xtal32m", "xtal32k", "ant_ble", "ant_lte_main", "ant_gnss",
+        "nfc_ctrl", "secure_elem", "ant_nfc", "tvs_usb",
     ]
     if env.has_eink:
         single_keys.extend(["eink_fpc", "inductor_eink", "eink_fet"])

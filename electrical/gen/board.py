@@ -48,6 +48,9 @@ def floorplan(key: str = ADOPTED) -> dict:
         Placed("U6", "SW_CLIPR", "rear", "B", 20.0, 33.0, 2.9, 2.8, "power"),
         Placed("U7", "SW_LENS", "rear", "B", 26.0, 33.0, 2.9, 2.8, "power"),
         Placed("J3", "E-Ink FPC24 (Env B)", "rear", "B", 16.0, 14.0, 14.9, 3.5, "ui"),
+        Placed("U17", "PN7160 NFC", "rear", "B", 36.5, 14.0, 5.0, 5.0, "rf"),
+        Placed("U18", "SE050 Pay SE", "rear", "B", 36.5, 21.5, 2.6, 2.6, "ic"),
+        Placed("AE5", "NFC 13.56M", "rear", "B", 42.2, 14.0, 2.5, 2.0, "rf"),
 
         # Front-Center Stem (38 x 30.5 mm, front edge y=30.5 at Y_cad=-37.0 mm right behind front case wall):
         Placed("U8", "OSD32MP157C SiP", "front", "F", 9.8, 9.8, 18.0, 18.0, "ic"),

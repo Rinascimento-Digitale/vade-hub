@@ -11,7 +11,9 @@ Both variants include:
 3. Headless Linux Compute: Octavo OSD32MP157C-512M-BAA SiP + 8 GB eMMC + Murata LBEE5KL1DX SDIO Wi-Fi.
 4. Cellular & GNSS: Quectel EG25-G (4G LTE Cat 4 + VoLTE + GPS/Galileo) + nano-SIM + wake-on-ring.
 5. BLE 5.4 & LE Audio CIS Hub: Nordic nRF5340-QKAA bridging VoLTE PCM and Linux SAI to wearable CIS streams.
-6. Standalone Tabletop Recorder & Speakerphone (replaces Manent Card / Plaud Note):
+6. Contactless NFC Payments, Transit, Access & Tag Reader: NXP PN7160B1HN NCI 2.0 controller + NXP SE050C1HQ1
+   EAL6+ Secure Element + 13.56 MHz ferrite-backed FPC loop behind a flush zirconia-ceramic sidewall window.
+7. Standalone Tabletop Recorder & Speakerphone (replaces Manent Card / Plaud Note):
    - 2x TDK InvenSense T5838 stereo far-field PDM MEMS microphones + physical vermilion slide switch (Alps SSSS811101)
    - Hardware-wired recording privacy LED (D2) across VMIC_HUB (impossible to power mics without lighting D2)
    - 2x Analog Devices MAX98357A Class-D I2S amplifiers driving 2x CUI CMS-151135-078SP-67 sealed micro-speakers.
@@ -25,7 +27,7 @@ SHEETS = [
     ("dock_bays", "Four current-limited 5V GND-VBUS-GND wearable charging bays"),
     ("linux_wifi", "OSD32MP157C Linux SiP, 8 GB eMMC and SDIO Wi-Fi"),
     ("cellular", "Quectel EG25-G LTE/VoLTE/GNSS modem and nano-SIM"),
-    ("ble_audio_ui", "nRF5340 LE Audio CIS hub controller, Hall lid sensor and UI"),
+    ("ble_audio_ui", "nRF5340 LE Audio CIS hub controller, PN7160/SE050 NFC payment & Hall UI"),
     ("recorder_eink", "Plaud/Manent-Card stereo mics, MAX98357A speakerphone and optional rear E-Ink"),
 ]
 
@@ -235,6 +237,8 @@ SIP = ic("OSD32MP157C-512M", "U", """
 62 EINK_BUSY i R
 63 EINK_BTN_PREV_N i L
 64 EINK_BTN_OK_N i L
+65 NFC_IRQ i L
+66 NFC_VEN o L
 """, width=38.10)
 
 EMMC = ic("THGBMDG6C1LBAIL", "U", """
@@ -327,6 +331,34 @@ BLE = ic("nRF5340-QKAA", "U", """
 """, width=27.94)
 
 HALL = ic("DRV5032", "U", "1 VCC pi L\n2 GND pi L\n3 OUT o R", width=15.24)
+
+NFC_CTRL = ic("PN7160B1HN", "U", """
+1 VBAT pi L
+2 VDD_PAD pi L
+3 VSS pi L
+4 VDD_MID po R
+5 VDD_TX po R
+6 SDA b L
+7 SCL i L
+8 IRQ o L
+9 VEN i L
+10 DWL_REQ i L
+11 WKUP_REQ i L
+12 TX1 p R
+13 TX2 p R
+14 RXP i R
+15 RXN i R
+""", width=22.86)
+
+SECURE_ELEM = ic("SE050C1HQ1", "U", """
+1 VDD pi L
+2 VSS pi L
+3 SDA b L
+4 SCL i L
+5 ENA i L
+""", width=17.78)
+
+NFC_COIL = two_pin("NFC_LOOP_13M56", "AE")
 
 DOCK_BAYS = ("RING", "CLIPL", "CLIPR", "LENS")
 
@@ -427,6 +459,7 @@ def build(variant: str = "B") -> list[Component]:
         "57": "EINK_SPI_SCK", "58": "EINK_SPI_MOSI", "59": "EINK_CS_N",
         "60": "EINK_DC", "61": "EINK_RST_N", "62": "EINK_BUSY",
         "63": "EINK_BTN_PREV_N", "64": "EINK_BTN_OK_N",
+        "65": "NFC_IRQ", "66": "NFC_VEN",
     }, mpn="OSD32MP157C-512M-BAA", mfr="Octavo Systems", pkg="BGA-400 18x18",
         note="Dual Cortex-A7 Linux SiP (3.3V IO bank for BLE/dock/speaker amps/E-Ink; 1.8V IO bank for eMMC/Wi-Fi/T5838 PDM mics)")
     add("C12", C, "10uF", "linux_wifi", {"1": "VSYS", "2": "GND"}, pkg="0603", note="SiP VIN bulk cap")
@@ -528,6 +561,39 @@ def build(variant: str = "B") -> list[Component]:
 
     for idx, net in enumerate(("BLE_SWDIO", "BLE_SWDCLK", "UART_DBG_TX", "UART_DBG_RX", "V3V3", "GND"), start=1):
         add(f"TP{idx}", PAD, net, "ble_audio_ui", {"1": net}, pkg="Pad 1.0 mm", note="Debug / SWD pad")
+
+    # 5B. Contactless 13.56 MHz NFC Reader/Writer + Card Emulation (NXP PN7160) & EAL6+ Payment Secure Element (SE050)
+    add("U17", NFC_CTRL, "PN7160B1HN", "ble_audio_ui", {
+        "1": "VSYS", "2": "V1V8", "3": "GND",
+        "4": "NFC_VMID", "5": "NFC_VTX",
+        "6": "I2C1_SDA", "7": "I2C1_SCL", "8": "NFC_IRQ", "9": "NFC_VEN",
+        "10": "NFC_DWL", "11": "GND",
+        "12": "NFC_TX1", "13": "NFC_TX2", "14": "NFC_RXP", "15": "NFC_RXN",
+    }, mpn="PN7160B1HN/C100Y", mfr="NXP Semiconductors", pkg="HVQFN-32 5x5",
+        note="13.56 MHz NCI 2.0 NFC Reader/Writer & Card-Emulation (1.8V VDD_PAD matches I2C1; mainline Linux nxp-nci_i2c)")
+    add("C51", C, "4.7uF", "ble_audio_ui", {"1": "VSYS", "2": "GND"}, pkg="0402", note="PN7160 VBAT RF LDO input cap")
+    add("C52", C, "100nF", "ble_audio_ui", {"1": "V1V8", "2": "GND"}, pkg="0402", note="PN7160 VDD_PAD 1.8V IO cap")
+    add("C53", C, "1uF", "ble_audio_ui", {"1": "NFC_VMID", "2": "GND"}, pkg="0402", note="PN7160 internal VMID cap")
+    add("C54", C, "2.2uF", "ble_audio_ui", {"1": "NFC_VTX", "2": "GND"}, pkg="0402", note="PN7160 RF TX regulator cap")
+    add("R28", R, "100k", "ble_audio_ui", {"1": "NFC_VEN", "2": "GND"}, pkg="0402", note="Holds PN7160 in hard shutdown during cold reset")
+    add("R29", R, "10k", "ble_audio_ui", {"1": "NFC_DWL", "2": "GND"}, pkg="0402", note="Normal NCI boot mode (firmware download off)")
+    add("L5", L, "160nH", "ble_audio_ui", {"1": "NFC_TX1", "2": "NFC_ANT_P"}, pkg="0603", note="13.56 MHz EMC filter inductor")
+    add("L6", L, "160nH", "ble_audio_ui", {"1": "NFC_TX2", "2": "NFC_ANT_N"}, pkg="0603", note="13.56 MHz EMC filter inductor")
+    add("C55", C, "56pF", "ble_audio_ui", {"1": "NFC_ANT_P", "2": "GND"}, pkg="0402", note="NFC parallel resonance cap")
+    add("C56", C, "56pF", "ble_audio_ui", {"1": "NFC_ANT_N", "2": "GND"}, pkg="0402", note="NFC parallel resonance cap")
+    add("C57", C, "1nF", "ble_audio_ui", {"1": "NFC_ANT_P", "2": "NFC_RXP_C"}, pkg="0402", note="NFC RX AC coupling")
+    add("R30", R, "1.5k", "ble_audio_ui", {"1": "NFC_RXP_C", "2": "NFC_RXP"}, pkg="0402", note="NFC RX attenuator")
+    add("C58", C, "1nF", "ble_audio_ui", {"1": "NFC_ANT_N", "2": "NFC_RXN_C"}, pkg="0402", note="NFC RX AC coupling")
+    add("R31", R, "1.5k", "ble_audio_ui", {"1": "NFC_RXN_C", "2": "NFC_RXN"}, pkg="0402", note="NFC RX attenuator")
+    add("AE5", NFC_COIL, "13.56MHz Loop", "ble_audio_ui", {"1": "NFC_ANT_P", "2": "NFC_ANT_N"},
+        mpn="146236-0001", mfr="Molex", pkg="Ferrite FPC 25x11",
+        note="13.56 MHz ferrite-backed loop behind right-sidewall zirconia-ceramic dielectric tap window")
+
+    add("U18", SECURE_ELEM, "SE050C1HQ1", "ble_audio_ui", {
+        "1": "V1V8", "2": "GND", "3": "I2C1_SDA", "4": "I2C1_SCL", "5": "V1V8",
+    }, mpn="SE050C1HQ1/Z01SCZ", mfr="NXP Semiconductors", pkg="HXSON-8 2.6x2.6",
+        note="CC EAL6+ hardware Secure Element for contactless payment tokens, transit passes & Limen cryptographic keys")
+    add("C59", C, "100nF", "ble_audio_ui", {"1": "V1V8", "2": "GND"}, pkg="0402", note="SE050 local decoupling")
 
     # --- Sheet 6: Tabletop Plaud/Manent-Card stereo mics, MAX98357A speakerphone & optional rear E-Ink ---
     # 6A. Physical vermilion slide switch (SW2) OR speakerphone GPIO -> TPS22919 load switch (U14) -> VMIC_HUB
