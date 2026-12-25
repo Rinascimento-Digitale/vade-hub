@@ -105,13 +105,13 @@ th {{ font-size:11px; text-transform:uppercase; color:var(--cyan); }}
 </head>
 <body>
 <main>
-  <h1>Vade hub — Cellular pocket core, 4-bay dock &amp; Plaud/Manent-Card recorder</h1>
-  <p class="sub">LTE/VoLTE + Linux + LE Audio CIS + stereo speakerphone &amp; far-field mics · Two variants: <strong>A (Pure)</strong> and <strong>B (Charta 3.7" 416×240 rear E-Ink)</strong>.</p>
+  <h1>Vade hub — Cellular pocket core, 4+1 dock &amp; Plaud/Manent-Card recorder</h1>
+  <p class="sub">LTE/VoLTE + Linux + LE Audio CIS + stereo speakerphone &amp; far-field mics + left-flank magnetic aux dock (Pendant/Band) · Two variants: <strong>A (Pure)</strong> and <strong>B (Charta 3.7" 416×240 rear E-Ink)</strong>.</p>
   <div class="cards">
     <div class="card"><div class="k">Variant A · Pure</div><div class="v">116 × 78 × 24.5 mm</div><div class="d">{ea['mass']['total_loaded_pocket_g']} g loaded · zero screen</div></div>
     <div class="card"><div class="k">Variant B · Charta E-Ink</div><div class="v">116 × 78 × 25.8 mm</div><div class="d">{eb['mass']['total_loaded_pocket_g']} g loaded · rear 3.7" 416×240 E-Ink</div></div>
     <div class="card"><div class="k">Standalone Audio</div><div class="v">2× Mics + 2× Spk</div><div class="d">Replaces Manent Card / Plaud + speakerphone</div></div>
-    <div class="card"><div class="k">Battery &amp; Runtime</div><div class="v">3,500 mAh (~4.3 d)</div><div class="d">0 mW static E-Ink hold · ~8.5% per suite charge</div></div>
+    <div class="card"><div class="k">Battery &amp; 4+1 Docks</div><div class="v">3,500 mAh (~4.9 d)</div><div class="d">4 interior bays + Hall-gated side dock (Pendant/Band)</div></div>
   </div>
 
   <h2>Interactive 3D model (CAD mesh from build123d)</h2>

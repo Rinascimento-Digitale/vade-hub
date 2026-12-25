@@ -21,8 +21,8 @@
           "spare": 2.86
         },
         "rear_pcb_z": {
-          "used": 5.7,
-          "spare": 5.4,
+          "used": 6.95,
+          "spare": 4.15,
           "bottom_spare": 0.7
         },
         "front_pcb_z": {
@@ -73,21 +73,21 @@
         ]
       },
       "area": {
-        "board_mm2": 2824.0,
-        "large_parts_mm2": 2320.2,
-        "free_mm2": 503.8,
+        "board_mm2": 4659.6,
+        "large_parts_mm2": 2541.0,
+        "free_mm2": 2118.6,
         "small_parts_count": 64,
         "small_need_mm2": 140.8,
-        "share_of_free": 0.28
+        "share_of_free": 0.07
       },
       "mass": {
         "cell_3500mah_g": 52.0,
         "modem_and_antennas_g": 11.5,
         "speakers_and_mics_g": 3.2,
         "pcb_and_ics_g": 22.3,
-        "pogo_magnets_hinge_g": 9.5,
+        "pogo_magnets_hinge_g": 10.8,
         "eink_rear_module_g": 0.0,
-        "enclosure_g": 60.5,
+        "enclosure_g": 59.2,
         "hub_empty_g": 159.0,
         "all_four_wearables_g": 26.6,
         "total_loaded_pocket_g": 185.6
@@ -113,8 +113,8 @@
           "spare": 2.86
         },
         "rear_pcb_z": {
-          "used": 5.7,
-          "spare": 5.4,
+          "used": 6.95,
+          "spare": 4.15,
           "bottom_spare": 0.6
         },
         "front_pcb_z": {
@@ -165,21 +165,21 @@
         ]
       },
       "area": {
-        "board_mm2": 2824.0,
-        "large_parts_mm2": 2427.6,
-        "free_mm2": 396.4,
+        "board_mm2": 4659.6,
+        "large_parts_mm2": 2629.7,
+        "free_mm2": 2029.9,
         "small_parts_count": 82,
         "small_need_mm2": 180.4,
-        "share_of_free": 0.46
+        "share_of_free": 0.09
       },
       "mass": {
         "cell_3500mah_g": 52.0,
         "modem_and_antennas_g": 11.5,
         "speakers_and_mics_g": 3.2,
         "pcb_and_ics_g": 22.3,
-        "pogo_magnets_hinge_g": 9.5,
+        "pogo_magnets_hinge_g": 10.8,
         "eink_rear_module_g": 13.6,
-        "enclosure_g": 60.8,
+        "enclosure_g": 59.5,
         "hub_empty_g": 172.9,
         "all_four_wearables_g": 26.6,
         "total_loaded_pocket_g": 199.5

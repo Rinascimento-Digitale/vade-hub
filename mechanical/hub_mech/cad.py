@@ -115,13 +115,38 @@ def build_hub(key: str = ADOPTED):
         Box(1.30, 26.4, 8.8).edges().filter_by(Axis.X),
         3.8,
     )
-    cradle = cradle - usbc_cut - sim_cut - rec_slot - spk_grilles - nfc_win_pocket
+    # Right-sidewall rotary jog-wheel notch (Panasonic EVQWKA001, Y = -3.0 mm clear of both NFC window & right clip well)
+    jog_y, jog_z = -3.0, pcb_z + 2.0
+    jog_notch = (
+        Pos(+env.case_x / 2 - 3.6, jog_y, jog_z) * Cylinder(4.15, 3.2)
+        + Pos(+env.case_x / 2 - 1.6, jog_y, jog_z) * Box(4.2, 8.3, 3.2)
+    )
+    # Left-sidewall flush magnetic aux dock (Y=0.0 centered on the 54 mm flat flank): 2.40 mm deep pocket holding
+    # 34.0 x 6.2 x 2.05 mm PEEK carrier with 3x IP67 GND-VBUS_AUX-GND pogo pins (2.5 mm pitch) + 2x flanking NdFeB N52
+    # alignment magnets (Ø3.0 x 1.0 mm at ±14.0 mm, matching Pendant/Band outboard end zones clear of the 25 mm cell)
+    # + 3-axis I2C Hall sensor TMAG5273 + sealed FPC pass-through slot into rear_lower_cav.
+    aux_dock_z = -1.2
+    aux_dock_pocket = Pos(-env.case_x / 2 + 1.15, 0.0, aux_dock_z) * fillet(
+        Box(2.40, 34.8, 7.0).edges().filter_by(Axis.X),
+        3.0,
+    )
+    aux_fpc_slot = Pos(-env.case_x / 2 + 2.8, +6.0, aux_dock_z) * Box(2.2, 8.0, 1.4)
+    cradle = cradle - usbc_cut - sim_cut - rec_slot - spk_grilles - nfc_win_pocket - jog_notch - aux_dock_pocket - aux_fpc_slot
 
     nfc_ceramic = Pos(+env.case_x / 2 - 0.45, lens_cy - 2.0, nfc_win_z) * fillet(
         Box(0.85, 25.6, 8.0).edges().filter_by(Axis.X),
         3.4,
     )
     nfc_ceramic.label = "nfc_ceramic_window"
+
+    side_jog_wheel = Pos(+env.case_x / 2 - 3.6, jog_y, jog_z) * Cylinder(3.8, 2.2)
+    side_jog_wheel.label = "side_jog_wheel"
+
+    aux_magnetic_dock = Pos(-env.case_x / 2 + 1.10, 0.0, aux_dock_z) * fillet(
+        Box(2.05, 34.0, 6.2).edges().filter_by(Axis.X),
+        2.7,
+    )
+    aux_magnetic_dock.label = "aux_magnetic_dock"
 
     # 6. Variant B only: Recessed rear/bottom pocket + FPC slot for flush 3.7" (93.0 x 53.0 mm) bistable E-Ink display
     extra_children = []
@@ -211,7 +236,7 @@ def build_hub(key: str = ADOPTED):
     asm = Compound(
         label=f"vade-hub-{key}",
         children=[
-            cradle, lid, stowed_cord, nfc_ceramic, bat, pcb, spk_l, spk_r,
+            cradle, lid, stowed_cord, nfc_ceramic, side_jog_wheel, aux_magnetic_dock, bat, pcb, spk_l, spk_r,
             docked_lens, docked_ring, clips[0], clips[1], *extra_children,
         ],
     )

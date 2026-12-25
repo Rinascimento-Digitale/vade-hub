@@ -21,34 +21,23 @@
       "kind": "rf"
     },
     {
-      "ref": "AE2",
-      "label": "LTE U.FL",
+      "ref": "ENC1",
+      "label": "EVQWKA001 Jog",
       "zone": "rear",
       "side": "F",
-      "x": 38.5,
-      "y": 4.5,
-      "w": 2.6,
-      "h": 2.6,
-      "kind": "rf"
-    },
-    {
-      "ref": "AE3",
-      "label": "GNSS U.FL",
-      "zone": "rear",
-      "side": "F",
-      "x": 38.5,
-      "y": 9.5,
-      "w": 2.6,
-      "h": 2.6,
-      "kind": "rf"
+      "x": 39.6,
+      "y": 9.0,
+      "w": 9.6,
+      "h": 15.5,
+      "kind": "ui"
     },
     {
       "ref": "U12",
       "label": "nRF5340 LE Audio",
       "zone": "rear",
       "side": "F",
-      "x": 39.5,
-      "y": 20.0,
+      "x": 38.5,
+      "y": 22.0,
       "w": 7.0,
       "h": 7.0,
       "kind": "ble"
@@ -58,8 +47,8 @@
       "label": "BLE Ant",
       "zone": "rear",
       "side": "F",
-      "x": 42.5,
-      "y": 27.5,
+      "x": 43.4,
+      "y": 22.0,
       "w": 1.6,
       "h": 0.8,
       "kind": "ble"
@@ -70,7 +59,7 @@
       "zone": "rear",
       "side": "F",
       "x": 38.5,
-      "y": 33.2,
+      "y": 32.5,
       "w": 8.1,
       "h": 4.6,
       "kind": "rf"
@@ -81,9 +70,31 @@
       "zone": "rear",
       "side": "F",
       "x": 29.5,
-      "y": 34.0,
+      "y": 33.6,
       "w": 1.6,
       "h": 0.8,
+      "kind": "rf"
+    },
+    {
+      "ref": "AE2",
+      "label": "LTE U.FL",
+      "zone": "rear",
+      "side": "F",
+      "x": 6.0,
+      "y": 33.6,
+      "w": 2.6,
+      "h": 2.6,
+      "kind": "rf"
+    },
+    {
+      "ref": "AE3",
+      "label": "GNSS U.FL",
+      "zone": "rear",
+      "side": "F",
+      "x": 12.0,
+      "y": 33.6,
+      "w": 2.6,
+      "h": 2.6,
       "kind": "rf"
     },
     {
@@ -305,6 +316,28 @@
       "w": 3.5,
       "h": 2.65,
       "kind": "audio"
+    },
+    {
+      "ref": "J4",
+      "label": "Aux Dock FPC6",
+      "zone": "front",
+      "side": "B",
+      "x": 6.0,
+      "y": 5.0,
+      "w": 5.9,
+      "h": 3.5,
+      "kind": "power"
+    },
+    {
+      "ref": "U19",
+      "label": "SW_AUX",
+      "zone": "front",
+      "side": "B",
+      "x": 13.0,
+      "y": 5.0,
+      "w": 2.9,
+      "h": 2.8,
+      "kind": "power"
     },
     {
       "ref": "J2",

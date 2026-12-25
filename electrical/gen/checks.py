@@ -73,22 +73,37 @@ def lint() -> list[str]:
                     if p.etype == "power_in" and net not in ("GND", None) and net not in with_cap:
                         out.append(f"[{variant}] {c.ref} pin {p.name} ({net}) has no decoupling capacitor")
 
-        # Verify all 4 wearable charging bays expose symmetric GND - VBUS_<BAY> - GND
+        # Verify all 5 wearable charging docks (4 interior + 1 left-sidewall magnetic aux) expose symmetric GND - VBUS_<BAY> - GND
         for bay in DOCK_BAYS:
             contacts = [c for c in comps if c.ref.startswith(f"J_{bay}_")]
             expected = ["GND", f"VBUS_{bay}", "GND"]
             if [c.nets["1"] for c in contacts] != expected:
                 out.append(f"[{variant}] bay {bay} contacts do not match symmetric {expected}")
-            switches = [c for c in comps if c.value == "STMPS2151STR" and c.nets.get("5") == f"VBUS_{bay}"]
-            if len(switches) != 1 or switches[0].nets.get("1") != "V5V_DOCK":
-                out.append(f"[{variant}] bay {bay} lacks dedicated STMPS2151STR switch on V5V_DOCK")
+            switches = [c for c in comps if c.value == "STMPS2151STR" and c.nets.get("1") == f"VBUS_{bay}"]
+            if len(switches) != 1 or switches[0].nets.get("5") != "V5V_DOCK" or switches[0].nets.get("4") != f"EN_{bay}":
+                out.append(f"[{variant}] bay {bay} lacks dedicated STMPS2151STR (1=OUT, 4=EN, 5=IN) on V5V_DOCK")
+
+        # Verify DRV5032 lid Hall sensor pinout (SOT-23 DBZ: 1=VCC, 2=OUT, 3=GND)
+        by_ref = {c.ref: c for c in comps}
+        if by_ref["U13"].nets != {"1": "V3V3", "2": "LID_OPEN", "3": "GND"}:
+            out.append(f"[{variant}] Lid Hall sensor U13 (DRV5032) must match DBZ pinout 1=VCC, 2=OUT, 3=GND")
+
+        # Verify left-sidewall magnetic aux dock (Manent Pendant / Band): 3-axis I2C Hall TMAG5273, FPC header, bidirectional TVS & 0 V pull-down
+        if (by_ref["U20"].value != "TMAG5273A1"
+                or by_ref["U20"].nets.get("3") != "AUX_DOCK_DET"
+                or by_ref["U20"].nets.get("4") != "V1V8"):
+            out.append(f"[{variant}] Side aux dock lacks 3-axis I2C Hall sensor U20 (TMAG5273A1 on 1.8V I2C1 -> AUX_DOCK_DET)")
+        if (by_ref["D7"].sym.name != "TVS_BI"
+                or by_ref["D7"].nets != {"1": "VBUS_AUX", "2": "GND"}
+                or by_ref["R32"].nets != {"1": "EN_AUX", "2": "GND"}
+                or by_ref["J4"].nets.get("1") != "VBUS_AUX"):
+            out.append(f"[{variant}] Side aux dock must include FPC header J4, bidirectional TVS_BI D7 on VBUS_AUX, and 100k pull-down R32 on EN_AUX")
 
         # Verify LE Audio CIS 32.768 kHz master crystal is fitted
         if not any(c.value == "32.768 kHz" and not c.dnp for c in comps):
             out.append(f"[{variant}] 32.768 kHz crystal must be fitted for nRF5340 LE Audio CIS master timing")
 
         # Verify Plaud/Manent-Card 1.8V stereo mics + hardware-enforced recording privacy LED + stereo speakerphone
-        by_ref = {c.ref: c for c in comps}
         if by_ref["U14"].nets["1"] != "V1V8" or by_ref["U14"].nets["6"] != "VMIC_HUB" or by_ref["U14"].nets["5"] != "VMIC_QOD":
             out.append(f"[{variant}] TPS22919 U14 must switch 1.8V V1V8 -> VMIC_HUB with QOD on Pin 5")
         if by_ref["MK1"].nets["7"] != "VMIC_HUB" or by_ref["MK2"].nets["7"] != "VMIC_HUB":
@@ -108,14 +123,17 @@ def lint() -> list[str]:
         if by_ref["U17"].nets.get("2") != "V1V8" or by_ref["U18"].nets.get("1") != "V1V8":
             out.append(f"[{variant}] PN7160 VDD_PAD and SE050 VDD must match 1.8V I2C1 bus voltage")
 
+        if by_ref["ENC1"].dnp:
+            out.append(f"[{variant}] Side rotary jog-wheel encoder ENC1 (EVQWKA001) must be fitted on all variants")
+
         # Verify zero backlit video display interfaces exist, and rear bistable E-Ink is DNP on Variant A and fitted on B
         if any(tok in n for n in nets for tok in ("MIPI", "DSI", "LCD", "OLED", "HDMI")):
             out.append(f"[{variant}] No backlit LCD/OLED/MIPI-DSI video screen nets allowed")
-        eink_parts = [by_ref["J3"], by_ref["SW3"], by_ref["SW4"], by_ref["Q1"], by_ref["L4"]]
+        eink_parts = [by_ref["J3"], by_ref["Q1"], by_ref["L4"]]
         if variant == "A" and not all(p.dnp for p in eink_parts):
-            out.append("[A] Variant A (Pure) must mark rear E-Ink connector, boost, and rear buttons DNP")
+            out.append("[A] Variant A (Pure) must mark rear E-Ink connector and boost DNP")
         if variant == "B" and any(p.dnp for p in eink_parts):
-            out.append("[B] Variant B (Charta) must populate rear E-Ink connector, boost, and rear buttons")
+            out.append("[B] Variant B (Charta) must populate rear E-Ink connector and boost")
 
         out += [f"[{variant}] {c.ref} has no package" for c in comps if not c.sym.virtual and c.sym.name != "PAD"
                 and not c.fields.get("Package") and not c.fields.get("MPN")]

@@ -34,15 +34,16 @@ def floorplan(key: str = ADOPTED) -> dict:
     fx, fy = env.pcb_front_x, env.pcb_front_y  # 38.0 x 27.0 mm
 
     items = [
-        # Rear-Right Wing (45 x 37 mm): Cellular + LE Audio + Wi-Fi (Top F) & Slot switches + E-Ink FPC (Bottom B)
+        # Rear-Right Wing (45 x 37 mm): Cellular + Side Jog-Wheel + LE Audio + Wi-Fi (Top F) & Slot switches + NFC + E-Ink FPC (Bottom B)
         Placed("U11", "Quectel EG25-G LTE", "rear", "F", 17.5, 16.0, 32.0, 29.0, "rf"),
-        Placed("AE2", "LTE U.FL", "rear", "F", 38.5, 4.5, 2.6, 2.6, "rf"),
-        Placed("AE3", "GNSS U.FL", "rear", "F", 38.5, 9.5, 2.6, 2.6, "rf"),
-        Placed("U12", "nRF5340 LE Audio", "rear", "F", 39.5, 20.0, 7.0, 7.0, "ble"),
-        Placed("AE4", "BLE Ant", "rear", "F", 42.5, 27.5, 1.6, 0.8, "ble"),
-        Placed("U10", "Wi-Fi 1DX", "rear", "F", 38.5, 33.2, 8.1, 4.6, "rf"),
-        Placed("AE1", "Wi-Fi Ant", "rear", "F", 29.5, 34.0, 1.6, 0.8, "rf"),
-        # Rear bottom face: 4x per-slot 5V switches + Variant B 24-pin E-Ink ZIF FPC connector
+        Placed("ENC1", "EVQWKA001 Jog", "rear", "F", 39.6, 9.0, 9.6, 15.5, "ui"),
+        Placed("U12", "nRF5340 LE Audio", "rear", "F", 38.5, 22.0, 7.0, 7.0, "ble"),
+        Placed("AE4", "BLE Ant", "rear", "F", 43.4, 22.0, 1.6, 0.8, "ble"),
+        Placed("U10", "Wi-Fi 1DX", "rear", "F", 38.5, 32.5, 8.1, 4.6, "rf"),
+        Placed("AE1", "Wi-Fi Ant", "rear", "F", 29.5, 33.6, 1.6, 0.8, "rf"),
+        Placed("AE2", "LTE U.FL", "rear", "F", 6.0, 33.6, 2.6, 2.6, "rf"),
+        Placed("AE3", "GNSS U.FL", "rear", "F", 12.0, 33.6, 2.6, 2.6, "rf"),
+        # Rear bottom face: 4x interior per-slot 5V switches + Variant B 24-pin E-Ink ZIF FPC connector
         Placed("U4", "SW_RING", "rear", "B", 8.0, 33.0, 2.9, 2.8, "power"),
         Placed("U5", "SW_CLIPL", "rear", "B", 14.0, 33.0, 2.9, 2.8, "power"),
         Placed("U6", "SW_CLIPR", "rear", "B", 20.0, 33.0, 2.9, 2.8, "power"),
@@ -65,7 +66,10 @@ def floorplan(key: str = ADOPTED) -> dict:
         Placed("J1", "USB-C", "front", "F", 24.5, 26.2, 8.94, 7.30, "ui"),
         Placed("SW1", "Action Btn", "front", "F", 31.0, 28.8, 2.6, 1.6, "ui"),
         Placed("MK2", "Mic R T5838", "front", "F", 35.3, 28.2, 3.5, 2.65, "audio"),
-        # Bottom face of Front-Center Stem: push-push nano-SIM at front-left (X=-8.5) + 8 GB eMMC at right-rear
+        # Bottom face of Front-Center Stem: push-push nano-SIM at front-left (X=-8.5), 8 GB eMMC at right-rear,
+        # and left-sidewall magnetic aux dock FPC header J4 + switch U19 near the left edge (~45 mm route to X=-58 mm)
+        Placed("J4", "Aux Dock FPC6", "front", "B", 6.0, 5.0, 5.9, 3.5, "power"),
+        Placed("U19", "SW_AUX", "front", "B", 13.0, 5.0, 2.9, 2.8, "power"),
         Placed("J2", "Nano-SIM", "front", "B", 10.5, 23.2, 14.3, 13.1, "rf"),
         Placed("U9", "8GB eMMC", "front", "B", 26.0, 10.0, 13.0, 11.5, "ic"),
     ]

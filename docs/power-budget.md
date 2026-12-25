@@ -11,7 +11,8 @@ meeting recording (Plaud / Manent Card replacement) and stereo speakerphone call
 | `manent-ring` | 15.5 mAh | ~23 mAh |
 | `manent-clip` (Left + Right) | 2 × 74 mAh = 148 mAh | ~219 mAh |
 | `vade-lens` (`hud` / `vision`) | 32–38 mAh | ~56 mAh |
-| **Full 0→100% recharge of all 4 wearables** | **201.5 mAh** | **~298.5 mAh (8.5% of Hub cell)** |
+| **Full 0→100% recharge of all 4 interior wearables** | **201.5 mAh** | **~298.5 mAh (8.5% of Hub cell)** |
+| Optional 5th wearable via left-sidewall magnetic dock (`manent-pendant` or `manent-band`, ~6-day battery) | 120 mAh | **0 mAh** overnight on USB-C · ~177.8 mAh (5.1%) for an off-grid travel top-up |
 
 ## Hub operating modes (at 3.7 V cell)
 

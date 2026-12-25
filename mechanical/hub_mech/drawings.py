@@ -42,6 +42,13 @@ def draw_layout(key: str = ADOPTED) -> str:
         # Right-sidewall flush zirconia-ceramic NFC / contactless payment & RF window
         f'<rect x="{x0 + cw - 4.5:.1f}" y="{ls_y + 28:.1f}" width="6.5" height="{25.6 * s:.1f}" rx="3" fill="#1e293b" stroke="#dab87e" stroke-width="1.4"/>',
         f'<text x="{x0 + cw - 11:.1f}" y="{ls_y + 28 + 12.8 * s:.1f}" text-anchor="end" font-family="sans-serif" font-size="8.2" font-weight="bold" fill="#334155">NFC Pay</text>',
+        # Left-sidewall flush magnetic aux dock (34.0 mm: GND-VBUS_AUX-GND 2.5 mm pitch + 2x N52 magnets at ±14.0 mm)
+        f'<rect x="{x0 - 2.0:.1f}" y="{top_cy - 17.0 * s:.1f}" width="6.5" height="{34.0 * s:.1f}" rx="3" fill="#1e293b" stroke="#eab308" stroke-width="1.4"/>',
+        f'<circle cx="{x0 + 1.2:.1f}" cy="{top_cy - 14.0 * s:.1f}" r="2.6" fill="#94a3b8" stroke="#475569" stroke-width="0.9"/>',
+        f'<circle cx="{x0 + 1.2:.1f}" cy="{top_cy - 2.5 * s:.1f}" r="2.2" fill="#eab308"/>',
+        f'<circle cx="{x0 + 1.2:.1f}" cy="{top_cy:.1f}" r="2.2" fill="#eab308"/>',
+        f'<circle cx="{x0 + 1.2:.1f}" cy="{top_cy + 2.5 * s:.1f}" r="2.2" fill="#eab308"/>',
+        f'<circle cx="{x0 + 1.2:.1f}" cy="{top_cy + 14.0 * s:.1f}" r="2.6" fill="#94a3b8" stroke="#475569" stroke-width="0.9"/>',
 
         # Dashed outline of Variant B rear 3.7" (93.0 x 53.0 mm) E-Ink window on backplate
         f'<rect x="{cx - 93.0 * s / 2:.1f}" y="{top_cy - 3 * s - 53.0 * s / 2:.1f}" width="{93.0 * s:.1f}" height="{53.0 * s:.1f}" rx="11" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4"/>',
@@ -80,6 +87,9 @@ def draw_layout(key: str = ADOPTED) -> str:
         f'<circle cx="{cl_rx + cl_w / 2 - 10:.1f}" cy="{cl_y + cl_h - 12:.1f}" r="2.8" fill="#eab308" stroke="#713f12"/>',
         f'<circle cx="{cl_rx + cl_w / 2:.1f}" cy="{cl_y + cl_h - 12:.1f}" r="2.8" fill="#eab308" stroke="#713f12"/>',
         f'<circle cx="{cl_rx + cl_w / 2 + 10:.1f}" cy="{cl_y + cl_h - 12:.1f}" r="2.8" fill="#eab308" stroke="#713f12"/>',
+
+        # Exterior rotated label for Left-sidewall Magnetic Aux Dock (zero overlap with interior bays)
+        f'<text x="{x0 - 10:.1f}" y="{top_cy:.1f}" text-anchor="middle" font-family="sans-serif" font-size="8.4" font-weight="bold" fill="#713f12" transform="rotate(-90 {x0 - 10:.1f} {top_cy:.1f})">Mag Dock (Pendant / Band · ±14 mm)</text>',
 
         # Front stereo speakers (15x11x3.5 mm), stereo mics, vermilion recording slider, USB-C & nano-SIM
         f'<rect x="{cx - 35 * s - 31.5:.1f}" y="{y0 + ch - 18:.1f}" width="63" height="14" rx="3" fill="#fee2e2" stroke="#991b1b" stroke-width="1.4"/>',

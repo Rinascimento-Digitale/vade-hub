@@ -7,12 +7,19 @@ def test_circuit_rules_hold_across_both_variants():
     assert checks.lint() == []
 
 
-def test_four_isolated_symmetric_gnd_vbus_gnd_charging_bays():
+def test_five_isolated_symmetric_gnd_vbus_gnd_charging_docks():
     comps = build("A")
-    assert DOCK_BAYS == ("RING", "CLIPL", "CLIPR", "LENS")
+    assert DOCK_BAYS == ("RING", "CLIPL", "CLIPR", "LENS", "AUX")
     for bay in DOCK_BAYS:
         pads = [c for c in comps if c.ref.startswith(f"J_{bay}_")]
         assert [c.nets["1"] for c in pads] == ["GND", f"VBUS_{bay}", "GND"]
+    by_ref = {c.ref: c for c in comps}
+    assert by_ref["U19"].value == "STMPS2151STR" and by_ref["U19"].nets["1"] == "VBUS_AUX" and by_ref["U19"].nets["5"] == "V5V_DOCK"
+    assert by_ref["U13"].nets == {"1": "V3V3", "2": "LID_OPEN", "3": "GND"}
+    assert by_ref["U20"].value == "TMAG5273A1" and by_ref["U20"].nets["3"] == "AUX_DOCK_DET" and by_ref["U20"].nets["4"] == "V1V8"
+    assert by_ref["D7"].sym.name == "TVS_BI" and by_ref["D7"].nets == {"1": "VBUS_AUX", "2": "GND"}
+    assert by_ref["R32"].nets == {"1": "EN_AUX", "2": "GND"}
+    assert by_ref["J4"].nets["1"] == "VBUS_AUX"
 
 
 def test_volte_pcm_bridges_directly_to_nrf5340_le_audio_hub():
@@ -41,8 +48,9 @@ def test_no_backlit_video_screen_and_rear_eink_dnp_on_variant_a():
     assert not any(tok in n for n in nets for tok in ("LCD", "MIPI", "DSI", "OLED", "HDMI"))
     by_a = {c.ref: c for c in build("A")}
     by_b = {c.ref: c for c in build("B")}
-    assert by_a["J3"].dnp and by_a["SW3"].dnp and by_a["SW4"].dnp
-    assert not by_b["J3"].dnp and not by_b["SW3"].dnp and not by_b["SW4"].dnp
+    assert by_a["J3"].dnp and by_a["Q1"].dnp and by_a["L4"].dnp
+    assert not by_b["J3"].dnp and not by_b["Q1"].dnp and not by_b["L4"].dnp
+    assert not by_a["ENC1"].dnp and not by_b["ENC1"].dnp
 
 
 def test_four_layer_l_shaped_floorplan_has_no_collisions():

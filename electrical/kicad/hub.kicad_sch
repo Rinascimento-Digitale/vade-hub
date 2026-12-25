@@ -11,7 +11,7 @@
 	)
 	(sheet (at 110 40) (size 60 30) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0)) (uuid "75056335-8829-52e8-a499-d7a58c41bcd0")
-		(property "Sheetname" "Four current-limited 5V GND-VBUS-GND wearable charging bays" (at 110 39.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetname" "Five current-limited 5V GND-VBUS-GND wearable docks (4 interior + 1 Hall-gated side aux)" (at 110 39.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Sheetfile" "dock_bays.kicad_sch" (at 110 70.6 0) (effects (font (size 1.27 1.27)) (justify left top)))
 		(instances (project "hub" (path "/53ca3293-f260-53a9-bb33-58a3dbdc9a33" (page "3"))))
 	)

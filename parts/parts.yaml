@@ -29,7 +29,7 @@ parts:
     status: verified
     url: https://www.quectel.com/product/lte-eg25-g/
   ble_hub:
-    function: Bluetooth 5.4 LE Audio CIS/BIS + BLE multi-device hub controller (2x Manent Clip, Manent Ring, Vade Lens)
+    function: Bluetooth 5.4 LE Audio CIS/BIS + BLE multi-device hub controller (2x Manent Clip, Manent Ring, Vade Lens, optional Manent Pendant/Band)
     manufacturer: Nordic Semiconductor
     mpn: nRF5340-QKAA
     package: aQFN-94, 7.0 x 7.0 x 0.9 mm, 0.4 mm pitch
@@ -45,7 +45,7 @@ parts:
     status: secondary
     url: https://www.murata.com/products/connectivitymodule/wi-fi-bluetooth/overview/lineup/type1dx
   charger_boost:
-    function: I2C 3.9 A USB-C switch-mode LiPo charger + 5.1 V synchronous boost (PMID OTG rail for 4 pogo docks)
+    function: I2C 3.9 A USB-C switch-mode LiPo charger + 5.1 V synchronous boost (PMID OTG rail for 4 internal + 1 side magnetic dock)
     manufacturer: Texas Instruments
     mpn: BQ25895RTWR
     package: WQFN-24, 4.0 x 4.0 x 0.8 mm
@@ -61,7 +61,7 @@ parts:
     status: verified
     url: https://www.ti.com/product/BQ27441-G1
   slot_switch:
-    function: 500 mA current-limited high-side power switch with FAULT flag (1 per wearable charging bay)
+    function: 500 mA current-limited high-side power switch with FAULT flag (4 internal bays + 1 Hall-gated left-sidewall magnetic aux dock)
     manufacturer: STMicroelectronics
     mpn: STMPS2151STR
     package: SOT23-5, 2.9 x 2.8 x 1.1 mm
@@ -141,21 +141,45 @@ parts:
     status: secondary
     url: https://www.molex.com/
   hall:
-    function: Ultra-low-power Hall-effect lid open/close sensor
+    function: "Ultra-low-power Hall-effect lid open/close wake sensor (SOT-23 DBZ: Pin 1 VCC, Pin 2 OUT, Pin 3 GND)"
     manufacturer: Texas Instruments
     mpn: DRV5032FAEDBZR
     package: SOT-23, 2.9 x 2.4 x 1.1 mm
     size: [2.9, 2.4, 1.1]
     status: verified
     url: https://www.ti.com/product/DRV5032
+  hall_3d:
+    function: 3-axis I2C linear Hall-effect sensor for left-sidewall magnetic aux dock (subtracts static Hub magnet baseline B0, gates EN_AUX on calibrated delta-B)
+    manufacturer: Texas Instruments
+    mpn: TMAG5273A1QDBVR
+    package: SOT-23-6 (DBV), 2.9 x 2.8 x 1.1 mm
+    size: [2.9, 2.8, 1.1]
+    status: verified
+    url: https://www.ti.com/product/TMAG5273
+  aux_fpc:
+    function: 6-pin 0.5 mm ZIF FPC connector bridging mainboard to left-sidewall magnetic aux dock rigid-flex
+    manufacturer: Molex
+    mpn: 505110-0691
+    package: SMD 6-pin 0.5 mm right-angle FPC, 5.9 x 3.5 x 1.2 mm
+    size: [5.9, 3.5, 1.2]
+    status: verified
+    url: https://www.molex.com/
   button:
-    function: Tactile action/speakerphone/bookmark button (plus 2x rear E-Ink page/OK buttons on Variant B)
+    function: Tactile front action/speakerphone/bookmark button
     manufacturer: Panasonic
     mpn: EVPBB2A9B000
     package: SMD 2.6 x 1.6 mm, IP67
     size: [2.6, 1.6, 0.53]
     status: secondary
     url: ""
+  jog_wheel:
+    function: Edge-drive 15-detent mechanical quadrature rotary jog-wheel with push click (0 mW static, E-Ink scroll & volume)
+    manufacturer: Panasonic
+    mpn: EVQWKA001
+    package: Thin SMD edge thumbwheel encoder, 15.5 x 9.6 x 3.65 mm
+    size: [15.5, 9.6, 3.65]
+    status: verified
+    url: https://industrial.panasonic.com/
   led:
     function: Discreet status & hardware-wired recording privacy LEDs
     manufacturer: Rohm
@@ -276,6 +300,14 @@ parts:
     size: [2.9, 2.8, 1.1]
     status: verified
     url: ""
+  tvs_aux:
+    function: Bidirectional 5.5 V ESD protection diode on exterior left-sidewall magnetic aux dock VBUS_AUX contact
+    manufacturer: Infineon
+    mpn: ESD230-B1-W0201
+    package: "0201 (WLL-2-3)"
+    size: [0.58, 0.28, 0.30]
+    status: verified
+    url: https://www.infineon.com/
 
 cells:
   lipo_3500:

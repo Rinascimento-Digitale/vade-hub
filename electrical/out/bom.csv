@@ -6,17 +6,17 @@ C1,1,4.7uF,,,0603,yes,VBUS input decoupling
 BT1,1,3500 mAh LiPo,Grepow,GRP683656-3500,Pouch 56x36x6.8 mm,yes,12.95 Wh primary pocket cell
 R3,1,10mR,,,0603,yes,"High-side Kelvin sense resistor (SRP=VBAT_CELL, SRN=VBAT) per BQ27441-G1 datasheet"
 U2,1,BQ27441-G1,Texas Instruments,BQ27441DRZR-G1A,SON-12,yes,High-side Impedance Track fuel gauge
-C2 C8 C9 C10 C11 C17 C53 C34 C41 C42,10,1uF,,,0402,yes,Gauge decoupling | RING dock output cap | CLIPL dock output cap | CLIPR dock output cap | LENS dock output cap | eMMC VCC cap | PN7160 internal VMID cap | VMIC_HUB 1.8V bulk decoupling | E-Ink VCI/VDDIO decoupling | UC8253 internal VDDD LDO cap
+C2 C17 C53 C34 C41 C42,6,1uF,,,0402,yes,Gauge decoupling | eMMC VCC cap | PN7160 internal VMID cap | VMIC_HUB 1.8V bulk decoupling | E-Ink VCI/VDDIO decoupling | UC8253 internal VDDD LDO cap
 U3,1,BQ25895,Texas Instruments,BQ25895RTWR,WQFN-24,yes,OTG pin driven by DOCK_BOOST_EN GPIO so 5.1 V PMID boost shuts down once wearables finish charging
-R12 R28 R14 R21 R15 R17,6,100k,,,0402,yes,Keeps 5.1 V OTG boost off during cold reset | Holds PN7160 in hard shutdown during cold reset | Pulls REC_SLIDE low when physical recording slider is off | Keeps speakerphone mic enable low during cold boot | Ensures TPS22919 stays off when both SW2 and SPKPHONE_MIC_EN are off | Holds MAX98357A stereo amps in < 1 uA shutdown during standby
-R13 R5 R6 R9 R29 R19 R24 R27 R25 R26,10,10k,,,0402,yes,Open-drain interrupt pull-up shared by BQ25895 INT_N and BQ27441 GPOUT | TS bias divider | Open-drain dock fault pull-up | Reset pull-up | Normal NCI boot mode (firmware download off) | 10k lower leg of Right-channel SD_MODE divider on U16 | E-Ink SPI CS pull-up | Keeps E-Ink boost FET off in deep sleep | Rear button pull-up
+R12 R32 R28 R14 R21 R15 R17,7,100k,,,0402,yes,Keeps 5.1 V OTG boost off during cold reset | Holds exterior side aux contacts strictly at 0 V during reset and pocket carry | Holds PN7160 in hard shutdown during cold reset | Pulls REC_SLIDE low when physical recording slider is off | Keeps speakerphone mic enable low during cold boot | Ensures TPS22919 stays off when both SW2 and SPKPHONE_MIC_EN are off | Holds MAX98357A stereo amps in < 1 uA shutdown during standby
+R13 R5 R6 R33 R9 R29 R19 R24 R27 R25 R26 R34,12,10k,,,0402,yes,Open-drain interrupt pull-up shared by BQ25895 INT_N and BQ27441 GPOUT | TS bias divider | Open-drain dock fault pull-up | Open-drain INT pull-up for TMAG5273 3-axis Hall sensor | Reset pull-up | Normal NCI boot mode (firmware download off) | 10k lower leg of Right-channel SD_MODE divider on U16 | E-Ink SPI CS pull-up | Keeps E-Ink boost FET off in deep sleep | Jog phase A pull-up | Jog phase B pull-up | Jog push-click pull-up
 L1,1,2.2uH,Murata,DFE252012F-2R2M,2520,yes,Charger/boost inductor
 C3,1,47nF,,,0402,yes,Bootstrap cap
 C4 C13 C14 C23 C51,5,4.7uF,,,0402,yes,REGN LDO cap | VDD3V3 cap | VDD1V8 cap | nRF5340 VDD bulk cap | PN7160 VBAT RF LDO input cap
 C5 C6,2,22uF,,,0603,yes,5.1 V dock rail bulk cap | VSYS bulk cap
-C7 C12 C36 C38,4,10uF,,,0603,yes,VBAT bulk cap | SiP VIN bulk cap | Left speaker amp bulk cap | Right speaker amp bulk cap
+C7 C8 C9 C10 C11 C60 C12 C36 C38,9,10uF,,,0603,yes,VBAT bulk cap | RING dock output cap (>=10 uF per STMPS2151 datasheet) | CLIPL dock output cap (>=10 uF per STMPS2151 datasheet) | CLIPR dock output cap (>=10 uF per STMPS2151 datasheet) | LENS dock output cap (>=10 uF per STMPS2151 datasheet) | AUX dock output cap (>=10 uF per STMPS2151 datasheet) | SiP VIN bulk cap | Left speaker amp bulk cap | Right speaker amp bulk cap
 R4,1,10k NTC,,,0402,yes,Battery pack NTC
-U4 U5 U6 U7,4,STMPS2151STR,STMicroelectronics,STMPS2151STR,SOT23-5,yes,Active-high 500 mA current-limited switch for RING | Active-high 500 mA current-limited switch for CLIPL | Active-high 500 mA current-limited switch for CLIPR | Active-high 500 mA current-limited switch for LENS
+U4 U5 U6 U7 U19,5,STMPS2151STR,STMicroelectronics,STMPS2151STR,SOT23-5L,yes,"Active-high 500 mA current-limited switch for RING (SOT23-5L: 1=OUT, 2=GND, 3=FAULT#, 4=EN, 5=IN) | Active-high 500 mA current-limited switch for CLIPL (SOT23-5L: 1=OUT, 2=GND, 3=FAULT#, 4=EN, 5=IN) | Active-high 500 mA current-limited switch for CLIPR (SOT23-5L: 1=OUT, 2=GND, 3=FAULT#, 4=EN, 5=IN) | Active-high 500 mA current-limited switch for LENS (SOT23-5L: 1=OUT, 2=GND, 3=FAULT#, 4=EN, 5=IN) | Active-high 500 mA current-limited switch for AUX (SOT23-5L: 1=OUT, 2=GND, 3=FAULT#, 4=EN, 5=IN)"
 J_RING_1,1,RING_GND_A,,,Pogo/Bar,yes,RING outer GND
 J_RING_2,1,RING_VBUS,,,Pogo/Bar,yes,RING center 5V
 J_RING_3,1,RING_GND_B,,,Pogo/Bar,yes,RING outer GND
@@ -29,12 +29,18 @@ J_CLIPR_3,1,CLIPR_GND_B,,,Pogo/Bar,yes,CLIPR outer GND
 J_LENS_1,1,LENS_GND_A,,,Pogo/Bar,yes,LENS outer GND
 J_LENS_2,1,LENS_VBUS,,,Pogo/Bar,yes,LENS center 5V
 J_LENS_3,1,LENS_GND_B,,,Pogo/Bar,yes,LENS outer GND
+J_AUX_1,1,AUX_GND_A,,,IP67 Side Pogo,yes,AUX outer GND
+J_AUX_2,1,AUX_VBUS,,,IP67 Side Pogo,yes,AUX center 5V
+J_AUX_3,1,AUX_GND_B,,,IP67 Side Pogo,yes,AUX outer GND
+J4,1,Molex 505110-0691,Molex,505110-0691,FPC-6 0.5mm,yes,Mainboard 6-pin FPC connector to left-sidewall magnetic aux dock rigid-flex (~45 mm route)
+D7,1,ESD230-B1-W0201,Infineon,ESD230-B1-W0201,0201,yes,Bidirectional 5.5 V ESD TVS placed on side-dock rigid-flex right at J_AUX_2
+U20,1,TMAG5273A1,Texas Instruments,TMAG5273A1QDBVR,SOT-23-6,yes,3-axis I2C Hall sensor on side-dock rigid-flex (1.8 V I2C1): subtracts Hub magnet baseline B0 and gates EN_AUX on calibrated delta-B
+C61 C18 C32 C21 C22 C24 C25 C31 C33 C52 C59 C40 C35 C37 C39 C62,16,100nF,,,0402,yes,TMAG5273 decoupling on side-dock flex | eMMC VCCQ cap | Wi-Fi VIO cap | VDD_EXT cap | USIM decoupling | nRF5340 VDDH high-freq cap | nRF5340 DECD cap | Hall sensor decoupling | Button ESD/debounce | PN7160 VDD_PAD 1.8V IO cap | SE050 local decoupling | Slide switch ESD/debounce cap | VMIC_HUB 1.8V high-frequency decoupling | Left speaker amp HF cap | Right speaker amp HF cap | Jog push-click debounce
 U8,1,OSD32MP157C-512M,Octavo Systems,OSD32MP157C-512M-BAA,BGA-400 18x18,yes,Dual Cortex-A7 Linux SiP (3.3V IO bank for BLE/dock/speaker amps/E-Ink; 1.8V IO bank for eMMC/Wi-Fi/T5838 PDM mics)
 R7 R8,2,4.7k,,,0402,yes,I2C1 pull-up
 Y1,1,24 MHz,Kyocera,CX2016DB24000D0WZRC1,2016,yes,SiP 24 MHz HSE crystal
 C15 C16 C26 C27 C28 C29,6,12pF,,,0402,yes,HSE load cap | 32 MHz load cap | 32.768 kHz load cap
 U9,1,8GB eMMC,Kioxia,THGBMDG6C1LBAIL,WFBGA-153,yes,Linux OS & offline Plaud/Manent recordings
-C18 C32 C21 C22 C24 C25 C31 C33 C52 C59 C40 C35 C37 C39 C47 C48,16,100nF,,,0402,yes,eMMC VCCQ cap | Wi-Fi VIO cap | VDD_EXT cap | USIM decoupling | nRF5340 VDDH high-freq cap | nRF5340 DECD cap | Hall sensor decoupling | Button ESD/debounce | PN7160 VDD_PAD 1.8V IO cap | SE050 local decoupling | Slide switch ESD/debounce cap | VMIC_HUB 1.8V high-frequency decoupling | Left speaker amp HF cap | Right speaker amp HF cap | Rear button debounce
 U10,1,LBEE5KL1DX,Murata,LBEE5KL1DX-883,LGA 8.1x4.6,yes,Home Wi-Fi fast-path to Genius & Limen
 C19 C54,2,2.2uF,,,0402,yes,Wi-Fi VBAT cap | PN7160 RF TX regulator cap
 AE1,1,Wi-Fi 2.4G,Yageo,ANT1608LL14R2400A,1608,yes,Dedicated Wi-Fi chip antenna
@@ -50,8 +56,8 @@ Y3,1,32.768 kHz,TXC,9HT11-32.768KDZC-T,2012,yes,Mandatory for LE Audio CIS maste
 L3,1,3.3nH,,,0402,yes,BLE RF match
 C30,1,1.0pF,,,0402,yes,BLE RF shunt
 AE4,1,BLE 2.4G,Yageo,ANT1608LL14R2400A,1608,yes,Dedicated LE Audio CIS antenna
-U13,1,DRV5032,Texas Instruments,DRV5032FAEDBZR,SOT-23,yes,Lid open/close wake sensor
-SW1 SW3 SW4,3,EVP-BB,Panasonic,EVPBB2A9B000,SMD 2.6x1.6,yes,"Exterior action button (answer speakerphone call, drop recording bookmark, hold power) | Rear E-Ink page/reject tactile button (Variant B only) | Rear E-Ink confirm/QR tactile button (Variant B only)"
+U13,1,DRV5032,Texas Instruments,DRV5032FAEDBZR,SOT-23,yes,"Lid open/close wake sensor (SOT-23 DBZ: 1=VCC, 2=OUT, 3=GND)"
+SW1,1,EVP-BB,Panasonic,EVPBB2A9B000,SMD 2.6x1.6,yes,"Exterior action button (answer speakerphone call, drop recording bookmark, hold power)"
 R11 R30 R31,3,1.5k,,,0402,yes,Status pinhole LED resistor (~1.0 mA) | NFC RX attenuator
 D1,1,SML-P11VT,Rohm,SML-P11VT,0402,yes,Status / charge pinhole LED
 U17,1,PN7160B1HN,NXP Semiconductors,PN7160B1HN/C100Y,HVQFN-32 5x5,yes,13.56 MHz NCI 2.0 NFC Reader/Writer & Card-Emulation (1.8V VDD_PAD matches I2C1; mainline Linux nxp-nci_i2c)
@@ -77,3 +83,5 @@ Q1,1,Si1308EDL,Vishay,Si1308EDL-T1-GE3,SOT-323,yes,30 V Vds N-MOSFET for +-20 V 
 R20,1,2.2R,,,0402,yes,UC8253 boost current-sense resistor (DESPI-C02 UltraChip RESE setting)
 D4 D5 D6,3,MBR0530,onsemi,MBR0530,SOD-123,yes,"Positive +20 V PREVGH rectifier (1=K, 2=A) | Negative pump clamp (1=K=GND, 2=A) | Negative -20 V PREVGL rectifier (1=K, 2=A)"
 C43 C49 C44 C45 C46 C50,6,1uF/50V,,,0603,yes,50 V X7R 0603 PREVGH reservoir cap | 50 V X7R 0603 inverting charge-pump flying cap for PREVGL | 50 V X7R 0603 PREVGL reservoir cap | 50 V X7R 0603 VSH1 cap | 50 V X7R 0603 VSL cap | 50 V X7R 0603 VCOM cap
+ENC1,1,EVQWKA001,Panasonic,EVQWKA001,SMD Edge Wheel 15.5x9.6,yes,15-detent mechanical quadrature side jog-wheel + push click (0 mW standby: scrolls 3.7-in E-Ink & controls volume)
+C47 C48,2,10nF,,,0402,yes,Jog phase A debounce | Jog phase B debounce

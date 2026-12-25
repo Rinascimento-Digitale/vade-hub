@@ -37,6 +37,7 @@ def main():
         f"| `manent-clip` Left | `26.2 × 19.9 × 19.8` | `+{wc['manent_clip_margin_mm'][0]} / +{wc['manent_clip_margin_mm'][1]} / +{wc['manent_clip_margin_mm'][2]}` | 3× pogo (`GND-VBUS_CLIPL-GND`) |",
         f"| `manent-clip` Right | `26.2 × 19.9 × 19.8` | `+{wc['manent_clip_margin_mm'][0]} / +{wc['manent_clip_margin_mm'][1]} / +{wc['manent_clip_margin_mm'][2]}` | 3× pogo (`GND-VBUS_CLIPR-GND`) |",
         f"| `manent-ring` (US 8–13) | `Ø 24.2–28.2 × 8.0` | `+{wc['manent_ring_us13_margin_mm'][0]} radial / +{wc['manent_ring_us13_margin_mm'][1]} head / +{wc['manent_ring_us13_margin_mm'][2]} post` | 3-bar magnetic post (`GND-VBUS_RING-GND`) |",
+        "| Optional `manent-pendant` (`40×26×9.5`) or `manent-band` (`36×19×9.0`) | Exterior left sidewall (`X = -58.0 mm`, `Y = 0.0 mm`, `54 mm` flat flank) | Flush `34.0 × 6.2 × 2.05 mm` magnetic dock (`+0.0 mm` pocket width) | 3× IP67 pogo (`GND-VBUS_AUX-GND`, `2.5 mm` pitch) + 2× `NdFeB N52` (`Ø3×1 mm`, `±14.0 mm` N/S) + 3-axis `TMAG5273` `0 V` gate |",
         "",
         "### Internal Z-stacks & acoustic / E-Ink clearances",
         "",

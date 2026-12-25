@@ -12,6 +12,9 @@ def main():
     suite_mah = 15.5 + 2 * 74.0 + 38.0
     hub_cost_per_full_suite = round(suite_mah / (0.90 * 0.75), 1)
     suite_share_pct = round(100.0 * hub_cost_per_full_suite / cap, 1)
+    aux_mah = 120.0
+    hub_cost_per_aux = round(aux_mah / (0.90 * 0.75), 1)
+    aux_share_pct = round(100.0 * hub_cost_per_aux / cap, 1)
 
     # Daily mixed profile:
     # - 14 h away on LTE (~12.2 mA) + 10 h home Wi-Fi (~15.7 mA; MAX98357A shutdown < 1 uA, TPS22919 off = 0 uA)
@@ -44,7 +47,8 @@ meeting recording (Plaud / Manent Card replacement) and stereo speakerphone call
 | `manent-ring` | 15.5 mAh | ~23 mAh |
 | `manent-clip` (Left + Right) | 2 × 74 mAh = 148 mAh | ~219 mAh |
 | `vade-lens` (`hud` / `vision`) | 32–38 mAh | ~56 mAh |
-| **Full 0→100% recharge of all 4 wearables** | **{suite_mah:.1f} mAh** | **~{hub_cost_per_full_suite} mAh ({suite_share_pct}% of Hub cell)** |
+| **Full 0→100% recharge of all 4 interior wearables** | **{suite_mah:.1f} mAh** | **~{hub_cost_per_full_suite} mAh ({suite_share_pct}% of Hub cell)** |
+| Optional 5th wearable via left-sidewall magnetic dock (`manent-pendant` or `manent-band`, ~6-day battery) | {aux_mah:.0f} mAh | **0 mAh** overnight on USB-C · ~{hub_cost_per_aux} mAh ({aux_share_pct}%) for an off-grid travel top-up |
 
 ## Hub operating modes (at 3.7 V cell)
 

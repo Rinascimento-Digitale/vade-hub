@@ -32,9 +32,14 @@ def test_closed_cad_bounding_box_and_strict_zero_intersection_for_both_variants(
             "docked_manent_clip_R",
             "stowed_nape_cord",
             "nfc_ceramic_window",
+            "side_jog_wheel",
+            "aux_magnetic_dock",
         ):
             vol = (cradle & by_label[child_lbl]).volume
             assert vol < 1e-3, f"Envelope {key}: cradle intersects {child_lbl} ({vol:.3f} mm^3)"
+        assert (by_label["aux_magnetic_dock"] & by_label["cell_3500mAh"]).volume == 0.0
+        assert (by_label["aux_magnetic_dock"] & by_label["docked_manent_clip_L"]).volume == 0.0
+        assert (by_label["aux_magnetic_dock"] & by_label["docked_vade_lens"]).volume == 0.0
         assert (lid & by_label["stowed_nape_cord"]).volume < 1e-3
         assert (by_label["docked_vade_lens"] & by_label["stowed_nape_cord"]).volume == 0.0
         assert (by_label["cell_3500mAh"] & by_label["main_pcb_4layer"]).volume == 0.0
@@ -54,3 +59,24 @@ def test_closed_cad_bounding_box_and_strict_zero_intersection_for_both_variants(
 def test_loaded_pocket_mass_stays_under_200g_smartphone_benchmark():
     assert envelope_report("A")["mass"]["total_loaded_pocket_g"] <= 190.0
     assert envelope_report("B")["mass"]["total_loaded_pocket_g"] <= 200.0
+
+
+def test_calibrated_pocket_prototype_kit_matches_loaded_masses():
+    import json
+    from pathlib import Path
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run([sys.executable, str(root / "tools" / "prototype_kit.py")], check=True)
+    kit = root / "mechanical" / "out" / "proto-kit"
+    for fn in (
+        "proto-hub-A-pure-bottom.stl",
+        "proto-hub-A-pure-top.stl",
+        "proto-hub-B-charta-bottom.stl",
+        "proto-hub-B-charta-top.stl",
+    ):
+        assert (kit / fn).stat().st_size > 1000
+    man = json.loads((kit / "calibration-manifest.json").read_text())
+    assert abs(man["A"]["ballast_recipe"]["estimated_total_g"] - man["A"]["target_loaded_g"]) <= 5.0
+    assert abs(man["B"]["ballast_recipe"]["estimated_total_g"] - man["B"]["target_loaded_g"]) <= 5.0

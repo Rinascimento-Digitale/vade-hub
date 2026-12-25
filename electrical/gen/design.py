@@ -7,7 +7,9 @@ Supports both mechanical/electrical variants on one shared 4-layer L-shaped FR4 
 
 Both variants include:
 1. Power & USB-C: 3500 mAh LiPo + high-side 10 mOhm shunt (SRP/SRN) for BQ27441-G1 gauge + TI BQ25895 charger/boost.
-2. Four isolated 5 V charging bays (STMPS2151 active-high switches -> symmetric GND-VBUS-GND contacts).
+2. Five isolated 5 V charging docks (STMPS2151 active-high switches -> symmetric GND-VBUS-GND contacts): four interior
+   clamshell bays (Ring, Clip L, Clip R, Lens) plus one Hall-gated, ESD-protected left-sidewall magnetic aux dock
+   (`AUX`, strictly 0 V in pocket) for overnight/travel charging of optional `manent-pendant` or `manent-band`.
 3. Headless Linux Compute: Octavo OSD32MP157C-512M-BAA SiP + 8 GB eMMC + Murata LBEE5KL1DX SDIO Wi-Fi.
 4. Cellular & GNSS: Quectel EG25-G (4G LTE Cat 4 + VoLTE + GPS/Galileo) + nano-SIM + wake-on-ring.
 5. BLE 5.4 & LE Audio CIS Hub: Nordic nRF5340-QKAA bridging VoLTE PCM and Linux SAI to wearable CIS streams.
@@ -24,7 +26,7 @@ from .emit import Component, Pin, SymDef, two_pin
 
 SHEETS = [
     ("power_usb", "USB-C, 3500 mAh battery, high-side BQ27441 gauge and BQ25895 charger/boost"),
-    ("dock_bays", "Four current-limited 5V GND-VBUS-GND wearable charging bays"),
+    ("dock_bays", "Five current-limited 5V GND-VBUS-GND wearable docks (4 interior + 1 Hall-gated side aux)"),
     ("linux_wifi", "OSD32MP157C Linux SiP, 8 GB eMMC and SDIO Wi-Fi"),
     ("cellular", "Quectel EG25-G LTE/VoLTE/GNSS modem and nano-SIM"),
     ("ble_audio_ui", "nRF5340 LE Audio CIS hub controller, PN7160/SE050 NFC payment & Hall UI"),
@@ -42,6 +44,7 @@ def ic(name, prefix, spec, width=33.02):
 
 R, C, L = (two_pin(n, p) for n, p in (("R", "R"), ("C", "C"), ("L", "L")))
 LED = two_pin("LED", "D")
+TVS_BI = two_pin("TVS_BI", "D")
 DIODE = ic("DIODE", "D", "1 K p L\n2 A p R", width=10.16)
 XTAL = two_pin("XTAL", "Y")
 XTAL4 = ic("XTAL4", "Y", "1 X1 p L\n3 X2 p R\n2 CASE p L\n4 CASE p R", width=10.16)
@@ -103,11 +106,11 @@ GAUGE = ic("BQ27441-G1", "U", """
 """, width=20.32)
 
 SLOT_SW = ic("STMPS2151STR", "U", """
-1 IN pi L
+1 OUT po R
 2 GND pi L
-3 EN i L
-4 FAULT_N oc R
-5 OUT po R
+3 FAULT_N oc R
+4 EN i L
+5 IN pi L
 """, width=17.78)
 
 LOAD_SW = ic("TPS22919DCKR", "U", """
@@ -235,10 +238,13 @@ SIP = ic("OSD32MP157C-512M", "U", """
 60 EINK_DC o R
 61 EINK_RST_N o R
 62 EINK_BUSY i R
-63 EINK_BTN_PREV_N i L
-64 EINK_BTN_OK_N i L
+63 JOG_PHA_N i L
+64 JOG_PHB_N i L
 65 NFC_IRQ i L
 66 NFC_VEN o L
+67 EN_AUX o L
+68 AUX_DOCK_DET i L
+69 JOG_PUSH_N i L
 """, width=38.10)
 
 EMMC = ic("THGBMDG6C1LBAIL", "U", """
@@ -330,7 +336,25 @@ BLE = ic("nRF5340-QKAA", "U", """
 26 LED_STATUS o L
 """, width=27.94)
 
-HALL = ic("DRV5032", "U", "1 VCC pi L\n2 GND pi L\n3 OUT o R", width=15.24)
+HALL = ic("DRV5032", "U", "1 VCC pi L\n2 OUT o R\n3 GND pi L", width=15.24)
+
+HALL_3D = ic("TMAG5273A1", "U", """
+1 SCL i L
+2 GND pi L
+3 INT oc R
+4 VCC pi L
+5 GND2 pi L
+6 SDA b L
+""", width=17.78)
+
+AUX_FPC = ic("AUX_DOCK_FPC6", "J", """
+1 VBUS_AUX p R
+2 GND p L
+3 V1V8 p L
+4 I2C1_SDA p L
+5 I2C1_SCL p L
+6 AUX_DOCK_DET p R
+""", width=20.32)
 
 NFC_CTRL = ic("PN7160B1HN", "U", """
 1 VBAT pi L
@@ -360,7 +384,23 @@ SECURE_ELEM = ic("SE050C1HQ1", "U", """
 
 NFC_COIL = two_pin("NFC_LOOP_13M56", "AE")
 
-DOCK_BAYS = ("RING", "CLIPL", "CLIPR", "LENS")
+JOG_ENCODER = ic("EVQWKA001", "ENC", """
+1 A p R
+2 B p R
+3 COM pi L
+4 SW1 p R
+5 SW2 pi L
+6 SHIELD pi L
+""", width=17.78)
+
+DOCK_BAYS = ("RING", "CLIPL", "CLIPR", "LENS", "AUX")
+_DOCK_REFS = (
+    ("RING", "U4", "C8", "Pogo/Bar"),
+    ("CLIPL", "U5", "C9", "Pogo/Bar"),
+    ("CLIPR", "U6", "C10", "Pogo/Bar"),
+    ("LENS", "U7", "C11", "Pogo/Bar"),
+    ("AUX", "U19", "C60", "IP67 Side Pogo"),
+)
 
 
 def build(variant: str = "B") -> list[Component]:
@@ -425,19 +465,39 @@ def build(variant: str = "B") -> list[Component]:
     add("R4", R, "10k NTC", "power_usb", {"1": "CHG_TS", "2": "GND"}, pkg="0402", note="Battery pack NTC")
     add("R5", R, "10k", "power_usb", {"1": "CHG_REGN", "2": "CHG_TS"}, pkg="0402", note="TS bias divider")
 
-    # --- Sheet 2: Four isolated 5 V GND-VBUS-GND wearable charging bays ---
+    # --- Sheet 2: Five isolated 5 V GND-VBUS-GND wearable charging docks (4 interior + 1 Hall-gated side aux) ---
     add("R6", R, "10k", "dock_bays", {"1": "FAULT_DOCK", "2": "V3V3"}, pkg="0402", note="Open-drain dock fault pull-up")
-    for idx, bay in enumerate(DOCK_BAYS, start=1):
-        sw_ref = f"U{3 + idx}"
+    for bay, sw_ref, cap_ref, contact_pkg in _DOCK_REFS:
         vout = f"VBUS_{bay}"
         add(sw_ref, SLOT_SW, "STMPS2151STR", "dock_bays", {
-            "1": "V5V_DOCK", "2": "GND", "3": f"EN_{bay}", "4": "FAULT_DOCK", "5": vout,
-        }, mpn="STMPS2151STR", mfr="STMicroelectronics", pkg="SOT23-5",
-            note=f"Active-high 500 mA current-limited switch for {bay}")
-        add(f"C{7 + idx}", C, "1uF", "dock_bays", {"1": vout, "2": "GND"}, pkg="0402", note=f"{bay} dock output cap")
-        add(f"J_{bay}_1", CONTACT, f"{bay}_GND_A", "dock_bays", {"1": "GND"}, pkg="Pogo/Bar", note=f"{bay} outer GND")
-        add(f"J_{bay}_2", CONTACT, f"{bay}_VBUS", "dock_bays", {"1": vout}, pkg="Pogo/Bar", note=f"{bay} center 5V")
-        add(f"J_{bay}_3", CONTACT, f"{bay}_GND_B", "dock_bays", {"1": "GND"}, pkg="Pogo/Bar", note=f"{bay} outer GND")
+            "1": vout, "2": "GND", "3": "FAULT_DOCK", "4": f"EN_{bay}", "5": "V5V_DOCK",
+        }, mpn="STMPS2151STR", mfr="STMicroelectronics", pkg="SOT23-5L",
+            note=f"Active-high 500 mA current-limited switch for {bay} (SOT23-5L: 1=OUT, 2=GND, 3=FAULT#, 4=EN, 5=IN)")
+        add(cap_ref, C, "10uF", "dock_bays", {"1": vout, "2": "GND"}, pkg="0603",
+            note=f"{bay} dock output cap (>=10 uF per STMPS2151 datasheet)")
+        add(f"J_{bay}_1", CONTACT, f"{bay}_GND_A", "dock_bays", {"1": "GND"}, pkg=contact_pkg, note=f"{bay} outer GND")
+        add(f"J_{bay}_2", CONTACT, f"{bay}_VBUS", "dock_bays", {"1": vout}, pkg=contact_pkg, note=f"{bay} center 5V")
+        add(f"J_{bay}_3", CONTACT, f"{bay}_GND_B", "dock_bays", {"1": "GND"}, pkg=contact_pkg, note=f"{bay} outer GND")
+
+    # Left-sidewall magnetic aux dock (Manent Pendant / Manent Band): 6-pin FPC bridge to side rigid-flex,
+    # 3-axis I2C Hall sensor TMAG5273 (subtracts static Hub magnet baseline B0), cold-boot pull-down & bidirectional ESD TVS
+    add("J4", AUX_FPC, "Molex 505110-0691", "dock_bays", {
+        "1": "VBUS_AUX", "2": "GND", "3": "V1V8",
+        "4": "I2C1_SDA", "5": "I2C1_SCL", "6": "AUX_DOCK_DET",
+    }, mpn="505110-0691", mfr="Molex", pkg="FPC-6 0.5mm",
+        note="Mainboard 6-pin FPC connector to left-sidewall magnetic aux dock rigid-flex (~45 mm route)")
+    add("R32", R, "100k", "dock_bays", {"1": "EN_AUX", "2": "GND"}, pkg="0402",
+        note="Holds exterior side aux contacts strictly at 0 V during reset and pocket carry")
+    add("R33", R, "10k", "dock_bays", {"1": "AUX_DOCK_DET", "2": "V1V8"}, pkg="0402",
+        note="Open-drain INT pull-up for TMAG5273 3-axis Hall sensor")
+    add("D7", TVS_BI, "ESD230-B1-W0201", "dock_bays", {"1": "VBUS_AUX", "2": "GND"},
+        mpn="ESD230-B1-W0201", mfr="Infineon", pkg="0201",
+        note="Bidirectional 5.5 V ESD TVS placed on side-dock rigid-flex right at J_AUX_2")
+    add("U20", HALL_3D, "TMAG5273A1", "dock_bays", {
+        "1": "I2C1_SCL", "2": "GND", "3": "AUX_DOCK_DET", "4": "V1V8", "5": "GND", "6": "I2C1_SDA",
+    }, mpn="TMAG5273A1QDBVR", mfr="Texas Instruments", pkg="SOT-23-6",
+        note="3-axis I2C Hall sensor on side-dock rigid-flex (1.8 V I2C1): subtracts Hub magnet baseline B0 and gates EN_AUX on calibrated delta-B")
+    add("C61", C, "100nF", "dock_bays", {"1": "V1V8", "2": "GND"}, pkg="0402", note="TMAG5273 decoupling on side-dock flex")
 
     # --- Sheet 3: Headless Linux SiP (OSD32MP157C), 8 GB eMMC & SDIO Wi-Fi ---
     add("U8", SIP, "OSD32MP157C-512M", "linux_wifi", {
@@ -458,8 +518,9 @@ def build(variant: str = "B") -> list[Component]:
         "55": "PDM_HUB_CLK", "56": "PDM_HUB_DIN",
         "57": "EINK_SPI_SCK", "58": "EINK_SPI_MOSI", "59": "EINK_CS_N",
         "60": "EINK_DC", "61": "EINK_RST_N", "62": "EINK_BUSY",
-        "63": "EINK_BTN_PREV_N", "64": "EINK_BTN_OK_N",
+        "63": "JOG_PHA_N", "64": "JOG_PHB_N",
         "65": "NFC_IRQ", "66": "NFC_VEN",
+        "67": "EN_AUX", "68": "AUX_DOCK_DET", "69": "JOG_PUSH_N",
     }, mpn="OSD32MP157C-512M-BAA", mfr="Octavo Systems", pkg="BGA-400 18x18",
         note="Dual Cortex-A7 Linux SiP (3.3V IO bank for BLE/dock/speaker amps/E-Ink; 1.8V IO bank for eMMC/Wi-Fi/T5838 PDM mics)")
     add("C12", C, "10uF", "linux_wifi", {"1": "VSYS", "2": "GND"}, pkg="0603", note="SiP VIN bulk cap")
@@ -546,8 +607,9 @@ def build(variant: str = "B") -> list[Component]:
     add("AE4", ANT, "BLE 2.4G", "ble_audio_ui", {"1": "BLE_ANT_MATCH"},
         mpn="ANT1608LL14R2400A", mfr="Yageo", pkg="1608", note="Dedicated LE Audio CIS antenna")
 
-    add("U13", HALL, "DRV5032", "ble_audio_ui", {"1": "V3V3", "2": "GND", "3": "LID_OPEN"},
-        mpn="DRV5032FAEDBZR", mfr="Texas Instruments", pkg="SOT-23", note="Lid open/close wake sensor")
+    add("U13", HALL, "DRV5032", "ble_audio_ui", {"1": "V3V3", "2": "LID_OPEN", "3": "GND"},
+        mpn="DRV5032FAEDBZR", mfr="Texas Instruments", pkg="SOT-23",
+        note="Lid open/close wake sensor (SOT-23 DBZ: 1=VCC, 2=OUT, 3=GND)")
     add("C31", C, "100nF", "ble_audio_ui", {"1": "V3V3", "2": "GND"}, pkg="0402", note="Hall sensor decoupling")
 
     add("SW1", SW, "EVP-BB", "ble_audio_ui", {"1": "PWR_BTN_N", "2": "GND"},
@@ -726,21 +788,18 @@ def build(variant: str = "B") -> list[Component]:
     add("C50", C, "1uF/50V", "recorder_eink", {"1": "EINK_VCOM", "2": "GND"}, pkg="0603", dnp=eink_dnp,
         note="50 V X7R 0603 VCOM cap")
 
-    add("SW3", SW, "EVP-BB", "recorder_eink", {"1": "EINK_BTN_PREV_N", "2": "GND"},
-        mpn="EVPBB2A9B000", mfr="Panasonic", pkg="SMD 2.6x1.6", dnp=eink_dnp,
-        note="Rear E-Ink page/reject tactile button (Variant B only)")
-    add("R25", R, "10k", "recorder_eink", {"1": "EINK_BTN_PREV_N", "2": "V3V3"}, pkg="0402", dnp=eink_dnp,
-        note="Rear button pull-up")
-    add("C47", C, "100nF", "recorder_eink", {"1": "EINK_BTN_PREV_N", "2": "GND"}, pkg="0402", dnp=eink_dnp,
-        note="Rear button debounce")
-
-    add("SW4", SW, "EVP-BB", "recorder_eink", {"1": "EINK_BTN_OK_N", "2": "GND"},
-        mpn="EVPBB2A9B000", mfr="Panasonic", pkg="SMD 2.6x1.6", dnp=eink_dnp,
-        note="Rear E-Ink confirm/QR tactile button (Variant B only)")
-    add("R26", R, "10k", "recorder_eink", {"1": "EINK_BTN_OK_N", "2": "V3V3"}, pkg="0402", dnp=eink_dnp,
-        note="Rear button pull-up")
-    add("C48", C, "100nF", "recorder_eink", {"1": "EINK_BTN_OK_N", "2": "GND"}, pkg="0402", dnp=eink_dnp,
-        note="Rear button debounce")
+    # 6D. Side-edge knurled rotary jog-wheel + push switch (Panasonic EVQWKA001, 0 mW static standby, fitted on A & B)
+    add("ENC1", JOG_ENCODER, "EVQWKA001", "recorder_eink", {
+        "1": "JOG_PHA_N", "2": "JOG_PHB_N", "3": "GND",
+        "4": "JOG_PUSH_N", "5": "GND", "6": "GND",
+    }, mpn="EVQWKA001", mfr="Panasonic", pkg="SMD Edge Wheel 15.5x9.6",
+        note="15-detent mechanical quadrature side jog-wheel + push click (0 mW standby: scrolls 3.7-in E-Ink & controls volume)")
+    add("R25", R, "10k", "recorder_eink", {"1": "JOG_PHA_N", "2": "V3V3"}, pkg="0402", note="Jog phase A pull-up")
+    add("C47", C, "10nF", "recorder_eink", {"1": "JOG_PHA_N", "2": "GND"}, pkg="0402", note="Jog phase A debounce")
+    add("R26", R, "10k", "recorder_eink", {"1": "JOG_PHB_N", "2": "V3V3"}, pkg="0402", note="Jog phase B pull-up")
+    add("C48", C, "10nF", "recorder_eink", {"1": "JOG_PHB_N", "2": "GND"}, pkg="0402", note="Jog phase B debounce")
+    add("R34", R, "10k", "recorder_eink", {"1": "JOG_PUSH_N", "2": "V3V3"}, pkg="0402", note="Jog push-click pull-up")
+    add("C62", C, "100nF", "recorder_eink", {"1": "JOG_PUSH_N", "2": "GND"}, pkg="0402", note="Jog push-click debounce")
 
     return comps
 

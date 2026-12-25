@@ -1,0 +1,26 @@
+{
+  "A": {
+    "variant": "pure",
+    "target_loaded_g": 185.6,
+    "solid_volume_cm3": 183.3,
+    "estimated_pla_20pct_g": 113.6,
+    "ballast_recipe": {
+      "aa_alkaline_batteries": 2,
+      "two_euro_coins": 3,
+      "estimated_total_g": 186.1,
+      "error_g": 0.5
+    }
+  },
+  "B": {
+    "variant": "eink",
+    "target_loaded_g": 199.5,
+    "solid_volume_cm3": 191.2,
+    "estimated_pla_20pct_g": 118.5,
+    "ballast_recipe": {
+      "aa_alkaline_batteries": 2,
+      "two_euro_coins": 4,
+      "estimated_total_g": 199.5,
+      "error_g": 0.0
+    }
+  }
+}

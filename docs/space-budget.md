@@ -19,6 +19,7 @@ Both variants integrate **2× front-firing sealed micro-speakers (`15.0 × 11.0 
 | `manent-clip` Left | `26.2 × 19.9 × 19.8` | `+2.8 / +3.6 / +0.6` | 3× pogo (`GND-VBUS_CLIPL-GND`) |
 | `manent-clip` Right | `26.2 × 19.9 × 19.8` | `+2.8 / +3.6 / +0.6` | 3× pogo (`GND-VBUS_CLIPR-GND`) |
 | `manent-ring` (US 8–13) | `Ø 24.2–28.2 × 8.0` | `+3.3 radial / +1.0 head / +2.5 post` | 3-bar magnetic post (`GND-VBUS_RING-GND`) |
+| Optional `manent-pendant` (`40×26×9.5`) or `manent-band` (`36×19×9.0`) | Exterior left sidewall (`X = -58.0 mm`, `Y = 0.0 mm`, `54 mm` flat flank) | Flush `34.0 × 6.2 × 2.05 mm` magnetic dock (`+0.0 mm` pocket width) | 3× IP67 pogo (`GND-VBUS_AUX-GND`, `2.5 mm` pitch) + 2× `NdFeB N52` (`Ø3×1 mm`, `±14.0 mm` N/S) + 3-axis `TMAG5273` `0 V` gate |
 
 ### Internal Z-stacks & acoustic / E-Ink clearances
 
@@ -26,8 +27,8 @@ Both variants integrate **2× front-firing sealed micro-speakers (`15.0 × 11.0 
 - **Front-left & front-right sealed speaker chambers (`18.0 × 4.5 × 14.0 mm`):** fit `15.0 × 3.5 × 11.0 mm` `CMS-151135` micro-speakers vertically with `+3.0 / +1.0 / +3.0 mm` spare.
 - **Rear lower bay (`11.1 mm` clear Z under lens septum):**
   - Left `3,500 mAh` LiPo cell (with 8% swell): `8.24 mm` (`+2.86 mm` spare).
-  - Right 4-layer FR4 wing (`EG25-G` + `nRF5340` + Wi-Fi + `J3` E-Ink FPC): `5.7 mm` (`+5.4 mm` top spare, `+0.6 mm` bottom spare).
+  - Right 4-layer FR4 wing (`EG25-G` + `nRF5340` + Wi-Fi + `J3` E-Ink FPC): `6.95 mm` (`+4.15 mm` top spare, `+0.6 mm` bottom spare).
 - **Front center bay (`8.2 mm` clear Z under ring post):**
   - 4-layer FR4 stem (`OSD32MP157C` + eMMC + `BQ25895` + `2× MAX98357A` + `2× T5838` + slider + USB-C + SIM): `6.46 mm` (`+1.74 mm` spare).
 - **Variant B rear 3.7" E-Ink bay:** `1.60 mm` exterior recess (`94.4 × 54.4 mm`) holds `1.02 mm` `GDEY037T03` (`81.5 × 47.0 mm` active area) + `0.50 mm` matte cover glass flush (`+0.08 mm` margin), backed by a `1.5 mm` solid structural aluminum wall.
-- **PCB packing:** `2824.0 mm²` total area, small passives take `28%` (Env A) / `46%` (Env B) of free area (`<= 60%` rule).
+- **PCB packing:** `4659.6 mm²` total area, small passives take `7%` (Env A) / `9%` (Env B) of free area (`<= 60%` rule).
