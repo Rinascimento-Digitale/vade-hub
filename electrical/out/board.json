@@ -1,0 +1,211 @@
+{
+  "envelope": "A",
+  "rear_mm": [
+    45.0,
+    37.0
+  ],
+  "front_mm": [
+    32.0,
+    27.0
+  ],
+  "items": [
+    {
+      "ref": "U11",
+      "label": "Quectel EG25-G LTE",
+      "zone": "rear",
+      "side": "F",
+      "x": 17.5,
+      "y": 16.0,
+      "w": 32.0,
+      "h": 29.0,
+      "kind": "rf"
+    },
+    {
+      "ref": "AE2",
+      "label": "LTE U.FL",
+      "zone": "rear",
+      "side": "F",
+      "x": 38.5,
+      "y": 4.5,
+      "w": 2.6,
+      "h": 2.6,
+      "kind": "rf"
+    },
+    {
+      "ref": "AE3",
+      "label": "GNSS U.FL",
+      "zone": "rear",
+      "side": "F",
+      "x": 38.5,
+      "y": 9.5,
+      "w": 2.6,
+      "h": 2.6,
+      "kind": "rf"
+    },
+    {
+      "ref": "U12",
+      "label": "nRF5340 LE Audio",
+      "zone": "rear",
+      "side": "F",
+      "x": 39.5,
+      "y": 20.0,
+      "w": 7.0,
+      "h": 7.0,
+      "kind": "ble"
+    },
+    {
+      "ref": "AE4",
+      "label": "BLE Ant",
+      "zone": "rear",
+      "side": "F",
+      "x": 42.5,
+      "y": 27.5,
+      "w": 1.6,
+      "h": 0.8,
+      "kind": "ble"
+    },
+    {
+      "ref": "U10",
+      "label": "Wi-Fi 1DX",
+      "zone": "rear",
+      "side": "F",
+      "x": 38.5,
+      "y": 33.2,
+      "w": 8.1,
+      "h": 4.6,
+      "kind": "rf"
+    },
+    {
+      "ref": "AE1",
+      "label": "Wi-Fi Ant",
+      "zone": "rear",
+      "side": "F",
+      "x": 29.5,
+      "y": 34.0,
+      "w": 1.6,
+      "h": 0.8,
+      "kind": "rf"
+    },
+    {
+      "ref": "U4",
+      "label": "SW_RING",
+      "zone": "rear",
+      "side": "B",
+      "x": 8.0,
+      "y": 33.0,
+      "w": 2.9,
+      "h": 2.8,
+      "kind": "power"
+    },
+    {
+      "ref": "U5",
+      "label": "SW_CLIPL",
+      "zone": "rear",
+      "side": "B",
+      "x": 14.0,
+      "y": 33.0,
+      "w": 2.9,
+      "h": 2.8,
+      "kind": "power"
+    },
+    {
+      "ref": "U6",
+      "label": "SW_CLIPR",
+      "zone": "rear",
+      "side": "B",
+      "x": 20.0,
+      "y": 33.0,
+      "w": 2.9,
+      "h": 2.8,
+      "kind": "power"
+    },
+    {
+      "ref": "U7",
+      "label": "SW_LENS",
+      "zone": "rear",
+      "side": "B",
+      "x": 26.0,
+      "y": 33.0,
+      "w": 2.9,
+      "h": 2.8,
+      "kind": "power"
+    },
+    {
+      "ref": "U8",
+      "label": "OSD32MP157C SiP",
+      "zone": "front",
+      "side": "F",
+      "x": 10.2,
+      "y": 9.8,
+      "w": 18.0,
+      "h": 18.0,
+      "kind": "ic"
+    },
+    {
+      "ref": "U3",
+      "label": "BQ25895",
+      "zone": "front",
+      "side": "F",
+      "x": 25.5,
+      "y": 5.5,
+      "w": 4.0,
+      "h": 4.0,
+      "kind": "power"
+    },
+    {
+      "ref": "L1",
+      "label": "2.2uH Chg",
+      "zone": "front",
+      "side": "F",
+      "x": 25.5,
+      "y": 11.2,
+      "w": 2.5,
+      "h": 2.0,
+      "kind": "power"
+    },
+    {
+      "ref": "U2",
+      "label": "BQ27441",
+      "zone": "front",
+      "side": "F",
+      "x": 25.5,
+      "y": 15.8,
+      "w": 4.0,
+      "h": 2.5,
+      "kind": "power"
+    },
+    {
+      "ref": "J1",
+      "label": "USB-C",
+      "zone": "front",
+      "side": "F",
+      "x": 25.5,
+      "y": 22.6,
+      "w": 8.94,
+      "h": 7.3,
+      "kind": "ui"
+    },
+    {
+      "ref": "U9",
+      "label": "8GB eMMC",
+      "zone": "front",
+      "side": "B",
+      "x": 9.0,
+      "y": 9.0,
+      "w": 13.0,
+      "h": 11.5,
+      "kind": "ic"
+    },
+    {
+      "ref": "J2",
+      "label": "Nano-SIM",
+      "zone": "front",
+      "side": "B",
+      "x": 23.8,
+      "y": 18.5,
+      "w": 14.3,
+      "h": 13.1,
+      "kind": "rf"
+    }
+  ]
+}

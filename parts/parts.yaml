@@ -1,0 +1,185 @@
+# Single source for public, off-the-shelf (no NDA) components and cell options in Vade Hub.
+# size: [length, width, height above the board], millimetres.
+parts:
+  sip_linux:
+    function: Dual Cortex-A7 800 MHz + Cortex-M4 Linux SiP with 512 MB DDR3L and STPMIC1A
+    manufacturer: Octavo Systems
+    mpn: OSD32MP157C-512M-BAA
+    package: BGA-400, 18.0 x 18.0 mm, 1.27 mm pitch (routes on standard 4-layer FR4)
+    size: [18.0, 18.0, 2.5]
+    status: verified         # public datasheet, KiCad library, mainline Linux, DigiKey/Mouser stock
+    url: https://octavosystems.com/octavo_products/osd32mp15x/
+  emmc:
+    function: 8 GB eMMC 5.1 NAND storage (Linux rootfs, offline voice queue, WireGuard/Genius cache)
+    manufacturer: Kioxia
+    mpn: THGBMDG6C1LBAIL
+    package: WFBGA-153, 11.5 x 13.0 x 1.0 mm
+    size: [13.0, 11.5, 1.0]
+    status: secondary
+    url: https://americas.kioxia.com/
+  modem_lte:
+    function: Global 4G LTE Cat 4 + VoLTE + GNSS cellular module (USB 2.0 + PCM/I2S digital voice + RI wake)
+    manufacturer: Quectel
+    mpn: EG25-G
+    package: LGA-144, 29.0 x 32.0 x 2.4 mm
+    size: [32.0, 29.0, 2.4]
+    status: verified         # proven open-phone modem (PinePhone), mainline ModemManager / qmi_wwan
+    url: https://www.quectel.com/product/lte-eg25-g/
+  ble_hub:
+    function: Bluetooth 5.4 LE Audio CIS/BIS + BLE multi-device hub controller (2x Manent Clip, Manent Ring, Vade Lens)
+    manufacturer: Nordic Semiconductor
+    mpn: nRF5340-QKAA
+    package: aQFN-94, 7.0 x 7.0 x 0.9 mm, 0.4 mm pitch
+    size: [7.0, 7.0, 0.9]
+    status: verified         # standard 4-layer routable package (unlike WLCSP), Zephyr LE Audio initiator
+    url: https://www.nordicsemi.com/Products/nRF5340
+  wifi_mod:
+    function: 2.4 GHz 802.11b/g/n SDIO Wi-Fi transceiver (home LAN fast-path to Genius & Home Assistant)
+    manufacturer: Murata
+    mpn: LBEE5KL1DX-883
+    package: LGA module, 8.1 x 4.6 x 1.3 mm (Infineon CYW4343W, mainline brcmfmac)
+    size: [8.1, 4.6, 1.3]
+    status: secondary
+    url: https://www.murata.com/products/connectivitymodule/wi-fi-bluetooth/overview/lineup/type1dx
+  charger_boost:
+    function: I2C 3.9 A USB-C switch-mode LiPo charger + 5.1 V synchronous boost (PMID OTG rail for 4 pogo docks)
+    manufacturer: Texas Instruments
+    mpn: BQ25895RTWR
+    package: WQFN-24, 4.0 x 4.0 x 0.8 mm
+    size: [4.0, 4.0, 0.8]
+    status: verified         # public TI datasheet & mainline Linux bq25890_charger driver
+    url: https://www.ti.com/product/BQ25895
+  fuel_gauge:
+    function: System-side Impedance Track I2C battery fuel gauge
+    manufacturer: Texas Instruments
+    mpn: BQ27441DRZR-G1A
+    package: SON-12, 4.0 x 2.5 x 0.8 mm
+    size: [4.0, 2.5, 0.8]
+    status: verified
+    url: https://www.ti.com/product/BQ27441-G1
+  slot_switch:
+    function: 500 mA current-limited high-side power switch with FAULT flag (1 per wearable charging bay)
+    manufacturer: STMicroelectronics
+    mpn: STMPS2151STR
+    package: SOT23-5, 2.9 x 2.8 x 1.1 mm
+    size: [2.9, 2.8, 1.1]
+    status: verified         # isolates short-circuits on exposed pogo bars/pins per bay
+    url: https://www.st.com/en/power-management/stmps2151.html
+  usbc:
+    function: USB Type-C 16-pin mid-mount/top-mount receptacle (charging + USB Ethernet debug)
+    manufacturer: GCT
+    mpn: USB4105-GF-A
+    package: SMD USB-C, 8.94 x 7.30 x 3.16 mm
+    size: [8.94, 7.30, 3.16]
+    status: verified
+    url: https://gct.co/connector/usb4105
+  nanosim:
+    function: Push-push nano-SIM card connector
+    manufacturer: Molex
+    mpn: 105450-0101
+    package: SMD, 14.3 x 13.1 x 1.38 mm
+    size: [14.3, 13.1, 1.38]
+    status: secondary
+    url: https://www.molex.com/
+  hall:
+    function: Ultra-low-power Hall-effect lid open/close sensor
+    manufacturer: Texas Instruments
+    mpn: DRV5032FAEDBZR
+    package: SOT-23, 2.9 x 2.4 x 1.1 mm
+    size: [2.9, 2.4, 1.1]
+    status: verified
+    url: https://www.ti.com/product/DRV5032
+  button:
+    function: Exterior pocket button (hold for power/SOS, double-click mute all radios)
+    manufacturer: Panasonic
+    mpn: EVPBB2A9B000
+    package: SMD 2.6 x 1.6 mm, IP67
+    size: [2.6, 1.6, 0.53]
+    status: secondary
+    url: ""
+  led:
+    function: Exterior minimal pinhole status/charge LED (no screen!)
+    manufacturer: Rohm
+    mpn: SML-P11VT
+    package: "0402"
+    size: [1.0, 0.6, 0.2]
+    status: verified
+    url: ""
+  inductor_chg:
+    function: BQ25895 switching charger/boost power inductor, 2.2 uH, 4.5 A
+    manufacturer: Murata
+    mpn: DFE252012F-2R2M
+    package: "2520 (1008)"
+    size: [2.5, 2.0, 1.2]
+    status: secondary
+    url: ""
+  xtal24m:
+    function: 24 MHz HSE crystal for OSD32MP157C
+    manufacturer: Kyocera
+    mpn: CX2016DB24000D0WZRC1
+    package: "2016"
+    size: [2.0, 1.6, 0.5]
+    status: secondary
+    url: ""
+  xtal32m:
+    function: 32 MHz HFCLK crystal for nRF5340-QKAA
+    manufacturer: Kyocera
+    mpn: CX2016DB32000D0FLJCC
+    package: "2016"
+    size: [2.0, 1.6, 0.5]
+    status: secondary
+    url: ""
+  xtal32k:
+    function: 32.768 kHz LFCLK crystal (mandatory for LE Audio CIS master timing)
+    manufacturer: TXC
+    mpn: 9HT11-32.768KDZC-T
+    package: "2012"
+    size: [2.0, 1.2, 0.6]
+    status: secondary
+    url: ""
+  ant_ble:
+    function: 2.4 GHz chip antenna for nRF5340 LE Audio hub
+    manufacturer: Yageo
+    mpn: ANT1608LL14R2400A
+    package: "1608"
+    size: [1.6, 0.8, 0.4]
+    status: secondary
+    url: ""
+  ant_lte_main:
+    function: Wideband 698-2700 MHz LTE FPC internal adhesive antenna (U.FL)
+    manufacturer: Taoglas
+    mpn: FXUB63.07.0150C (trimmed/folded internal side-wall mount)
+    package: FPC + U.FL receptacle (2.6 x 2.6 x 1.25 mm on PCB)
+    size: [2.6, 2.6, 1.25]
+    status: secondary
+    url: https://www.taoglas.com/
+  ant_gnss:
+    function: Internal GPS/Galileo ceramic patch / FPC antenna (U.FL)
+    manufacturer: Taoglas
+    mpn: FXP611 (U.FL receptacle on PCB)
+    package: U.FL receptacle, 2.6 x 2.6 x 1.25 mm
+    size: [2.6, 2.6, 1.25]
+    status: secondary
+    url: https://www.taoglas.com/
+  tvs_usb:
+    function: USB-C VBUS + D+/D- ESD protection array
+    manufacturer: STMicroelectronics
+    mpn: USBLC6-2SC6
+    package: SOT23-6, 2.9 x 2.8 x 1.1 mm
+    size: [2.9, 2.8, 1.1]
+    status: verified
+    url: ""
+
+cells:
+  lipo_3500:
+    manufacturer: Grepow / standard 683656 pouch
+    mpn: GRP683656-3500
+    size: [56.0, 36.0, 6.8]
+    length: 56.0
+    width: 36.0
+    height: 6.8
+    capacity_mah: 3500       # 12.95 Wh @ 3.7 V nominal
+    mass_g: 52.0
+    swell: 0.08              # +0.54 mm lifetime swell allowance -> 7.34 mm max
+    status: secondary
+    url: https://www.grepow.com/

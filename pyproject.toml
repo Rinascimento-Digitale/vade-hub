@@ -1,0 +1,17 @@
+[project]
+name = "vade-hub"
+version = "0.1.0"
+description = "Hardware design of Vade hub: screenless LTE/VoLTE + Linux + LE Audio pocket phone and 4-device charging case (Manent ring, 2x Manent clip, Vade lens)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "build123d>=0.9",
+    "pyyaml>=6",
+    "numpy>=1.26",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["mechanical", "electrical", "."]

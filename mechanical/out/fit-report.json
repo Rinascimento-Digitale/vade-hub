@@ -1,0 +1,84 @@
+{
+  "adopted": "A",
+  "envelopes": {
+    "A": {
+      "envelope": "A",
+      "ok": true,
+      "problems": [],
+      "case_mm": [
+        116.0,
+        78.0,
+        24.5
+      ],
+      "z_stacks": {
+        "internal_z_mm": 20.9,
+        "rear_lower_z_mm": 11.1,
+        "front_lower_z_mm": 8.2,
+        "battery_z": {
+          "used": 8.24,
+          "spare": 2.86
+        },
+        "rear_pcb_z": {
+          "used": 5.7,
+          "spare": 5.4,
+          "bottom_spare": 0.7
+        },
+        "front_pcb_z": {
+          "used": 6.46,
+          "spare": 1.74,
+          "bottom_spare": 0.42
+        },
+        "clip_well_z_spare": 0.5
+      },
+      "wearable_clearances": {
+        "vade_lens_B_margin_mm": [
+          2.0,
+          1.5,
+          0.8
+        ],
+        "manent_clip_margin_mm": [
+          2.8,
+          3.6,
+          0.6
+        ],
+        "manent_ring_us13_margin_mm": [
+          3.3,
+          1.0,
+          2.5
+        ]
+      },
+      "xy_tiling": {
+        "inner_xy_mm": [
+          112.4,
+          74.4
+        ],
+        "wall_ring_to_clip_mm": 6.25,
+        "wall_clip_to_case_mm": 5.2,
+        "y_spare_mm": 1.2,
+        "rear_x_spare_mm": 7.6,
+        "cell_xy_spare_mm": [
+          2.0,
+          1.0
+        ]
+      },
+      "area": {
+        "board_mm2": 2529.0,
+        "large_parts_mm2": 2155.7,
+        "free_mm2": 373.3,
+        "small_parts_count": 58,
+        "small_need_mm2": 139.2,
+        "share_of_free": 0.37
+      },
+      "mass": {
+        "cell_3500mah_g": 52.0,
+        "modem_and_antennas_g": 11.5,
+        "pcb_and_ics_g": 20.6,
+        "pogo_magnets_hinge_g": 9.5,
+        "enclosure_g": 60.5,
+        "hub_empty_g": 154.1,
+        "all_four_wearables_g": 25.9,
+        "total_loaded_pocket_g": 180.0
+      }
+    }
+  }
+}
